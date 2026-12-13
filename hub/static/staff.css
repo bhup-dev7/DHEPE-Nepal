@@ -1,0 +1,99 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2);
+  font-display: swap;
+}
+html:root {
+  --font-family-primary: Inter, sans-serif;
+  --primary: #08777a;
+  --secondary: #123b40;
+  --header-bg: #123b40;
+  --header-color: #fff;
+  --breadcrumbs-bg: #08686a;
+  --button-bg: #076b6e;
+  --default-button-bg: #123b40;
+  --accent: #fff;
+  --header-link-color: white;
+  --header-branding-color: white;
+}
+#header {
+  border-top: 6px solid;
+  background-image: none;
+  border-image: url(weave.svg) 5 repeat;
+}
+#site-name a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 17px;
+  font-weight: 600;
+}
+#site-name img {
+  padding: 4px;
+  background: white;
+  border-radius: 4px;
+}
+body.login {
+  background: #edf5f3 url(courtyard-1280.webp) center/cover fixed;
+}
+body.login #container {
+  box-shadow: 0 16px 56px #123b4044;
+  border: 0;
+  border-radius: 12px;
+  max-width: 94vw;
+}
+body.login #header {
+  background: #123b40;
+}
+body.login .submit-row input {
+  padding: 12px 28px;
+}
+@media (max-width: 500px) {
+  #site-name a {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+body.login {
+  background: #eff5f2;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+body.login #container {
+  margin: 30px auto;
+  box-shadow: 0 8px 42px #123b401a;
+}
+@media (min-width: 901px) {
+  body.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 50%;
+    box-sizing: border-box;
+  }
+  body.login:before {
+    content: "";
+    position: fixed;
+    inset: 0 50% 0 0;
+    background: url(courtyard-1280.webp) 55% center/cover;
+  }
+  body.login #container {
+    width: 380px;
+  }
+}
+@font-face {
+  font-family: Noto;
+  src: url(ne400.woff2);
+  font-display: swap;
+}
+body.login :lang(ne) {
+  font-family: Noto, sans-serif;
+  line-height: 1.65;
+}
+body.login #content-main .form-row label {
+  width: auto;
+}
+body.login #content-main .form-row input {
+  width: 100%;
+}

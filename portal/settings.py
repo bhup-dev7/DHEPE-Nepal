@@ -17,6 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Application definition
 
 INSTALLED_APPS = [
+    "hub",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -129,7 +130,7 @@ ALLOWED_HOSTS = (
 )
 STATIC_ROOT = BASE_DIR / "build"
 MEDIA_ROOT = Path(os.getenv("PRIVATE_STORAGE", BASE_DIR / "private"))
-INSTALLED_APPS += ["axes", "hub"]
+INSTALLED_APPS += ["axes"]
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 MIDDLEWARE.append("axes.middleware.AxesMiddleware")
 AUTHENTICATION_BACKENDS = [
@@ -168,3 +169,4 @@ if PROD:
             },
         }
     }
+CSRF_FAILURE_VIEW = "hub.views.csrf_error"

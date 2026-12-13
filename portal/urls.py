@@ -14,3 +14,8 @@ urlpatterns = [
     path("<str:lang>/<slug:area>/", views.page),
     path("<str:lang>/<slug:area>/<slug:key>/", views.page),
 ]
+
+handler400 = views.error_page(400)
+handler403 = views.error_page(403)
+handler404 = views.error_page(404)
+handler500 = views.error_page(500)

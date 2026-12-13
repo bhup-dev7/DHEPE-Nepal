@@ -27,3 +27,23 @@ def overview(context):
     if user.has_perm("hub.view_message"):
         stats["open"] = Message.objects.filter(resolved=False).count()
     return stats
+
+
+@register.simple_tag(takes_context=True)
+def status_label(context, programme):
+    if context["lang"] == "en":
+        return programme.get_status_display()
+    return {
+        "proposed": "प्रस्तावित",
+        "planned": "योजनामा",
+        "pilot": "परीक्षणमा",
+        "active": "सञ्चालनमा",
+        "completed": "सम्पन्न",
+    }[programme.status]
+
+
+@register.simple_tag(takes_context=True)
+def media_label(context, item):
+    from hub.catalog import FORMATS
+
+    return FORMATS[item.kind][int(context["lang"] == "ne")]

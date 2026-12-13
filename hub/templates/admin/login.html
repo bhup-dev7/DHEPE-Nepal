@@ -1,0 +1,18 @@
+{% extends "admin/login.html" %}
+{% block content %}
+{% if request.GET.language == 'ne' %}
+<div id="content-main" lang="ne">
+<p><a href="{% querystring language='en' %}" lang="en">English</a></p>
+{% if form.errors %}<p role="alert" class="errornote">प्रवेश गर्न सकिएन। प्रयोगकर्ता नाम, पासवर्ड र पहुँच जाँच्नुहोस्।</p>{% endif %}
+<form action="{{ app_path }}" method="post" id="login-form">{% csrf_token %}
+<div class="form-row"><label for="{{ form.username.id_for_label }}">प्रयोगकर्ता नाम</label>{{ form.username }}</div>
+<div class="form-row"><label for="{{ form.password.id_for_label }}">पासवर्ड</label>{{ form.password }}</div>
+<input type="hidden" name="next" value="{{ next }}">
+<div class="submit-row"><input type="submit" value="प्रवेश गर्नुहोस्"></div>
+</form>
+</div>
+{% else %}
+<p><a lang="ne" href="{% querystring language='ne' %}">नेपाली</a></p>
+{{ block.super }}
+{% endif %}
+{% endblock %}

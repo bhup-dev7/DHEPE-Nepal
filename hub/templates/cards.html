@@ -1,5 +1,5 @@
 {% load ui %}
 <div class="rows">
-{% for r in items %}<a href="/{{ r.language }}/library/{{ r.slug }}/" lang="{{ r.language }}"><span><small>{{ r.get_kind_display }} · {{ r.get_language_display }} · {{ r.published|date:"Y-m-d" }}</small><br>{{ r.title }}</span> →</a>
+{% for r in items %}<a href="/{{ r.language }}/library/{{ r.slug }}/" lang="{{ r.language }}"><span><small>{% media_label r %} · {{ r.get_language_display }} · {{ r.published|date:"Y-m-d" }}</small><br>{{ r.title }}</span> →</a>
 {% empty %}{% if not silent %}<p>{% t "No reviewed resources match this selection yet." "यस छनोटका लागि समीक्षा भएका सामग्री अहिले उपलब्ध छैनन्।" %}</p>{% endif %}{% endfor %}
 </div>

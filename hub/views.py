@@ -11,7 +11,16 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_safe
 
-from .catalog import AUDIENCES, CONDITIONS, FORMATS, LANG, PAGES, SECTIONS, TOOLS
+from .catalog import (
+    AUDIENCES,
+    CONDITIONS,
+    DISCUSSION,
+    FORMATS,
+    LANG,
+    PAGES,
+    SECTIONS,
+    TOOLS,
+)
 from .models import Edition, Event, Facility, Message, Programme, Setting
 
 MAIN = {
@@ -139,10 +148,22 @@ def page(request, lang, area="", key=""):
     live = Edition.live().filter(language=lang)
     resources = live.exclude(kind="condition")
     q = request.GET.get("q", "").strip()[:100]
+    subjects = {
+        slug: dict(short=words[i], focus=words[i + 2], question=words[i + 4])
+        for slug, words in DISCUSSION.items()
+    }
+    other = "en" if i else "ne"
+    query = request.GET.copy()
+    query.pop("language", None)
+    suffix = ("?" + query.urlencode()) if query else ""
     ctx = dict(
+        subjects=subjects,
+        subject=subjects.get(key) if area == "conditions" else None,
+        audience_page=area in AUDIENCES,
+        parent=MAIN.get(area, ("", ""))[i],
         lang=lang,
         base="/" + lang + "/",
-        alt=("/en/" if i else "/ne/") + request.path[4:],
+        alt=("/en/" if i else "/ne/") + request.path[4:] + suffix,
         area=area,
         key=key,
         title=MAIN.get(area, ("", ""))[i],
@@ -186,19 +207,18 @@ def page(request, lang, area="", key=""):
                 else [],
             )
         elif area == "programmes":
-            p = get_object_or_404(programs, slug=key)
+            p = programs.filter(slug=key).first()
+            if not p:
+                if not Programme.objects.filter(language=other, slug=key).exists():
+                    raise Http404
+                ctx.update(
+                    title=tr("Translation unavailable", "अनुवाद उपलब्ध छैन"),
+                    untranslated=True,
+                )
+                return public_response(request, ctx)
             ctx.update(
                 program=p,
                 title=p.title,
-                status={
-                    "proposed": "प्रस्तावित",
-                    "planned": "योजनामा",
-                    "pilot": "परीक्षण",
-                    "active": "सञ्चालनमा",
-                    "completed": "सम्पन्न",
-                }[p.status]
-                if i
-                else p.get_status_display(),
                 events=Event.objects.filter(
                     programme=p, confirmed=True, date__gte=timezone.localdate()
                 ),
@@ -322,9 +342,31 @@ def page(request, lang, area="", key=""):
             }[area]
         }
     else:
-        ctx.update(featured=resources.filter(featured=True)[:3], latest=resources[:4])
+        ctx.update(
+            featured=resources.filter(featured=True)[:3],
+            latest=resources.filter(featured=False)[:4],
+        )
+    return public_response(request, ctx)
+
+
+def public_response(request, ctx):
     response = render(request, "page.html", ctx)
     response["Content-Security-Policy"] = (
         "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     )
     return response
+
+
+def error_page(code):
+    def render_error(request, exception=None, reason=None):
+        return render(
+            request,
+            "error.html",
+            {"lang": "ne" if request.path.startswith("/ne/") else "en", "code": code},
+            status=code,
+        )
+
+    return render_error
+
+
+csrf_error = error_page(403)

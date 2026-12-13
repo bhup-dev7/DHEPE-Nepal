@@ -1,0 +1,27 @@
+{% load ui %}
+<footer itemscope itemtype="https://schema.org/Organization">
+<div class="wrap">
+<div class="foot-grid">
+<div><a href="{{ base }}"><img class="logo" width="500" height="197" loading="lazy" alt="DHEPE Nepal" src="/static/identity.webp"></a>
+<p><b>{% t 'One Nepal. One Health Education Platform.' 'एक नेपाल। एक स्वास्थ्य शिक्षा मञ्च।' %}</b></p>
+<p>{% t 'Health education for patients, caregivers and health workers in Nepal.' 'नेपालका बिरामी, हेरचाहकर्ता र स्वास्थ्यकर्मीका लागि स्वास्थ्य शिक्षा।' %}</p>
+<a href="{{ alt }}" lang="{% t 'ne' 'en' %}"><svg aria-hidden="true"><use href="/static/icons.svg#Languages"/></svg> {% t 'नेपालीमा हेर्नुहोस्' 'View in English' %}</a></div>
+<div><h2>{% t 'Explore' 'मुख्य पृष्ठहरू' %}</h2>
+<a href="{{ base }}">{% t 'Home' 'गृहपृष्ठ' %}</a>
+<a href="{{ base }}conditions/">{% t 'Health conditions' 'स्वास्थ्य समस्या' %}</a>
+{% for k,v in audiences.items %}<a href="{{ base }}{{ k }}/">{{ v }}</a>{% endfor %}
+<a href="{{ base }}library/">{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %}</a>
+<a href="{{ base }}programmes/">{% t 'Programmes' 'कार्यक्रम' %}</a></div>
+<div><h2>{% t 'Health conditions' 'स्वास्थ्य समस्या' %}</h2>
+{% for k,v in subjects.items %}<a href="{{ base }}conditions/{{ k }}/">{{ v.short }}</a>{% endfor %}</div>
+<div><h2>{% t 'About and contact' 'परिचय र सम्पर्क' %}</h2>
+<a href="{{ base }}about/">{{ pages.about }}</a><a href="{{ base }}about-hcan/">{% t 'About HCAN' 'एचसीएएनबारे' %}</a>
+<a href="{{ base }}facilities/">{% t 'Facility directory' 'स्वास्थ्य संस्था सूची' %}</a>
+<a href="{{ base }}contact/">{% t 'Contact and feedback' 'सम्पर्क र सुझाव' %}</a>
+<a href="mailto:{{ setting.contact|default:'info@hcan.org.np' }}">{{ setting.contact|default:'info@hcan.org.np' }}</a>
+<p>{% t 'Sanobharyang, Kathmandu, Nepal' 'सानोभर्‍याङ, काठमाडौं, नेपाल' %}</p>
+<a href="{% t '/admin/' '/admin/login/?language=ne' %}">{% t 'Staff sign in' 'कर्मचारी प्रवेश' %}</a></div></div>
+<div class="legal"><p>{{ disclaimer }}</p><div>
+{% for k,v in pages.items %}{% if k != 'about' and k != 'about-hcan' and k != 'urgent-help' %}<a href="{{ base }}{{ k }}/">{{ v }}</a>{% endif %}{% endfor %}
+</div><small>© {% now "Y" %} <span itemprop="name">Health Care Association of Nepal (HCAN)</span> · SWASTHYA SEWA SANG NEPAL</small></div>
+</div></footer>

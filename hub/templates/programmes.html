@@ -1,1 +1,4 @@
-<div class="rows">{% for p in programs %}<a href="{{ base }}programmes/{{ p.slug }}/">{{ p.title }} <span>→</span></a>{% endfor %}</div>
+{% load ui %}
+<div class="programs">{% for p in programs %}
+<a href="{{ base }}programmes/{{ p.slug }}/"><span class="status">{% status_label p %}</span><b>{{ p.title }}</b><i aria-hidden="true">→</i></a>
+{% endfor %}</div>

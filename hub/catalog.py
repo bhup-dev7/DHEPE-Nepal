@@ -160,3 +160,63 @@ TOOLS = {
         ],
     ),
 }
+
+# Conversation prompts, not clinical recommendations. Clinical text comes from Edition.
+DISCUSSION = {
+    "copd": (
+        "COPD",
+        "सीओपीडी",
+        "Breathing and everyday activities",
+        "सास फेर्न र दैनिक काम गर्न हुने कठिनाइ",
+        "Which changes in my breathing should I tell my care team about?",
+        "सास फेर्दा कस्तो परिवर्तन भए उपचार टोलीलाई बताउने?",
+    ),
+    "hypertension": (
+        "Hypertension",
+        "उच्च रक्तचाप",
+        "Understanding blood pressure readings",
+        "रक्तचापको नतिजा बुझ्ने तरिका",
+        "What do the two numbers in my blood pressure reading mean for me?",
+        "मेरो रक्तचापका दुई अङ्कले के जनाउँछन्?",
+    ),
+    "type-2-diabetes": (
+        "Type 2 diabetes",
+        "टाइप २ मधुमेह",
+        "Blood sugar and daily routines",
+        "रगतमा चिनीको मात्रा र दैनिकी",
+        "What should I record about my blood sugar before our next visit?",
+        "अर्को भेटअघि रगतमा चिनीको मात्राबारे के टिपेर ल्याऊँ?",
+    ),
+    "alcohol-related-liver-disease": (
+        "Alcohol-related liver disease",
+        "मदिरासँग सम्बन्धित कलेजो रोग",
+        "Alcohol use and liver health",
+        "मदिरा सेवन र कलेजोको स्वास्थ्य",
+        "Could you explain my liver test results in plain language?",
+        "मेरो कलेजोको जाँचको नतिजा सरल भाषामा बुझाइदिनुहुन्छ?",
+    ),
+    "alcohol-dependence": (
+        "Alcohol dependence syndrome",
+        "मदिरा निर्भरता सिन्ड्रोम",
+        "Finding support for alcohol use",
+        "मदिराको बानीबारे सहयोग खोज्ने तरिका",
+        "Who can I speak with privately about my drinking and the support available?",
+        "मदिरा सेवन र उपलब्ध सहयोगबारे एकान्तमा कोसँग कुरा गर्न सक्छु?",
+    ),
+    "chronic-kidney-disease": (
+        "Chronic kidney disease",
+        "दीर्घ मिर्गौला रोग",
+        "Kidney function and follow-up tests",
+        "मिर्गौलाको काम र पुनः जाँच",
+        "What have my kidney tests shown over time?",
+        "पछिल्ला जाँचहरूमा मेरो मिर्गौलाको अवस्था कस्तो देखिएको छ?",
+    ),
+    "pneumonia": (
+        "Pneumonia",
+        "निमोनिया",
+        "Lung infection and recovery",
+        "फोक्सोको सङ्क्रमण र निको हुने समय",
+        "What changes should my family look out for while I recover?",
+        "म निको हुँदै गर्दा परिवारले के कुरामा ध्यान दिनुपर्छ?",
+    ),
+}

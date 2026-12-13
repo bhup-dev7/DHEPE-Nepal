@@ -1,5 +1,10 @@
 {% load ui %}
-<div class="grid topics">{% for k,v in conditions.items %}
-<a href="{{ base }}conditions/{{ k }}/"><svg aria-hidden="true"><use href="/static/icons.svg#{% cycle 'Wind' 'HeartPulse' 'Droplet' 'Activity' 'Brain' 'HeartPlus' 'Cross' %}"/></svg>{{ v }}<span>→</span></a>
+<div class="topics">
+{% for k,v in subjects.items %}
+<a href="{{ base }}conditions/{{ k }}/">
+<svg aria-hidden="true" class="organ"><use href="/static/subjects.svg#{{ k }}"/></svg>
+<span><b>{{ v.short }}</b><small>{{ v.focus }}</small></span><i aria-hidden="true">→</i>
+</a>
 {% endfor %}
-<a class="special" href="{{ base }}library/"><svg aria-hidden="true"><use href="/static/icons.svg#BookOpen"/></svg>{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %}<span>→</span></a></div>
+<a class="special" href="{{ base }}library/"><svg aria-hidden="true"><use href="/static/icons.svg#BookOpen"/></svg><span><b>{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %}</b><small>{% t 'Browse tools and resources' 'फाराम र सामग्री हेर्नुहोस्' %}</small></span><i aria-hidden="true">→</i></a>
+</div>

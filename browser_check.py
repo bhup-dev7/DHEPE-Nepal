@@ -12,10 +12,18 @@ tree = ElementTree.fromstring(urllib.request.urlopen(base + "/sitemap.xml").read
 paths = [
     urlsplit(el.text).path for el in tree.iter() if el.tag.endswith("loc") and el.text
 ]
+paths.extend(
+    ["/en/search/", "/ne/search/", "/admin/login/", "/admin/login/?language=ne"]
+)
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
     page = browser.new_page()
-    for width in (1440, 390, 768, 320):
+    errors: list[str] = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.on(
+        "response", lambda res: errors.append(res.url) if res.status >= 400 else None
+    )
+    for width in (1440, 1280, 390, 768, 320):
         page.set_viewport_size({"width": width, "height": 980})
         for path in paths:
             response = page.goto(base + path)
@@ -35,4 +43,11 @@ with sync_playwright() as p:
     page.locator(".search button").click()
     page.get_by_text("Chronic obstructive pulmonary disease (COPD)").click()
     assert page.url.endswith("/en/conditions/copd/")
+    page.goto(base + "/ne/")
+    page.locator("#menu").click()
+    page.keyboard.press("Escape")
+    assert page.locator("#menu").get_attribute("aria-expanded") == "false"
+    page.locator("footer a[href='/ne/conditions/pneumonia/']").click()
+    assert page.url.endswith("/ne/conditions/pneumonia/")
+    assert not errors, errors
     browser.close()

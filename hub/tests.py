@@ -197,3 +197,53 @@ class PortalTests(TestCase):
         response = self.client.get("/ne/tools/family/?download=text")
         self.assertContains(response, "पारिवारिक स्वास्थ्य कार्ययोजना")
         self.assertIn("attachment", response["Content-Disposition"])
+
+    def test_public_design_in_both_languages(self):
+        from .catalog import CONDITIONS, DISCUSSION
+
+        self.assertEqual(set(CONDITIONS), set(DISCUSSION))
+        for index, lang in enumerate(("en", "ne")):
+            home = self.client.get(f"/{lang}/")
+            self.assertContains(home, "courtyard-640.webp")
+            self.assertContains(home, "family-640.webp")
+            self.assertContains(home, ("Proposed", "प्रस्तावित")[index], count=5)
+            self.assertNotContains(home, ("Latest resources", "नयाँ सामग्री")[index])
+            for key, words in DISCUSSION.items():
+                self.assertContains(home, f"/static/subjects.svg#{key}")
+                detail = self.client.get(f"/{lang}/conditions/{key}/")
+                self.assertContains(detail, words[4 + index])
+                self.assertContains(detail, f"/{lang}/tools/visit/")
+                self.assertNotContains(detail, "Test edition")
+
+    def test_language_keeps_topic_and_search(self):
+        response = self.client.get("/en/library/?condition=copd&q=visit&language=en")
+        self.assertContains(response, 'href="/ne/library/?condition=copd&amp;q=visit"')
+        self.assertContains(
+            self.client.get("/ne/contact/?type=feedback"), 'value="feedback" selected'
+        )
+
+    def test_reviewed_resource_appears_and_disappears(self):
+        self.item.kind = "article"
+        self.item.featured = True
+        self.item.save()
+        self.release()
+        self.assertContains(self.client.get("/en/"), "Featured resources")
+        self.assertContains(self.client.get("/en/conditions/copd/"), self.item.title)
+        self.assertNotContains(self.client.get("/ne/conditions/copd/"), self.item.title)
+        transition(self.publisher, self.item.pk, "withdraw")
+        self.assertNotContains(self.client.get("/en/"), self.item.title)
+
+    @override_settings(DEBUG=False)
+    def test_error_and_staff_shell(self):
+        self.assertContains(
+            self.client.get("/ne/missing/"), "पृष्ठ भेटिएन", status_code=404
+        )
+        self.assertContains(self.client.get("/admin/login/"), "staff.css")
+        self.assertEqual(self.client.get("/admin/").status_code, 302)
+
+    def test_staff_sign_in_languages(self):
+        page = self.client.get("/admin/login/?language=ne")
+        self.assertContains(page, "प्रयोगकर्ता नाम")
+        self.assertContains(page, 'name="csrfmiddlewaretoken"')
+        self.assertContains(page, 'name="password"')
+        self.assertContains(self.client.get("/admin/login/"), "Username")
