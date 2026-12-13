@@ -1,0 +1,52 @@
+{% load ui %}<!doctype html>
+<html lang="{{ lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}{% if area %} · DHEPE Nepal{% else %} · {% t 'Health education for everyone' 'सबैका लागि स्वास्थ्य शिक्षा' %}{% endif %}</title>
+<meta name="description" content="{{ title }} · {% t 'Health education for patients, families and health workers in Nepal.' 'नेपालका बिरामी, परिवार र स्वास्थ्यकर्मीका लागि स्वास्थ्य शिक्षा।' %}">
+<link rel="canonical" href="{{ canonical }}"><meta property="og:title" content="{{ title }}"><meta property="og:url" content="{{ canonical }}"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/static/site.css"><script defer src="/static/site.js"></script></head>
+<body><a href="#main" class="skip">{% t 'Skip to content' 'मुख्य भागमा जानुहोस्' %}</a>
+<header><div class="wrap top">
+<a href="{{ base }}"><img class="logo" src="/static/identity.png" alt="DHEPE Nepal"></a>
+<nav id="nav" aria-label="{% t 'Main' 'मुख्य' %}">
+<a href="{{ base }}conditions/">{% t 'Conditions' 'स्वास्थ्य समस्या' %}</a>
+<a href="{{ base }}library/">{% t 'Health library' 'पुस्तकालय' %}</a>
+<a href="{{ base }}programmes/">{% t 'Programmes' 'कार्यक्रम' %}</a>
+<a href="{{ base }}facilities/">{% t 'Find a facility' 'संस्था खोज्नुहोस्' %}</a>
+<a href="{{ base }}contact/">{% t 'Contact' 'सम्पर्क' %}</a></nav>
+<a href="{{ base }}search/" aria-label="{% t 'Search' 'खोज्नुहोस्' %}"><svg><use href="/static/icons.svg#Search"/></svg></a>
+<a class="lang" href="{{ alt }}" lang="{% t 'ne' 'en' %}"><svg><use href="/static/icons.svg#Languages"/></svg> {% t 'नेपाली' 'English' %}</a>
+<button id="menu" aria-label="{% t 'Menu' 'मेनु' %}" aria-expanded="false" aria-controls="nav"><svg><use href="/static/icons.svg#Menu"/></svg></button></div>
+<a class="alert" href="{{ base }}urgent-help/"><div class="wrap"><svg><use href="/static/icons.svg#CircleAlert"/></svg>{% t 'Need urgent help?' 'तुरुन्त सहायता चाहियो?' %}<span>{% t 'Where to get help' 'कहाँ जाने' %} →</span></div></a>
+{% if setting.notice %}<p class="wrap">{{ setting.notice }}</p>{% endif %}</header>
+<main id="main">
+{% if not area %}
+<section class="hero"><div class="wrap">
+<strong>{% t 'One Nepal. One Health Education Platform.' 'एक नेपाल। एक स्वास्थ्य शिक्षा मञ्च।' %}</strong>
+<h1>{% t 'Health information you can understand and use.' 'स्वास्थ्य जानकारी, सजिलो भाषामा' %}</h1>
+<p>{% t 'DHEPE Nepal helps patients, families, caregivers and health workers find clear, practical health education.' 'डीएचईपीई नेपालले बिरामी, परिवार, हेरचाहकर्ता र स्वास्थ्यकर्मीलाई सरल र व्यावहारिक स्वास्थ्य शिक्षा खोज्न सघाउँछ।' %}</p>
+<form class="search" action="{{ base }}search/" role="search"><svg><use href="/static/icons.svg#Search"/></svg><input name="q" aria-label="{% t 'Search' 'खोज्नुहोस्' %}" placeholder="{% t 'Search a condition or topic' 'रोग वा विषय खोज्नुहोस्' %}"><button>{% t 'Search' 'खोज्नुहोस्' %}</button></form>
+<div class="quick"><a href="{{ base }}conditions/">{% t 'Explore health conditions' 'स्वास्थ्य समस्या हेर्नुहोस्' %} →</a><a href="{{ base }}library/">{% t 'Explore health library' 'पुस्तकालय हेर्नुहोस्' %} →</a></div></div></section>
+<div class="wrap"><div class="audience">{% for k,v in audiences.items %}{% if not forloop.last %}
+<a href="{{ base }}{{ k }}/"><svg><use href="/static/icons.svg#{% cycle 'UserRound' 'HeartHandshake' 'Stethoscope' %}"/></svg>
+<span><b>{% if lang == 'ne' %}{% cycle 'म बिरामी हुँ' 'म हेरचाहकर्ता हुँ' 'म स्वास्थ्यकर्मी हुँ' %}{% else %}{% cycle 'I am a patient' 'I am a caregiver' 'I am a health worker' %}{% endif %}</b><br>
+{% if lang == 'ne' %}{% cycle 'आफ्नो हेरचाह बुझ्नुहोस्' 'परिवारलाई सहयोग गर्नुहोस्' 'परामर्श सामग्री हेर्नुहोस्' %}{% else %}{% cycle 'Understand your care' 'Support a family member' 'Find counselling tools' %}{% endif %}</span>→</a>{% endif %}{% endfor %}</div>
+<h2>{% t 'Choose a health condition' 'स्वास्थ्य समस्या छान्नुहोस्' %}</h2>{% include 'conditions.html' %}
+<h2>{% t 'Featured tools' 'उपयोगी सामग्री' %}</h2><div class="rows">{% for k,v in tools.items %}<a href="{{ base }}tools/{{ k }}/">{{ v }} →</a>{% endfor %}</div>
+{% include "cards.html" with items=featured silent=True %}
+<h2>{% t 'Programmes' 'कार्यक्रम' %}</h2>{% include 'programmes.html' %}
+<h2>{% t 'Latest educational resources' 'नयाँ शैक्षिक सामग्री' %}</h2>{% include "cards.html" with items=latest %}
+<h2>{% t 'About DHEPE Nepal' 'डीएचईपीई नेपालबारे' %}</h2>
+<p>{% t 'Health Care Association of Nepal (HCAN) developed this initiative to connect health education with care at home and in the community.' 'एचसीएएनले स्वास्थ्य शिक्षालाई घर र समुदायको हेरचाहसँग जोड्न यो पहल विकास गरेको हो।' %}</p>
+<div class="quick"><a href="{{ base }}about/">{{ pages.about }} →</a><a href="{{ base }}about-hcan/">{% t 'About HCAN' 'एचसीएएनबारे' %} →</a><a href="{{ base }}institutions/">{{ audiences.institutions }} →</a></div>
+{% else %}
+<div class="wrap inner"><a class="back" href="{{ base }}">← {% t 'Home' 'गृहपृष्ठ' %}</a>
+<h1>{{ title }}</h1>
+{% include "inside.html" %}
+{% endif %}
+</div></main>
+<footer itemscope itemtype="https://schema.org/Organization"><div class="wrap">
+<b itemprop="name">DHEPE Nepal</b><p>{{ disclaimer }}</p>
+<div class="links">{% for k,v in audiences.items %}<a href="{{ base }}{{ k }}/">{{ v }}</a>{% endfor %}<a href="{{ base }}contact/">{% t 'Contact and feedback' 'सम्पर्क र सुझाव' %}</a><a href="/admin/">{% t 'Staff sign in' 'कर्मचारी प्रवेश' %}</a></div>
+<div class="links">{% for k,v in pages.items %}<a href="{{ base }}{{ k }}/">{{ v }}</a>{% endfor %}</div>
+<small>Health Care Association of Nepal · Sanobharyang, Kathmandu, Nepal</small></div></footer></body></html>

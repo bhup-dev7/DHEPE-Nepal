@@ -1,0 +1,12 @@
+{% extends "admin/index.html" %}
+{% load ui %}
+{% block content %}
+{% overview as stats %}
+{% if perms.hub.view_message %}<p><a href="/admin/hub/message/?resolved__exact=0">Open feedback and enquiries ({{ stats.open }})</a></p>{% endif %}
+{% if perms.hub.view_edition %}<p>{{ stats.submitted }} awaiting review · {{ stats.live }} live · {{ stats.due }} overdue and hidden</p>
+<p><a href="/admin/hub/edition/?kind=condition">Conditions</a> · <a href="/admin/hub/edition/?kind=video">Videos</a> · <a href="/admin/hub/edition/?kind=audio">Audio</a> · <a href="/admin/hub/edition/?kind=pdf">PDFs</a></p>{% endif %}
+{% if perms.hub.view_edition %}
+<p><a href="/admin/hub/edition/?state=submitted">Submitted for review</a> · <a href="/admin/hub/edition/?state=clinical+review">Clinical review</a> · <a href="/admin/hub/edition/?language=ne">Nepali translations</a> · <a href="/admin/hub/edition/?state=published">Publication register</a></p>
+{% endif %}
+{{ block.super }}
+{% endblock %}

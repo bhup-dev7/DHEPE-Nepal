@@ -1,0 +1,5 @@
+{% load ui %}
+<div class="grid topics">{% for k,v in conditions.items %}
+<a href="{{ base }}conditions/{{ k }}/"><svg aria-hidden="true"><use href="/static/icons.svg#{% cycle 'Wind' 'HeartPulse' 'Droplet' 'Activity' 'Brain' 'HeartPlus' 'Cross' %}"/></svg>{{ v }}<span>→</span></a>
+{% endfor %}
+<a class="special" href="{{ base }}library/"><svg aria-hidden="true"><use href="/static/icons.svg#BookOpen"/></svg>{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %}<span>→</span></a></div>
