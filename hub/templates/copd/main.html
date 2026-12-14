@@ -1,0 +1,69 @@
+{% load ui %}
+<article class="cp {% if item.layout == 'leaflet' %}booklet{% endif %}">
+{% if review_mode %}<div role="note" class="draft">{% t 'Staff preview · Includes unapproved drafts · Do not distribute' 'कर्मचारीका लागि मस्यौदा · स्वीकृति बाँकी · वितरण नगर्नुहोस्' %}</div>{% endif %}
+<div class="cp-top"><div class="wrap">
+<div class="crumb"><a href="{{ base }}conditions/">{% t 'Health conditions' 'स्वास्थ्य समस्या' %}</a> / {% if not is_index %}<a href="{{ origin }}">{% t 'COPD' 'सीओपीडी' %}</a>{% else %}{% t 'COPD' 'सीओपीडी' %}{% endif %}</div>
+<div class="cp-title"><div>{% include "copd/brand.html" %}
+<h1>{{ title }}</h1>
+{% if item %}<p>{{ item.summary }}</p>{% else %}<p>{{ subject.focus }}</p>{% endif %}
+<div class="quick">
+{% if is_index %}<a class="btn" href="#learn">{% if papers %}{% t 'Start learning' 'सिक्न सुरु गरौँ' %}{% else %}{% t 'Prepare for a visit' 'भेटको तयारी' %}{% endif %} ↓</a>
+{% else %}<button data-print>{% t 'Print or save PDF' 'छाप्नुहोस् वा पीडीएफमा राख्नुहोस्' %}</button>{% endif %}
+<a class="redlink" href="{% if alerts and is_index or item.layout == 'urgent' or item.layout == 'leaflet' %}#warning{% elif alerts %}{{ alerts.address }}#warning{% else %}{{ base }}urgent-help/{% endif %}"><svg aria-hidden="true"><use href="/static/icons.svg#CircleAlert"/></svg> {% t 'Urgent help' 'तत्काल सहयोग' %}</a>
+</div></div>
+{% if item.picture %}<figure><img class="cover" src="/copd-media/{{ item.pk }}/picture/{% if review_mode %}?preview=1{% endif %}" alt="{{ item.alt_text }}"><figcaption>{{ item.caption }}</figcaption></figure>
+{% elif is_index %}<img class="cover" width="990" height="660" src="/static/copd-walk.webp" alt="{% t 'A man pauses for breath on an uphill path with his daughter nearby. Illustration.' 'उकालोमा सास फेर्न रोकिएका व्यक्ति र नजिकै उनकी छोरीको चित्र।' %}">
+{% else %}<svg class="paper-icon" aria-hidden="true"><use href="/static/copd-icons.svg#{{ item.badge }}"/></svg>{% endif %}
+</div></div></div>
+<div class="wrap cp-body">
+{% if is_index %}
+{% if module %}<p class="lead">{{ module.overview }}</p>{% endif %}
+{% include 'copd/alerts.html' %}
+<section {% if papers %}id="learn"{% endif %}>
+<h2>{% t 'COPD learning papers' 'सीओपीडीबारे पढौँ' %}</h2>
+{% if leaflet %}<a class="leaflink" href="{{ leaflet.address }}"><svg aria-hidden="true"><use href="/static/icons.svg#BookOpen"/></svg>{{ leaflet.title }} <i>→</i></a>{% endif %}
+{% if papers %}<div class="papers">{% for p in papers %}<a href="{{ p.address }}">
+{% if p.picture %}<img alt="{{ p.alt_text }}" loading="lazy" src="/copd-media/{{ p.pk }}/picture/{% if review_mode %}?preview=1{% endif %}">{% else %}<svg aria-hidden="true"><use href="/static/copd-icons.svg#{{ p.badge }}"/></svg>{% endif %}
+{% if p.featured %}<small>{% t 'Featured' 'छानिएको' %}</small>{% endif %}
+<h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span>{% t 'Read paper' 'पढ्नुहोस्' %} →</span></a>{% endfor %}</div>
+{% else %}<p class="notice">{% t 'Clinically reviewed COPD papers are not yet available in this language. You can still prepare for your appointment.' 'यस भाषामा समीक्षा भएका सीओपीडी सामग्री उपलब्ध छैनन्। भेटको तयारीका लागि तलका फाराम प्रयोग गर्न सक्नुहुन्छ।' %}</p>{% endif %}</section>
+<section class="prepare" {% if not papers %}id="learn"{% endif %}><div><h2>{% t 'Ask at your next visit' 'अर्को भेटमा सोध्नुहोस्' %}</h2><blockquote>“{{ subject.question }}”</blockquote></div>
+<div class="sheets"><a href="{{ base }}tools/visit/?condition=copd">{{ tools.visit }} <i>→</i></a><a href="{{ base }}tools/care/">{{ tools.care }} <i>→</i></a><a href="{{ base }}tools/family/">{{ tools.family }} <i>→</i></a><a href="{{ base }}tools/teach/">{{ tools.teach }} <i>→</i></a></div></section>
+{% if extras %}<section><h2>{% t 'More resources' 'थप सामग्री' %}</h2><div class="rows">{% for e in extras %}<a href="{{ e.address }}">{{ e.title }} →</a>{% endfor %}</div></section>{% endif %}
+{% elif item.layout == 'leaflet' %}
+{% include "copd/leaflet.html" %}
+{% else %}
+<div class="reading">
+{% if item.layout == "urgent" %}{% include "copd/alerts.html" %}{% endif %}
+{{ item.overview|linebreaks }}
+{% if item.slug == "copd-understanding" %}{% include 'copd/air.html' %}{% endif %}
+{% if item.slug == "copd-spirometry" %}{% include 'copd/test.html' %}{% endif %}
+{% if item.parts.action %}{% include 'copd/tiles.html' with blocks=item.parts.action %}{% endif %}
+{% if item.parts.risk %}{% include 'copd/tiles.html' with blocks=item.parts.risk %}{% endif %}
+{% if item.slug == 'copd-caregiver' %}{% include 'copd/notes.html' with caregiver=True %}{% elif item.slug == 'copd-inhalers' or item.slug == 'copd-hospital' %}{% include 'copd/notes.html' %}{% endif %}
+{% if item.file and item.kind == 'graphic' and not review_mode %}<img alt="{{ item.alt_text|default:item.summary }}" src="/files/{{ item.pk }}/?play">{% elif item.file and item.kind == 'audio' and not review_mode %}<audio controls preload="none" src="/files/{{ item.pk }}/?play"></audio>{% endif %}
+{% if item.file and item.kind != 'video' %}<a class="btn" href="{% if review_mode %}/review-file/{{ item.pk }}/{% else %}/files/{{ item.pk }}/{% endif %}" download>{% t 'Download' 'डाउनलोड गर्नुहोस्' %} · {{ item.file.size|filesizeformat }}</a>{% endif %}
+</div>
+{% endif %}
+{% if item.layout != 'leaflet' %}
+<div class="reading">
+{% for k,heading,body in item.more %}<h2>{{ heading }}</h2>{{ body|linebreaks }}{% endfor %}
+{% for block in item.instructions %}<div class="block {{ block.kind }}"><h2>{{ block.heading }}</h2>{% if block.kind == 'steps' %}<ol>{% for line in block.body.splitlines %}<li>{{ line }}</li>{% endfor %}</ol>{% else %}{{ block.body|linebreaks }}{% endif %}</div>{% endfor %}
+</div>
+{% if series or item.kind == 'video' or is_index and review_mode %}{% include "copd/video.html" %}{% endif %}
+{% if item.associated %}<section><h2>{% t 'Related lessons' 'सम्बन्धित पाठ' %}</h2><div class="rows">{% for lesson in item.associated %}<a href="{{ lesson.address }}">{{ lesson.title }} →</a>{% endfor %}</div></section>{% endif %}
+{% if item.parts.faq %}<section><h2>{% t 'Common questions' 'धेरै सोधिने प्रश्न' %}</h2>
+{% for b in item.parts.faq %}<details><summary>{{ b.heading }}</summary>{{ b.body|linebreaks }}</details>{% endfor %}</section>{% endif %}
+{% if item.parts.glossary %}<section><h2>{% t 'Words you may hear' 'जाँचमा सुनिने शब्दहरू' %}</h2>
+<dl>{% for b in item.parts.glossary %}<dt>{{ b.heading }}</dt><dd>{{ b.body }}</dd>{% endfor %}</dl></section>{% endif %}
+{% endif %}
+{% if item %}<section class="sources">
+<h2>{% t 'Sources and review' 'स्रोत र समीक्षा' %}</h2>
+{% for r in item.parts.reference %}<a href="{{ r.link }}" lang="en">{{ r.heading }}</a> · {{ r.body }}<br>{% empty %}{{ item.sources|linebreaks }}{% endfor %}
+{% if item.reviewer_name %}<p>{% t 'Clinical review' 'चिकित्सकीय समीक्षा' %} · {{ item.reviewer_name }} · {{ item.reviewed|date:"Y-m-d" }} {% if item.published %}· {% t 'Published' 'प्रकाशित' %} {{ item.published|date:"Y-m-d" }}{% endif %} · v{{ item.version }} · {% t 'Next review' 'अर्को समीक्षा' %} {{ item.review_due|date:"Y-m-d" }}</p>{% endif %}
+<small>{{ disclaimer }}</small></section>{% endif %}
+{% if is_index %}<section><h2>{% t 'Other health topics' 'अन्य स्वास्थ्य विषय' %}</h2><div class="quick">{% for slug,name in related_topics %}<a href="{{ base }}conditions/{{ slug }}/">{{ name }} →</a>{% endfor %}<a href="{{ base }}conditions/">{% t 'All conditions' 'सबै विषय' %} →</a></div></section>
+{% else %}<div class="quick">{% if previous %}<a href="{{ previous.address }}">← {{ previous.title }}</a>{% endif %}<a href="{{ origin }}">{% t 'All COPD resources' 'सीओपीडीका सबै सामग्री' %}</a>{% if following %}<a href="{{ following.address }}">{{ following.title }} →</a>{% endif %}</div>{% endif %}
+<div class="quick"><a href="{{ base }}contact/?type=feedback&topic={{ key }}">{% t 'Give feedback' 'सुझाव दिनुहोस्' %} →</a><a href="{{ base }}library/?condition=copd">{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %} →</a></div>
+</div>
+</article>

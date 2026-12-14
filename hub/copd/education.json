@@ -1,0 +1,1616 @@
+[
+  {
+    "slug": "copd",
+    "language": "en",
+    "kind": "condition",
+    "layout": "module",
+    "title": "COPD and my breathing",
+    "summary": "Do you get more out of breath when walking than you used to?",
+    "overview": "Learn how to manage daily tasks, prepare for a check-up and recognise when you need help.",
+    "sources": "WHO · COPD · GOLD · 2026 report and pocket guide · NHLBI · Symptoms",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 0,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "ClipboardList",
+        "body": "Write down what has changed and take your questions to your next visit.",
+        "position": 80
+      },
+      {
+        "kind": "faq",
+        "heading": "Can I have COPD if I never smoked?",
+        "body": "Yes. Long exposure to other smoke or dust can also contribute. Ask about a breathing test.",
+        "symbol": "",
+        "position": 1
+      },
+      {
+        "kind": "faq",
+        "heading": "Can a cough alone confirm COPD?",
+        "body": "No. A clinician checks for other causes and uses spirometry to confirm COPD.",
+        "symbol": "",
+        "position": 2
+      },
+      {
+        "kind": "faq",
+        "heading": "Do I need oxygen if I feel breathless?",
+        "body": "Breathlessness alone cannot tell you. Your team needs to assess your oxygen levels and needs.",
+        "symbol": "",
+        "position": 3
+      },
+      {
+        "kind": "glossary",
+        "heading": "Sputum",
+        "body": "Mucus that you cough up from your airways.",
+        "symbol": "",
+        "position": 4
+      },
+      {
+        "kind": "glossary",
+        "heading": "Flare-up",
+        "body": "Symptoms become noticeably worse than usual.",
+        "symbol": "",
+        "position": 5
+      },
+      {
+        "kind": "glossary",
+        "heading": "Spirometry",
+        "body": "A test of how much and how quickly you can blow air out.",
+        "symbol": "",
+        "position": 6
+      },
+      {
+        "kind": "related",
+        "heading": "",
+        "body": "pneumonia",
+        "symbol": "",
+        "position": 7
+      },
+      {
+        "kind": "related",
+        "heading": "",
+        "body": "hypertension",
+        "symbol": "",
+        "position": 8
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd",
+    "language": "ne",
+    "kind": "condition",
+    "layout": "module",
+    "title": "सीओपीडी र मेरो सास",
+    "summary": "हिँड्दा पहिलेभन्दा धेरै सास फुल्छ?",
+    "overview": "दैनिक काम सहज बनाउने तरिका, जाँचको तयारी र मद्दत माग्नुपर्ने समयबारे बुझ्नुहोस्।",
+    "sources": "WHO · COPD · GOLD · 2026 report and pocket guide · NHLBI · Symptoms",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 0,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "ClipboardList",
+        "body": "के परिवर्तन भएको छ टिप्नुहोस् र जाँचमा आफ्ना प्रश्न लैजानुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "faq",
+        "heading": "धूमपान नगरे पनि सीओपीडी हुन सक्छ?",
+        "body": "सक्छ। लामो समय धुवाँ वा धुलोमा बस्दा पनि जोखिम हुन्छ। सासको जाँचबारे सोध्नुहोस्।",
+        "symbol": "",
+        "position": 1
+      },
+      {
+        "kind": "faq",
+        "heading": "खोकी लाग्दैमा सीओपीडी हो?",
+        "body": "होइन। स्वास्थ्यकर्मीले अरू कारण खोज्छन् र स्पाइरोमेट्री जाँचबाट सीओपीडी पुष्टि गर्छन्।",
+        "symbol": "",
+        "position": 2
+      },
+      {
+        "kind": "faq",
+        "heading": "सास फुल्दैमा अक्सिजन चाहिन्छ?",
+        "body": "सास फुलेकै आधारमा थाहा हुँदैन। स्वास्थ्यकर्मीले अक्सिजनको स्तर र आवश्यकता जाँच्नुपर्छ।",
+        "symbol": "",
+        "position": 3
+      },
+      {
+        "kind": "glossary",
+        "heading": "खकार",
+        "body": "खोक्दा सासनलीबाट निस्कने बाक्लो पदार्थ।",
+        "symbol": "",
+        "position": 4
+      },
+      {
+        "kind": "glossary",
+        "heading": "रोग बल्झिनु",
+        "body": "लक्षण सधैँभन्दा बढी हुनु।",
+        "symbol": "",
+        "position": 5
+      },
+      {
+        "kind": "glossary",
+        "heading": "स्पाइरोमेट्री",
+        "body": "कति हावा कति छिटो फुक्न सकिन्छ भनेर गरिने जाँच।",
+        "symbol": "",
+        "position": 6
+      },
+      {
+        "kind": "related",
+        "heading": "",
+        "body": "pneumonia",
+        "symbol": "",
+        "position": 7
+      },
+      {
+        "kind": "related",
+        "heading": "",
+        "body": "hypertension",
+        "symbol": "",
+        "position": 8
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-understanding",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "What happens in COPD?",
+    "summary": "COPD means chronic obstructive pulmonary disease. It is a long-term lung condition.",
+    "overview": "Air normally moves in and out through open breathing tubes. In COPD, swelling and mucus can narrow these tubes. Damage to tiny air sacs can also trap air. Breathing out takes more effort.\nTreatment and support can make everyday activities easier.",
+    "sources": "WHO · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": true,
+    "position": 10,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Wind",
+        "body": "Tell a health worker which daily task has become harder.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-understanding",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "सीओपीडीमा के हुन्छ?",
+    "summary": "सीओपीडी फोक्सोको दीर्घकालीन रोग हो।",
+    "overview": "सामान्यतया खुला सासनलीबाट हावा भित्र र बाहिर जान्छ। सीओपीडीमा सुन्निएर वा खकार जमेर नली साँघुरो हुन सक्छ। फोक्सोका साना हावाका थैली बिग्रिँदा हावा भित्रै अड्किन सक्छ। त्यसैले सास बाहिर फाल्न गाह्रो हुन्छ।\nउपचार र सहयोगले दैनिक काम सहज हुन सक्छ।",
+    "sources": "WHO · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": true,
+    "position": 10,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Wind",
+        "body": "कुन काम गर्दा बढी सास फुल्छ स्वास्थ्यकर्मीलाई बताउनुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-risks",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "What can affect my lungs?",
+    "summary": "Smoke and dust can harm lungs over many years.",
+    "overview": "Smoking and breathing other people’s smoke both matter. Cooking with wood, dung or crop waste in an enclosed kitchen can expose the whole family. Dust, fumes and chemicals at work and polluted outdoor air can add to exposure.\nChildhood lung illness and, less commonly, inherited conditions can also play a part.",
+    "sources": "WHO · COPD · WHO · Household air pollution",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 20,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "House",
+        "body": "Tell your team about your cooking fuel, home and work.",
+        "position": 80
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "Tobacco smoke",
+        "symbol": "Cigarette",
+        "position": 1
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "Cooking smoke",
+        "symbol": "CookingPot",
+        "position": 2
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "Dust and fumes at work",
+        "symbol": "HardHat",
+        "position": 3
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "Outdoor air pollution",
+        "symbol": "Factory",
+        "position": 4
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · Household air pollution",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-risks",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "फोक्सोलाई के कुराले असर गर्छ?",
+    "summary": "वर्षौँसम्म धुवाँ र धुलोमा बस्दा फोक्सोमा असर पर्न सक्छ।",
+    "overview": "आफूले धूमपान गर्दा र अरूले तानेको धुवाँमा बस्दा जोखिम हुन्छ। बन्द भान्सामा दाउरा, गुइँठा वा बालीका अवशेष बाल्दा परिवारका अरूलाई पनि धुवाँ लाग्छ। कामको धुलो, धुवाँ, रसायन र बाहिरको प्रदूषणले पनि असर गर्न सक्छ।\nबाल्यकालमा फोक्सोको रोग र कहिलेकाहीँ वंशाणुगत कारणले पनि जोखिम बढाउन सक्छ।",
+    "sources": "WHO · COPD · WHO · Household air pollution",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 20,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "House",
+        "body": "चुलोमा के बाल्नुहुन्छ र कहाँ काम गर्नुहुन्छ बताउनुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "सुर्तीको धुवाँ",
+        "symbol": "Cigarette",
+        "position": 1
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "चुलोको धुवाँ",
+        "symbol": "CookingPot",
+        "position": 2
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "काममा धुलो र धुवाँ",
+        "symbol": "HardHat",
+        "position": 3
+      },
+      {
+        "kind": "risk",
+        "heading": "",
+        "body": "बाहिरी वायु प्रदूषण",
+        "symbol": "Factory",
+        "position": 4
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · Household air pollution",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-symptoms",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "What changes should I notice?",
+    "summary": "A cough that stays, phlegm or getting out of breath on a familiar walk deserve attention.",
+    "overview": "You might hear a whistle when breathing, feel tightness in the chest or need to stop more often. Symptoms alone cannot confirm COPD. Other problems can feel similar. Early assessment helps identify the cause.\nIf symptoms persist, especially after years around smoke or dust, ask for an assessment.",
+    "sources": "WHO · COPD · NHLBI · Symptoms · NHS · COPD",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 30,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Activity",
+        "body": "Describe when it started and how it differs from your usual day.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-symptoms",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "कस्ता परिवर्तनमा ध्यान दिने?",
+    "summary": "लामो समय खोकी लाग्नु, खकार आउनु वा सधैँ हिँड्ने बाटोमा सास फुल्नुमा ध्यान दिनुहोस्।",
+    "overview": "सास फेर्दा स्याँस्याँ हुने, छाती कसिएको जस्तो हुने वा काममा पटकपटक रोकिनुपर्ने हुन सक्छ। लक्षणले मात्रै सीओपीडी पुष्टि हुँदैन। अरू रोगमा पनि यस्तै हुन सक्छ। समयमै जाँच गर्दा कारण पत्ता लगाउन मद्दत हुन्छ।\nविशेषगरी लामो समय धुलो वा धुवाँमा बसेको र लक्षण रहिरहेमा जाँच गराउनुहोस्।",
+    "sources": "WHO · COPD · NHLBI · Symptoms · NHS · COPD",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 30,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Activity",
+        "body": "कहिलेदेखि भयो र पहिलाभन्दा के फरक छ बताउनुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-spirometry",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "My breathing test",
+    "summary": "Spirometry checks how quickly and how much air you can blow out.",
+    "overview": "A health worker asks about symptoms, smoking, work and cooking smoke. They check whether the test is safe for you and show you what to do.\nYou sit, take a deep breath in and blow hard and long through a mouthpiece. You repeat the test and may repeat it after an inhaler. The clinician interprets the results with your history. Other tests, such as an X-ray, may help look for other causes.",
+    "sources": "NHS · Spirometry · WHO · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 40,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Stethoscope",
+        "body": "Ask what the result means. Follow the testing team’s instructions about medicines.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Spirometry",
+        "link": "https://www.nhs.uk/tests-and-treatments/spirometry/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-spirometry",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "मेरो सासको जाँच",
+    "summary": "स्पाइरोमेट्रीले कति हावा कति छिटो फुक्न सकिन्छ भनेर जाँच्छ।",
+    "overview": "स्वास्थ्यकर्मीले लक्षण, धूमपान, काम र चुलोको धुवाँबारे सोध्छन्। जाँच गर्न मिल्छ कि हेरेर तरिका देखाउँछन्।\nबसेर लामो सास तानेपछि मुखमा नली च्यापेर जोडले र लामो समय फुक्नुपर्छ। यो जाँच पटकपटक र कहिलेकाहीँ इनहेलरपछि पनि गरिन्छ। स्वास्थ्यकर्मीले तपाईंको विवरणसँग नतिजा मिलाएर बुझाउँछन्। अरू कारण खोज्न एक्सरे जस्ता जाँच पनि गर्न सक्छन्।",
+    "sources": "NHS · Spirometry · WHO · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 40,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Stethoscope",
+        "body": "नतिजाको अर्थ सोध्नुहोस्। औषधिबारे जाँच गर्ने टोलीको निर्देशन मान्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Spirometry",
+        "link": "https://www.nhs.uk/tests-and-treatments/spirometry/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-daily-care",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "What can I do today?",
+    "summary": "Choose one manageable change to discuss with your family.",
+    "overview": "Before travelling, plan rest stops and access to your medicines. Take your written instructions and arrange help if needed.",
+    "sources": "WHO · COPD · NHS · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": true,
+    "position": 50,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "CalendarDays",
+        "body": "What is one change I can make this week?",
+        "position": 80
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "Ask for help to quit smoking.",
+        "symbol": "CigaretteOff",
+        "position": 1
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "Reduce cooking smoke and vent it outdoors.",
+        "symbol": "CookingPot",
+        "position": 2
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "Walk at your own pace and take breaks.",
+        "symbol": "Footprints",
+        "position": 3
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "Ask about balanced meals that suit you.",
+        "symbol": "Salad",
+        "position": 4
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "Ask which vaccines are right for you.",
+        "symbol": "Syringe",
+        "position": 5
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "Wash your hands with soap and water.",
+        "symbol": "Droplets",
+        "position": 6
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-daily-care",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "आजदेखि के गर्न सक्छु?",
+    "summary": "परिवारसँग सल्लाह गरेर गर्न सकिने एउटा काम रोज्नुहोस्।",
+    "overview": "यात्राअघि आराम गर्ने ठाउँ र औषधिको व्यवस्था मिलाउनुहोस्। लिखित निर्देशन लैजानुहोस् र आवश्यक सहयोग मिलाउनुहोस्।",
+    "sources": "WHO · COPD · NHS · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": true,
+    "position": 50,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "CalendarDays",
+        "body": "यो हप्ता म कुन एउटा काम गर्न सक्छु?",
+        "position": 80
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "धूमपान छोड्न सहयोग माग्नुहोस्।",
+        "symbol": "CigaretteOff",
+        "position": 1
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "भान्साको धुवाँ कम गर्नुहोस् र बाहिर जाने बाटो बनाउनुहोस्।",
+        "symbol": "CookingPot",
+        "position": 2
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "आफ्नो गतिमा हिँड्नुहोस् र बीचमा आराम गर्नुहोस्।",
+        "symbol": "Footprints",
+        "position": 3
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "आफूलाई मिल्ने सन्तुलित खानाबारे सोध्नुहोस्।",
+        "symbol": "Salad",
+        "position": 4
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "आफूलाई कुन खोप चाहिन्छ भनेर सोध्नुहोस्।",
+        "symbol": "Syringe",
+        "position": 5
+      },
+      {
+        "kind": "action",
+        "heading": "",
+        "body": "साबुनपानीले हात धुनुहोस्।",
+        "symbol": "Droplets",
+        "position": 6
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-clean-air",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "Less smoke at home",
+    "summary": "A smoke-free room helps everyone who shares it.",
+    "overview": "Ask visitors and family to keep the home free of tobacco smoke. Seek support to stop smoking. Where practical, choose cleaner cooking such as electricity.\nHelp smoke escape outdoors and keep away from the fire when possible. Opening a window alone cannot make a smoky stove safe.",
+    "sources": "WHO · Household air pollution · WHO · COPD",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 60,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "CookingPot",
+        "body": "Ask who can help reduce cooking smoke in your home.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · Household air pollution",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-clean-air",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "घरमा धुवाँ कम गरौँ",
+    "summary": "धुवाँरहित कोठाले सबैलाई फाइदा गर्छ।",
+    "overview": "परिवार र पाहुनालाई घरभित्र धूमपान नगर्न अनुरोध गर्नुहोस्। धूमपान छोड्न सहयोग लिनुहोस्। सम्भव भए विद्युतीय चुलो जस्ता सफा विकल्प रोज्नुहोस्।\nधुवाँ बाहिर निस्कने व्यवस्था गर्नुहोस् र सकेसम्म चुलोबाट टाढा बस्नुहोस्। झ्याल खोल्दैमा धुवाँ आउने चुलो सुरक्षित हुँदैन।",
+    "sources": "WHO · Household air pollution · WHO · COPD",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 60,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "CookingPot",
+        "body": "घरको धुवाँ घटाउन कसले सघाउन सक्छ भनेर सल्लाह गर्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · Household air pollution",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-inhalers",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "How do I use my inhaler?",
+    "summary": "Different devices need different techniques.",
+    "overview": "Use your own inhaler as prescribed. Some are used regularly and others for relief. Ask which applies to yours. Do not change your prescription yourself.\nAsk your health worker to demonstrate your exact device. Show them how you use it and ask them to check. Repeat this whenever your device changes.",
+    "sources": "WHO · COPD · NICE · Discharge care bundle",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": true,
+    "position": 70,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "ClipboardList",
+        "body": "Bring your devices and prescription. Arrange refills before they run out and record your next review.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NICE · Discharge care bundle",
+        "link": "https://www.nice.org.uk/guidance/qs10/chapter/Quality-statement-8-Hospital-discharge-care-bundle",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-inhalers",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "इनहेलर कसरी चलाउने?",
+    "summary": "इनहेलरअनुसार चलाउने तरिका फरक हुन्छ।",
+    "overview": "आफ्नो इनहेलर तोकिएअनुसार प्रयोग गर्नुहोस्। कुनै नियमित र कुनै गाह्रो हुँदा राहतका लागि हुन्छन्। आफ्नो कुन हो सोध्नुहोस्। औषधि आफैँ नफेर्नुहोस्।\nआफ्नै उपकरण चलाएर देखाउन लगाउनुहोस्। त्यसपछि आफैँ चलाएर देखाउनुहोस् र मिल्यो कि सोध्नुहोस्। उपकरण फेरिँदा फेरि सिक्नुहोस्।",
+    "sources": "WHO · COPD · NICE · Discharge care bundle",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": true,
+    "position": 70,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "ClipboardList",
+        "body": "इनहेलर र पुर्जा ल्याउनुहोस्। सकिनुअघि औषधि जुटाउनुहोस् र अर्को जाँचको मिति लेख्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NICE · Discharge care bundle",
+        "link": "https://www.nice.org.uk/guidance/qs10/chapter/Quality-statement-8-Hospital-discharge-care-bundle",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-flare-ups",
+    "language": "en",
+    "kind": "handout",
+    "layout": "urgent",
+    "title": "When should I seek help?",
+    "summary": "A flare-up is a worsening of your usual symptoms.",
+    "overview": "Know your usual breathing, cough and phlegm. Follow your agreed written plan and tell your team when the change began. Never delay emergency help while looking for a plan.",
+    "sources": "NHLBI · Symptoms · NHS · Shortness of breath · NHS · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 80,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "HeartPulse",
+        "body": "Agree with your clinician where to go and whom to call.",
+        "position": 80
+      },
+      {
+        "kind": "warning",
+        "heading": "Do not wait. Seek emergency care now for any of these signs.",
+        "body": "Severe trouble breathing or gasping\nToo breathless to speak\nLips turning blue or grey\nSudden confusion or difficulty waking",
+        "symbol": "HeartPulse",
+        "position": 1
+      },
+      {
+        "kind": "today",
+        "heading": "Get advice today",
+        "body": "If breathing or cough is worse than usual, or the amount or colour of phlegm changes, contact a health worker today. For severe signs, get emergency help now.",
+        "symbol": "HeartPulse",
+        "position": 2
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Shortness of breath",
+        "link": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 93
+      }
+    ]
+  },
+  {
+    "slug": "copd-flare-ups",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "urgent",
+    "title": "कहिले मद्दत माग्ने?",
+    "summary": "सधैँभन्दा लक्षण बढ्नुलाई रोग बल्झिएको भनिन्छ।",
+    "overview": "आफ्नो सामान्य सास, खोकी र खकार कस्तो हुन्छ ध्यान दिनुहोस्। टोलीसँग तय गरेको योजना मान्नुहोस् र लक्षण कहिले बढ्यो बताउनुहोस्। योजना खोज्दा आकस्मिक उपचारमा ढिलो नगर्नुहोस्।",
+    "sources": "NHLBI · Symptoms · NHS · Shortness of breath · NHS · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 80,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "HeartPulse",
+        "body": "कहाँ जाने र कसलाई सम्पर्क गर्ने स्वास्थ्यकर्मीसँग तय गर्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "warning",
+        "heading": "यीमध्ये कुनै एक लक्षण भए पनि नपर्खनुहोस्। तत्काल आकस्मिक उपचार लिनुहोस्।",
+        "body": "सास फेर्न असाध्यै गाह्रो हुनु\nसास फुलेर बोल्न नसक्नु\nओठ नीलो वा खरानी रङको हुनु\nएक्कासि अलमलिनु वा उठाउन गाह्रो हुनु",
+        "symbol": "HeartPulse",
+        "position": 1
+      },
+      {
+        "kind": "today",
+        "heading": "आजै सल्लाह लिनुहोस्",
+        "body": "सधैँभन्दा बढी सास फुलेमा, खोकी बढेमा वा खकारको मात्रा वा रङ फेरिएमा आजै स्वास्थ्यकर्मीलाई सम्पर्क गर्नुहोस्। गम्भीर लक्षण भए तुरुन्तै आकस्मिक उपचार लिनुहोस्।",
+        "symbol": "HeartPulse",
+        "position": 2
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Shortness of breath",
+        "link": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 93
+      }
+    ]
+  },
+  {
+    "slug": "copd-activity",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "Walking and rest",
+    "summary": "Build activity around your abilities and your care team’s advice.",
+    "overview": "Break a task into smaller parts. Rest when you need to. Ask a health worker to show you a comfortable breathing technique for activity.\nPulmonary rehabilitation combines supervised exercise with education and support. Ask if there is a suitable programme nearby.",
+    "sources": "WHO · COPD · NHS · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 90,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Footprints",
+        "body": "Ask how to recognise when to pause and when to seek help.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-activity",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "हिँडाइ र आराम",
+    "summary": "आफ्नो क्षमता र स्वास्थ्यकर्मीको सल्लाहअनुसार सक्रिय रहनुहोस्।",
+    "overview": "कामलाई साना भागमा बाँड्नुहोस्। आवश्यक पर्दा आराम गर्नुहोस्। काम गर्दा सहज रूपमा सास फेर्ने तरिका सिकाइदिन भन्नुहोस्।\nफोक्सोको पुनर्स्थापना कार्यक्रममा निगरानीमा व्यायाम, शिक्षा र सहयोग पाइन्छ। नजिकै उपयुक्त कार्यक्रम छ कि सोध्नुहोस्।",
+    "sources": "WHO · COPD · NHS · COPD · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 90,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Footprints",
+        "body": "कहिले रोकिने र कहिले सहयोग लिने भनेर सोध्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-wellbeing",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "Food and wellbeing",
+    "summary": "Meals, mood and energy are worth discussing at a visit.",
+    "overview": "Ask about a balanced diet using foods you can obtain locally. Mention poor appetite, a change in weight or breathlessness while eating. Other conditions may affect what is right for you.\nFeeling worried or low can make daily life harder. Share how you feel with someone you trust and ask your team for support.",
+    "sources": "GOLD · 2026 report and pocket guide · NHS · COPD",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 100,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Salad",
+        "body": "Tell your team what makes meals or daily life difficult.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-wellbeing",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "खाना र मनको स्वास्थ्य",
+    "summary": "जाँचमा खाना, मनको अवस्था र थकाइबारे पनि कुरा गर्नुहोस्।",
+    "overview": "स्थानीय रूपमा पाइने खानाबाट सन्तुलित भोजन कसरी बनाउने सोध्नुहोस्। खान मन नलाग्ने, तौल फेरिने वा खाँदा सास फुल्ने भए बताउनुहोस्। अरू रोग भए खानाको आवश्यकता फरक हुन सक्छ।\nचिन्ता वा उदासीले दैनिकीमा असर पर्न सक्छ। विश्वासिलो व्यक्तिसँग कुरा गर्नुहोस् र स्वास्थ्यकर्मीसँग सहयोग माग्नुहोस्।",
+    "sources": "GOLD · 2026 report and pocket guide · NHS · COPD",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 100,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Salad",
+        "body": "खाना खान वा दैनिक काम गर्न के कुराले अप्ठ्यारो हुन्छ बताउनुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · COPD",
+        "link": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-caregiver",
+    "language": "en",
+    "kind": "guide",
+    "layout": "paper",
+    "title": "How can I help?",
+    "summary": "Ask first. “What would you like help with?”",
+    "overview": "Listen without blame. Agree on reminders for medicines and visits. Support a smoke-free home, safe movement and rest. Notice changes from usual breathing or cough.\nPlan who will go along, how to travel and whom to call. Follow the person’s agreed plan. Do not change medicines for them.",
+    "sources": "NHS · Home oxygen therapy · GOLD · 2026 report and pocket guide · NHLBI · Symptoms · NICE · Discharge care bundle",
+    "condition": "copd",
+    "audience": "caregivers",
+    "featured": false,
+    "position": 110,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Users",
+        "body": "Write down the tasks you agreed to share.",
+        "position": 80
+      },
+      {
+        "kind": "tip",
+        "heading": "Oxygen safety",
+        "body": "Keep oxygen away from flames and smoking. Never change the oxygen flow yourself.",
+        "symbol": "Flame",
+        "position": 1
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Home oxygen therapy",
+        "link": "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      },
+      {
+        "kind": "reference",
+        "heading": "NICE · Discharge care bundle",
+        "link": "https://www.nice.org.uk/guidance/qs10/chapter/Quality-statement-8-Hospital-discharge-care-bundle",
+        "body": "English · Accessed 14 December 2026",
+        "position": 93
+      }
+    ]
+  },
+  {
+    "slug": "copd-caregiver",
+    "language": "ne",
+    "kind": "guide",
+    "layout": "paper",
+    "title": "म कसरी सहयोग गरौँ?",
+    "summary": "पहिले सोध्नुहोस्। “तपाईंलाई केमा सहयोग गरौँ?”",
+    "overview": "दोष नदिई सुन्नुहोस्। औषधि र जाँचको समय सम्झाउनेबारे सहमति गर्नुहोस्। धुवाँरहित घर, क्षमताअनुसार काम र आराममा सघाउनुहोस्। सास र खोकीमा परिवर्तन भए ध्यान दिनुहोस्।\nको साथ जाने, कसरी जाने र कसलाई खबर गर्ने तय गर्नुहोस्। सहमतिअनुसार सघाउनुहोस्। औषधि आफैँ नफेर्नुहोस्।",
+    "sources": "NHS · Home oxygen therapy · GOLD · 2026 report and pocket guide · NHLBI · Symptoms · NICE · Discharge care bundle",
+    "condition": "copd",
+    "audience": "caregivers",
+    "featured": false,
+    "position": 110,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Users",
+        "body": "बाँडेर गर्ने काम टिप्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "tip",
+        "heading": "अक्सिजनको सुरक्षा",
+        "body": "अक्सिजन प्रयोग गर्दा आगो र धूमपानबाट टाढा राख्नुहोस्। अक्सिजनको मात्रा आफैँ नफेर्नुहोस्।",
+        "symbol": "Flame",
+        "position": 1
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Home oxygen therapy",
+        "link": "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      },
+      {
+        "kind": "reference",
+        "heading": "NICE · Discharge care bundle",
+        "link": "https://www.nice.org.uk/guidance/qs10/chapter/Quality-statement-8-Hospital-discharge-care-bundle",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 93
+      }
+    ]
+  },
+  {
+    "slug": "copd-hospital",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "Going home after hospital care",
+    "summary": "Before leaving, ask the team to explain what has changed.",
+    "overview": "In hospital the team may check oxygen levels, breathing and other possible causes of worsening symptoms.\nAsk for written instructions. Compare your old and new medicine lists with the team. Show how you use your inhaler. Ask about rehabilitation, follow-up and signs that mean you need help. Invite a caregiver if you wish.",
+    "sources": "NICE · Discharge care bundle · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 120,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Hospital",
+        "body": "Confirm your next visit, transport and contact person.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "NICE · Discharge care bundle",
+        "link": "https://www.nice.org.uk/guidance/qs10/chapter/Quality-statement-8-Hospital-discharge-care-bundle",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-hospital",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "अस्पतालबाट घर फर्कँदा",
+    "summary": "फर्कनुअघि के फेरिएको छ भनेर टोलीलाई सोध्नुहोस्।",
+    "overview": "अस्पतालमा सास, अक्सिजनको स्तर र लक्षण बढ्नुका अरू कारण जाँच्न सक्छन्।\nलिखित निर्देशन माग्नुहोस्। पुरानो र नयाँ औषधिको सूची टोलीसँग मिलाउनुहोस्। इनहेलर चलाएर देखाउनुहोस्। पुनर्स्थापना, अर्को जाँच र सहयोग चाहिने लक्षणबारे सोध्नुहोस्। चाहनुहुन्छ भने हेरचाह गर्ने व्यक्तिलाई सहभागी गराउनुहोस्।",
+    "sources": "NICE · Discharge care bundle · GOLD · 2026 report and pocket guide",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 120,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Hospital",
+        "body": "अर्को भेटको मिति, यात्रा र सम्पर्क व्यक्ति पक्का गर्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "NICE · Discharge care bundle",
+        "link": "https://www.nice.org.uk/guidance/qs10/chapter/Quality-statement-8-Hospital-discharge-care-bundle",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "GOLD · 2026 report and pocket guide",
+        "link": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      }
+    ]
+  },
+  {
+    "slug": "copd-oxygen",
+    "language": "en",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "Oxygen at home",
+    "summary": "Only use oxygen prescribed after a clinical assessment.",
+    "overview": "Keep oxygen away from flames and smoking. Never change the oxygen flow yourself.",
+    "sources": "NHS · Home oxygen therapy",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 130,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "Flame",
+        "body": "Ask your oxygen team to show your household how to use the equipment safely and what to do if it stops working.",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Home oxygen therapy",
+        "link": "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      }
+    ]
+  },
+  {
+    "slug": "copd-oxygen",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "paper",
+    "title": "घरमा अक्सिजन",
+    "summary": "स्वास्थ्यकर्मीले जाँच गरेर तोकेको अक्सिजन मात्र प्रयोग गर्नुहोस्।",
+    "overview": "अक्सिजन प्रयोग गर्दा आगो र धूमपानबाट टाढा राख्नुहोस्। अक्सिजनको मात्रा आफैँ नफेर्नुहोस्।",
+    "sources": "NHS · Home oxygen therapy",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 130,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "Flame",
+        "body": "उपकरण सुरक्षित रूपमा चलाउने र बिग्रिएमा के गर्ने परिवारलाई सिकाइदिन भन्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Home oxygen therapy",
+        "link": "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      }
+    ]
+  },
+  {
+    "slug": "copd-leaflet",
+    "language": "en",
+    "kind": "handout",
+    "layout": "leaflet",
+    "title": "My six-panel COPD guide",
+    "summary": "A guide for patients and families.",
+    "overview": "Use this guide with your health worker.",
+    "sources": "WHO · COPD · NHLBI · Symptoms · NHS · Home oxygen therapy",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 140,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "Your next step",
+        "symbol": "ClipboardList",
+        "body": "Keep the guide with your agreed care plan.",
+        "position": 80
+      },
+      {
+        "kind": "panel",
+        "heading": "COPD and my breathing",
+        "body": "More out of breath when walking? Learn about daily care and when to get help. See panel 6.",
+        "symbol": "",
+        "position": 1
+      },
+      {
+        "kind": "panel",
+        "heading": "What happens in COPD?",
+        "body": "In this long-term lung condition, narrowed airways make it hard to breathe out. Persistent cough or breathlessness? Ask about a breathing test called spirometry.",
+        "symbol": "",
+        "position": 2
+      },
+      {
+        "kind": "panel",
+        "heading": "What can I do today?",
+        "body": "My goal this week",
+        "symbol": "",
+        "position": 3
+      },
+      {
+        "kind": "panel",
+        "heading": "How do I use my inhaler?",
+        "body": "Ask which inhaler is for regular use and which gives relief. Follow your prescription.\nAsk for a demonstration. Show the technique back. Learn again if the device changes.\nBring your devices and prescription. Refill before you run out. Record the next review.",
+        "symbol": "",
+        "position": 4
+      },
+      {
+        "kind": "panel",
+        "heading": "How can I help?",
+        "body": "“What would you like help with?”\nAgree on reminders, safe activity, transport and a smoke-free home. Notice changes in breathing or cough.",
+        "symbol": "",
+        "position": 5
+      },
+      {
+        "kind": "panel",
+        "heading": "When should I seek help?",
+        "body": "Plan where to go with your health worker.",
+        "symbol": "",
+        "position": 6
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "English · Accessed 14 December 2026",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "English · Accessed 14 December 2026",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Home oxygen therapy",
+        "link": "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+        "body": "English · Accessed 14 December 2026",
+        "position": 92
+      }
+    ]
+  },
+  {
+    "slug": "copd-leaflet",
+    "language": "ne",
+    "kind": "handout",
+    "layout": "leaflet",
+    "title": "सीओपीडीका छ खण्ड",
+    "summary": "बिरामी र परिवारका लागि।",
+    "overview": "स्वास्थ्यकर्मीसँगै यो सामग्री हेर्नुहोस्।",
+    "sources": "WHO · COPD · NHLBI · Symptoms · NHS · Home oxygen therapy",
+    "condition": "copd",
+    "audience": "patients",
+    "featured": false,
+    "position": 140,
+    "blocks": [
+      {
+        "kind": "next",
+        "heading": "अब के गर्ने?",
+        "symbol": "ClipboardList",
+        "body": "सहमतिमा बनेको योजनासँगै राख्नुहोस्।",
+        "position": 80
+      },
+      {
+        "kind": "panel",
+        "heading": "सीओपीडी र मेरो सास",
+        "body": "हिँड्दा पहिलेभन्दा धेरै सास फुल्छ? आफ्नो हेरचाह र मद्दत माग्ने समयबारे बुझौँ। खण्ड ६ हेर्नुहोस्।",
+        "symbol": "",
+        "position": 1
+      },
+      {
+        "kind": "panel",
+        "heading": "सीओपीडीमा के हुन्छ?",
+        "body": "यो दीर्घ रोगमा सासनली साँघुरो भएर हावा बाहिर फाल्न गाह्रो हुन्छ। खोकी रहिरहेमा वा सास फुलेमा स्पाइरोमेट्री जाँचबारे सोध्नुहोस्।",
+        "symbol": "",
+        "position": 2
+      },
+      {
+        "kind": "panel",
+        "heading": "आजदेखि के गर्न सक्छु?",
+        "body": "यो हप्ताको मेरो लक्ष्य",
+        "symbol": "",
+        "position": 3
+      },
+      {
+        "kind": "panel",
+        "heading": "इनहेलर कसरी चलाउने?",
+        "body": "कुन नियमित र कुन राहतका लागि हो सोध्नुहोस्। तोकिएअनुसार चलाउनुहोस्।\nचलाउन सिक्नुहोस् र आफैँ चलाएर देखाउनुहोस्। उपकरण फेरिँदा फेरि सिक्नुहोस्।\nइनहेलर र पुर्जा ल्याउनुहोस्। सकिनुअघि औषधि जुटाउनुहोस्। अर्को जाँचको मिति लेख्नुहोस्।",
+        "symbol": "",
+        "position": 4
+      },
+      {
+        "kind": "panel",
+        "heading": "म कसरी सहयोग गरौँ?",
+        "body": "“तपाईंलाई केमा सहयोग गरौँ?”\nजाँच सम्झाउन, क्षमताअनुसार काम गर्न, यात्राको व्यवस्था मिलाउन र घर धुवाँरहित बनाउन सघाउनुहोस्। सास वा खोकीमा परिवर्तन भए ध्यान दिनुहोस्।",
+        "symbol": "",
+        "position": 5
+      },
+      {
+        "kind": "panel",
+        "heading": "कहिले मद्दत माग्ने?",
+        "body": "कहाँ जाने स्वास्थ्यकर्मीसँग तय गर्नुहोस्।",
+        "symbol": "",
+        "position": 6
+      },
+      {
+        "kind": "reference",
+        "heading": "WHO · COPD",
+        "link": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 90
+      },
+      {
+        "kind": "reference",
+        "heading": "NHLBI · Symptoms",
+        "link": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 91
+      },
+      {
+        "kind": "reference",
+        "heading": "NHS · Home oxygen therapy",
+        "link": "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+        "body": "अङ्ग्रेजी · हेरिएको मिति १४ डिसेम्बर २०२६",
+        "position": 92
+      }
+    ]
+  }
+]

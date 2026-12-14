@@ -1,6 +1,7 @@
 {% extends "admin/index.html" %}
 {% load ui %}
 {% block content %}
+{% if perms.hub.view_edition %}<p><a class="staff-link" href="/admin/hub/edition/?condition=copd">COPD teaching materials and previews</a></p>{% endif %}
 {% overview as stats %}
 {% if perms.hub.view_message %}<p><a href="/admin/hub/message/?resolved__exact=0">Open feedback and enquiries ({{ stats.open }})</a></p>{% endif %}
 {% if perms.hub.view_edition %}<p>{{ stats.submitted }} awaiting review · {{ stats.live }} live · {{ stats.due }} overdue and hidden</p>

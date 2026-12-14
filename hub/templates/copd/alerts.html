@@ -1,0 +1,12 @@
+{% load ui %}
+{% if alerts %}
+<section class="advice" id="warning">
+<div class="danger">
+<h2><svg aria-hidden="true"><use href="/static/copd-icons.svg#HeartPulse"/></svg> {% t 'Emergency' 'आकस्मिक अवस्था' %}</h2>
+{% for block in alerts.parts.warning %}<strong>{{ block.heading }}</strong><ul>{% for s in block.body.splitlines %}<li>{{ s }}</li>{% endfor %}</ul>{% endfor %}
+</div>
+<div class="today">{% for block in alerts.parts.today %}<h2>{{ block.heading }}</h2><p>{{ block.body }}</p>{% endfor %}
+{% for b in alerts.parts.contact %}<p><b>{{ b.heading }}</b> {{ b.body }}</p>{% empty %}{% if review_mode %}<small>{% t 'Staff only · Emergency number, ambulance, facility and local contact awaiting verification.' 'कर्मचारीका लागि · आकस्मिक नम्बर, एम्बुलेन्स, संस्था र स्थानीय सम्पर्कको पुष्टि बाँकी छ।' %}</small>{% endif %}{% endfor %}
+{% if is_index %}<a href="{{ alerts.address }}">{{ alerts.title }} →</a>{% endif %}</div>
+</section>
+{% endif %}

@@ -1,0 +1,9 @@
+{% load ui %}
+<figure class="air">
+{% for j in '12' %}<div>
+<svg viewBox="0 0 134 89" aria-hidden="true"><rect x="4" y="10" width="126" height="68" rx="10" fill="#f2bbb0" stroke="#985648" stroke-width="2"/>
+<rect x="4" width="126" {% if j == '1' %}y="21" height="46"{% else %}y="35" height="18"{% endif %} fill="#f4fffd"/>
+<path d="M16 44h100m-7-6 7 6-7 6" stroke="#086760" fill="none" stroke-width="3"/>
+{% if j == '1' %}<path d="M20 30h63m-4-4 4 4-4 4M20 58h63m-4-4 4 4-4 4" fill="none" stroke-width="2" stroke="#086760"/>{% endif %}</svg>
+<b>{% if j == '1' %}{% t 'Open airway' 'खुला सासनली' %}{% else %}{% t 'Narrowed airway' 'साँघुरो सासनली' %}{% endif %}</b></div>{% endfor %}
+<figcaption>{% t 'Arrows show air moving out. A narrower passage leaves less room for airflow.' 'तीरले हावा बाहिर जाने दिशा देखाउँछ। साँघुरो नलीबाट हावा निस्कन कम ठाउँ हुन्छ।' %}</figcaption></figure>

@@ -2,8 +2,11 @@ from django.contrib import admin
 from django.urls import path
 
 from hub import views
+from hub.copd import views as copd
 
 urlpatterns = [
+    path("review/copd/<str:lang>/<int:pk>/", copd.preview, name="copd-preview"),
+    path("copd-media/<int:pk>/<str:slot>/", copd.media, name="copd-media"),
     path("admin/", admin.site.urls),
     path("review-file/<int:pk>/", views.preview, name="preview"),
     path("files/<int:pk>/", views.download),

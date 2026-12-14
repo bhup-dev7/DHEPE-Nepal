@@ -1,0 +1,17 @@
+{% load ui %}
+<div class="folds">
+{% for n in panel_order %}{% with b=item.panels|panel:n %}
+<section class="fold f{{ n }}"><div class="num">{{ n }}</div>
+{% if n == 1 %}{% include "copd/brand.html" %}{% endif %}
+<h2>{{ b.heading }}</h2>
+{% if n == 1 %}<img src="/static/copd-walk.webp" width="990" height="660" alt="{% t 'A man stops for breath uphill beside his daughter.' 'छोरीसँग उकालो हिँड्दा सास फेर्न रोकिएका व्यक्ति।' %}">
+<p>{{ b.body }}</p><a href="#warning">{% t 'Emergency signs' 'आकस्मिक लक्षण' %} →</a>
+{% elif n == 2 %}{% include 'copd/air.html' %}<p>{{ b.body }}</p>{% include 'copd/tiles.html' with blocks=risk.parts.risk %}
+{% elif n == 3 %}{% include 'copd/tiles.html' with blocks=daily.parts.action %}<label>{{ b.body }}<textarea rows="1" autocomplete="off"></textarea></label>
+{% elif n == 4 %}<svg class="mark" aria-hidden="true"><use href="/static/copd-icons.svg#ClipboardList"/></svg>{{ b.body|linebreaks }}{% include "copd/notes.html" %}
+{% elif n == 5 %}<svg class="mark" aria-hidden="true"><use href="/static/copd-icons.svg#Users"/></svg>{{ b.body|linebreaks }}{% for t in care.parts.tip %}<div class="safe-oxygen"><b><svg aria-hidden="true"><use href="/static/copd-icons.svg#Flame"/></svg> {{ t.heading }}</b><p>{{ t.body }}</p></div>{% endfor %}{% include "copd/notes.html" with caregiver=True %}
+{% elif n == 6 %}{% include "copd/alerts.html" %}<p>{{ b.body }}</p>
+{% endif %}
+{% if review_mode %}<small class="proof">{% t 'DRAFT · Not for distribution' 'मस्यौदा · वितरण नगर्नुहोस्' %}</small>{% elif n == 1 %}<small>{{ item.reviewer_name }} · {{ item.reviewed|date:"Y-m-d" }} · v{{ item.version }}</small>{% endif %}
+</section>{% endwith %}{% endfor %}
+</div>

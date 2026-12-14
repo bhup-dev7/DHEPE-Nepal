@@ -2,10 +2,10 @@
 <footer itemscope itemtype="https://schema.org/Organization">
 <div class="wrap">
 <div class="foot-grid">
-<div><a href="{{ base }}"><img class="logo" width="500" height="197" loading="lazy" alt="DHEPE Nepal" src="/static/identity.webp"></a>
+<div><div class="signatures"><a href="{{ base }}"><img class="logo" width="500" height="197" loading="lazy" alt="DHEPE Nepal" src="/static/identity.webp"></a><a href="{{ base }}about-hcan/"><img src="/static/hcan.webp" loading="lazy" width="62" height="62" alt="HCAN"></a></div>
 <p><b>{% t 'One Nepal. One Health Education Platform.' 'एक नेपाल। एक स्वास्थ्य शिक्षा मञ्च।' %}</b></p>
 <p>{% t 'Health education for patients, caregivers and health workers in Nepal.' 'नेपालका बिरामी, हेरचाहकर्ता र स्वास्थ्यकर्मीका लागि स्वास्थ्य शिक्षा।' %}</p>
-<a href="{{ alt }}" lang="{% t 'ne' 'en' %}"><svg aria-hidden="true"><use href="/static/icons.svg#Languages"/></svg> {% t 'नेपालीमा हेर्नुहोस्' 'View in English' %}</a></div>
+<a href="{{ alt|default:opposite }}" lang="{% t 'ne' 'en' %}"><svg aria-hidden="true"><use href="/static/icons.svg#Languages"/></svg> {% t 'नेपालीमा हेर्नुहोस्' 'View in English' %}</a></div>
 <div><h2>{% t 'Explore' 'मुख्य पृष्ठहरू' %}</h2>
 <a href="{{ base }}">{% t 'Home' 'गृहपृष्ठ' %}</a>
 <a href="{{ base }}conditions/">{% t 'Health conditions' 'स्वास्थ्य समस्या' %}</a>

@@ -68,3 +68,28 @@ Edit teaching materials, translated editions, programme statuses, verified listi
 - Set intrinsic dimensions and translated alternatives on new images. Avoid loading the large source artwork for small placements. Check both languages and preserve the review controls before adding any material.
 
 Run browser_check.py against a clean development database after changes. It checks 72 initial UI routes at five viewport widths, follows the navigation, switches languages, checks keyboard dismissal and fails on client errors. Newly published editions add routes to the sitemap.
+
+## Bilingual website and COPD staff preview
+
+This revision keeps the existing Django project and URLs. In an existing checkout, preserve any local work, activate the project's virtual environment and run the following in the folder containing manage.py.
+
+~~~sh
+git pull --ff-only origin main
+python -m pip install -r requirements-dev.txt
+python manage.py migrate
+~~~
+
+For a new installation only, initialise the standard staff groups and create an account as described above. Running setup_roles again resets the standard groups' permissions. Use an existing active Content Editor or a local superuser. In the example, replace EDITOR_USERNAME with the account's actual username.
+
+~~~sh
+python manage.py import_copd --editor EDITOR_USERNAME
+python manage.py runserver 127.0.0.1:8000
+~~~
+
+- Open [Staff](http://127.0.0.1:8000/admin/) and select **COPD teaching materials and previews**. Filter by **Module introduction**, choose English or Nepali and use **Preview**. Follow paper, video or six-panel links from there. The draft banner is intentional.
+- Public pages are [English](http://127.0.0.1:8000/en/conditions/copd/) and [Nepali](http://127.0.0.1:8000/ne/conditions/copd/). Drafts do not appear there. The home pages are [/en/](http://127.0.0.1:8000/en/) and [/ne/](http://127.0.0.1:8000/ne/).
+- On an empty database the command creates 34 **unapproved** editions. Existing slug and language pairs are skipped, including archived material. Repeat runs do not reset staff edits. The initial review deadline is a configurable planning date 180 days after import. It is not a clinical approval.
+- Keep the private directory outside the web root. The distributed teaching files are review sources. Do not serve the repository or the lessons folder directly. Editors must check each attachment, copyright, subtitles, translation, references, attribution and review deadline before submission.
+- For a reproducible public workflow test, install the browser with `python -m playwright install chromium`, then run `python manage.py test hub.copd_browser`. This starts its own test server and temporary test database. It does not publish your drafts. The general test instructions above still apply.
+
+See [staff procedures](STAFF.md), [design and coverage](docs/WEBSITE_REDESIGN.md), [COPD teaching model](docs/COPD_CONTENT_ARCHITECTURE.md), [initial audit](docs/COPD_AUDIT.md), [reference inventory](docs/COPD_REFERENCE_MATERIALS_INVENTORY.md), [asset review](docs/COPD_IMAGE_VIDEO_MAPPING.md), [verification results](docs/COPD_TESTING.md) and [changed files](docs/CHANGED_FILES.md).

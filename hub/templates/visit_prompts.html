@@ -1,0 +1,18 @@
+{% load ui %}
+<section class="pathways">
+{% if subject %}
+<h2>{% t 'Questions to take with you' 'स्वास्थ्यकर्मीलाई सोध्ने कुरा' %}</h2>
+<div class="visit-steps">
+<div><h3>{% t 'Understanding my health' 'आफ्नो स्वास्थ्य बुझ्न' %}</h3><p>{% t 'Which changes should I look for? How will I know when to ask for urgent help?' 'मैले के परिवर्तनमा ध्यान दिनुपर्छ? कस्तो अवस्थामा तुरुन्तै सहयोग लिने?' %}</p></div>
+<div><h3>{% t 'Care at home' 'घरमा हेरचाह गर्न' %}</h3><p>{% t 'What can I do to prevent problems? Can we write the plan in words I can share with my family?' 'समस्या कम गर्न म के गर्न सक्छु? परिवारलाई पनि बुझाउन सक्ने गरी योजना लेख्न मिल्छ?' %}</p></div>
+<div><h3>{% t 'My next check-up' 'अर्को जाँचका लागि' %}</h3><p>{% t 'When should I come back? What records or medicines should I bring?' 'फेरि कहिले आउनुपर्छ? कुन रिपोर्ट वा औषधि लिएर आउनुपर्छ?' %}</p></div>
+</div>
+{% else %}
+<h2>{% t 'Explore DHEPE Nepal' 'डीएचईपीई नेपालमा हेर्नुहोस्' %}</h2>
+<div class="visit-steps">
+<a href="{{ base }}conditions/"><b>{% t 'Health conditions' 'स्वास्थ्य समस्या' %} →</b><small>{% t 'Find a topic to discuss with a health worker.' 'स्वास्थ्यकर्मीसँग छलफल गर्ने विषय छान्नुहोस्।' %}</small></a>
+<a href="{{ base }}library/"><b>{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %} →</b><small>{% t 'Print a worksheet or look for resources in your language.' 'फाराम छाप्नुहोस् वा आफ्नो भाषामा सामग्री खोज्नुहोस्।' %}</small></a>
+<a href="{{ base }}programmes/"><b>{% t 'Programmes' 'कार्यक्रम' %} →</b><small>{% t 'Read about each initiative and its current status.' 'प्रत्येक पहल र यसको हालको अवस्थाबारे पढ्नुहोस्।' %}</small></a>
+</div>
+{% endif %}
+</section>

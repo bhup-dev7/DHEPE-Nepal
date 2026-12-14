@@ -37,12 +37,12 @@ MAIN = {
 
 
 def home(request):
-    return redirect("/en/")
+    return redirect("/ne/" if request.COOKIES.get("dhepe_lang") == "ne" else "/en/")
 
 
 def robots(request):
     return HttpResponse(
-        "User-agent: *\nDisallow: /admin/\nDisallow: /review-file/\nSitemap: "
+        "User-agent: *\nDisallow: /admin/\nDisallow: /review-file/\nDisallow: /review/\nDisallow: /copd-media/\nSitemap: "
         + settings.ORIGIN
         + "/sitemap.xml",
         content_type="text/plain",
@@ -131,7 +131,7 @@ class Contact(forms.ModelForm):
                 )
 
 
-def page(request, lang, area="", key=""):
+def page(request, lang, area="", key="", review_item=None):
     if lang not in ("en", "ne") or (
         area not in MAIN and not (area == "tools" and key in TOOLS)
     ):
@@ -163,6 +163,7 @@ def page(request, lang, area="", key=""):
         parent=MAIN.get(area, ("", ""))[i],
         lang=lang,
         base="/" + lang + "/",
+        opposite="/" + other + "/",
         alt=("/en/" if i else "/ne/") + request.path[4:] + suffix,
         area=area,
         key=key,
@@ -178,6 +179,23 @@ def page(request, lang, area="", key=""):
         canonical=settings.ORIGIN + request.path,
         setting=Setting.objects.filter(language=lang).first(),
     )
+    if (
+        review_item
+        or (area == "conditions" and key == "copd")
+        or (
+            area == "library"
+            and key
+            and resources.filter(condition="copd", slug=key).exists()
+        )
+    ):
+        from hub.copd.views import compose
+
+        compose(ctx, request, review_item)
+        response = public_response(request, ctx)
+        response["Cache-Control"] = "private, no-store"
+        if review_item:
+            response["X-Robots-Tag"] = "noindex, nofollow"
+        return response
     if key:
         if area == "conditions" and key in CONDITIONS:
             ctx.update(
@@ -225,6 +243,10 @@ def page(request, lang, area="", key=""):
             )
         elif area == "tools":
             prompts = [x[i] for x in TOOLS[key][2]]
+            topic = request.GET.get("condition", "")
+            if key == "visit" and topic in subjects:
+                ctx["topic"] = topic
+                prompts.insert(0, subjects[topic]["question"])
             if request.GET.get("download") == "text":
                 body = "\n\n".join(
                     [
@@ -351,6 +373,15 @@ def page(request, lang, area="", key=""):
 
 def public_response(request, ctx):
     response = render(request, "page.html", ctx)
+    if not ctx.get("review_mode") and request.COOKIES.get("dhepe_lang") != ctx["lang"]:
+        response.set_cookie(
+            "dhepe_lang",
+            ctx["lang"],
+            max_age=15552000,
+            secure=request.is_secure(),
+            httponly=True,
+            samesite="Lax",
+        )
     response["Content-Security-Policy"] = (
         "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     )

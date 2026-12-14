@@ -2,9 +2,9 @@
 <section class="hero">
 <img class="scene" src="/static/courtyard-1280.webp" srcset="/static/courtyard-640.webp 640w, /static/courtyard-960.webp 960w, /static/courtyard-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 59vw" width="1280" height="853" fetchpriority="high" alt="{% t 'Illustration of a health worker and an older woman reading together in a Himalayan hill village.' 'हिमाल देखिने पहाडी गाउँमा स्वास्थ्यकर्मी र ज्येष्ठ महिला सँगै पढ्दै गरेको चित्र।' %}">
 <div class="wrap"><div class="hero-text">
-<div class="kicker">{% t 'One Nepal. One Health Education Platform.' 'एक नेपाल। एक स्वास्थ्य शिक्षा मञ्च।' %}</div>
-<h1>{% t 'Health information' 'स्वास्थ्य जानकारी,' %} <em>{% t 'you can understand and use.' 'सजिलो भाषामा' %}</em></h1>
-<p>{% t 'Explore health topics, prepare for a visit and support your family with practical tools in English and Nepali.' 'स्वास्थ्यबारे बुझ्नुहोस्, जाँचको तयारी गर्नुहोस् र परिवारको हेरचाहमा सघाउनुहोस्। सामग्री नेपाली र अङ्ग्रेजीमा उपलब्ध छन्।' %}</p>
+<div class="kicker">{% t 'DHEPE Nepal' 'डीएचईपीई नेपाल' %}</div>
+<h1>{% t 'One Nepal.' 'एक नेपाल।' %} <em>{% t 'One Health Education Platform.' 'एक स्वास्थ्य शिक्षा मञ्च।' %}</em></h1>
+<p>{% if setting.home_intro %}{{ setting.home_intro }}{% else %}{% t 'Understand a health condition, prepare for a visit or help someone at home. Find practical guides in Nepali and English.' 'सजिलो भाषामा रोगबारे बुझ्नुहोस्, जाँचको तयारी गर्नुहोस् र परिवारको हेरचाहमा सघाउनुहोस्। सामग्री नेपाली र अङ्ग्रेजीमा पढ्नुहोस्।' %}{% endif %}</p>
 <form class="search" action="{{ base }}search/" role="search"><svg aria-hidden="true"><use href="/static/icons.svg#Search"/></svg><input type="search" name="q" aria-label="{% t 'Search' 'खोज्नुहोस्' %}" placeholder="{% t 'Search a condition or topic' 'रोग वा विषय खोज्नुहोस्' %}"><button>{% t 'Search' 'खोज्नुहोस्' %}</button></form>
 <div class="quick"><a href="{{ base }}conditions/">{% t 'Explore conditions' 'स्वास्थ्य समस्या हेर्नुहोस्' %} →</a><a href="{{ base }}library/">{% t 'Browse the library' 'पुस्तकालय हेर्नुहोस्' %} →</a></div>
 </div></div>
@@ -22,20 +22,25 @@
 <section class="wash"><div class="wrap section split">
 <div><div class="kicker">{% t 'Patient and family education' 'बिरामी र परिवारका लागि' %}</div>
 <h2>{% t 'Make the most of your next visit' 'अर्को भेटमा के सोध्ने?' %}</h2>
-<p>{% t 'Ask your health worker what your condition means, which symptoms need urgent attention and what you can do at home to prevent problems. Write down the answers together.' 'आफ्नो समस्या के हो, कुन लक्षण देखिए तुरुन्तै सहयोग चाहिन्छ र घरमा कसरी हेरचाह गर्ने भनेर स्वास्थ्यकर्मीलाई सोध्नुहोस्। सँगै बसेर जवाफ टिप्नुहोस्।' %}</p>
+<p>{% if setting.patient_intro %}{{ setting.patient_intro }}{% else %}{% t 'Ask your health worker what your condition means, which symptoms need urgent attention and what you can do at home to prevent problems. Write down the answers together.' 'आफ्नो समस्या के हो, कुन लक्षण देखिए तुरुन्तै सहयोग चाहिन्छ र घरमा कसरी हेरचाह गर्ने भनेर स्वास्थ्यकर्मीलाई सोध्नुहोस्। सँगै बसेर जवाफ टिप्नुहोस्।' %}{% endif %}</p>
 <p>{% t 'Print a blank worksheet or save a copy to use offline.' 'खाली फाराम छाप्नुहोस् वा इन्टरनेट नहुँदा प्रयोग गर्न सुरक्षित राख्नुहोस्।' %}</p>
 <a href="{{ base }}library/" class="btn">{% t 'Visit the health library' 'स्वास्थ्य पुस्तकालय खोल्नुहोस्' %} →</a></div>
 {% include 'worksheets.html' with sheets=tools %}
 </div></section>
 {% if featured or latest %}<section class="wrap section">{% if featured %}<h2>{% t 'Featured resources' 'छानिएका सामग्री' %}</h2>{% include 'cards.html' with items=featured %}{% endif %}
 {% if latest %}<h2>{% t 'Latest resources' 'नयाँ सामग्री' %}</h2>{% include 'cards.html' with items=latest %}{% endif %}</section>{% endif %}
-<section class="wrap section split community">
-{% include "family.html" %}
+<section class="wrap section community">
+{% include 'panorama.html' %}
+<div class="split">
 <div><div class="kicker">{% t 'About DHEPE Nepal' 'डीएचईपीई नेपालबारे' %}</div>
 <h2>{% t 'Health education close to home' 'आफ्नै परिवेशमा स्वास्थ्य शिक्षा' %}</h2>
-<p>{% t 'A family in the mountains may need a printed plan for the journey home. A caregiver in the Terai or a busy city may want to share questions by phone. What works depends on language, travel and who is there to help.' 'हिमाली गाउँ फर्कने परिवारलाई कागजमा लेखिएको योजना उपयोगी हुन सक्छ। तराई वा सहरमा हेरचाह गर्ने कसैलाई फोनबाट प्रश्न बाँड्न सजिलो हुन सक्छ। भाषा, दूरी र उपलब्ध सहयोगअनुसार आवश्यकता फरक हुन्छ।' %}</p>
+<p>{% if setting.community_intro %}{{ setting.community_intro }}{% else %}{% t 'A family in the mountains may need a printed plan for the journey home. A caregiver in the Terai or a busy city may want to share questions by phone. What works depends on language, travel and who is there to help.' 'हिमाली गाउँ फर्कने परिवारलाई कागजमा लेखिएको योजना उपयोगी हुन सक्छ। तराई वा सहरमा हेरचाह गर्ने कसैलाई फोनबाट प्रश्न बाँड्न सजिलो हुन सक्छ। भाषा, दूरी र उपलब्ध सहयोगअनुसार आवश्यकता फरक हुन्छ।' %}{% endif %}</p>
 <p>{% t 'Health Care Association of Nepal developed DHEPE to help patients, families and health workers make these decisions together.' 'बिरामी, परिवार र स्वास्थ्यकर्मीले मिलेर निर्णय लिन सकून् भनेर एचसीएएनले यो पहल सुरु गरेको हो।' %}</p>
 <div class="quick"><a href="{{ base }}about/">{% t 'About DHEPE' 'डीएचईपीईबारे' %} →</a><a href="{{ base }}about-hcan/">{% t 'About HCAN' 'एचसीएएनबारे' %} →</a></div></div>
-</section>
+<aside class="local-learning">
+<h3>{% t 'Learn together' 'सँगै सिकौँ' %}</h3>
+<p>{% t 'Choose one question to discuss with your family. At the clinic, explain the answer in your own words and check that you understood.' 'परिवारसँग छलफल गर्न एउटा प्रश्न छान्नुहोस्। स्वास्थ्यकर्मीले दिएको जवाफ आफ्नै शब्दमा दोहोर्‍याएर सही बुझेको छु कि छैन भनेर सोध्नुहोस्।' %}</p>
+<a href="{{ base }}tools/family/">{{ tools.family }} →</a>
+</aside></div></section>
 {% if programs %}<section class="wrap section initiatives"><div class="heading"><h2>{% t 'Programmes and initiatives' 'कार्यक्रम र पहलहरू' %}</h2><a href="{{ base }}programmes/">{% t 'View programmes' 'कार्यक्रम हेर्नुहोस्' %} →</a></div>{% include 'programmes.html' %}</section>{% endif %}
 <section class="outreach"><div class="wrap heading"><h2>{% t 'What would you like to understand better?' 'तपाईं केबारे थप बुझ्न चाहनुहुन्छ?' %}</h2><a class="btn" href="{{ base }}contact/?type=feedback">{% t 'Share a suggestion' 'सुझाव दिनुहोस्' %} →</a></div></section>

@@ -5,11 +5,12 @@
 <p class="lead">{{ copy }}</p>
 {% if area == 'about' or area == 'about-hcan' %}<p>SWASTHYA SEWA SANG NEPAL<br>Sanobharyang, Kathmandu, Nepal<br>{% t 'Programme lead' 'कार्यक्रम प्रमुख' %} · Dr. Prajwal Bhandari, MBBS<br><a href="https://www.hcanepal.org.np">www.hcanepal.org.np</a></p>{% endif %}
 {% if area != 'urgent-help' %}<a href="{{ base }}contact/">{% t 'Contact HCAN' 'सम्पर्क गर्नुहोस्' %} →</a>{% endif %}
-{% if area == "about" or area == "about-hcan" %}</div>{% include 'family.html' %}</div>{% endif %}
+{% if area == "about" or area == "about-hcan" %}</div>{% include 'family.html' %}</div>{% include 'visit_prompts.html' %}{% endif %}
 {% elif area == 'tools' %}
 <p>{% t 'Print this blank worksheet or save as PDF. Fill it in privately with your care team. It does not replace your care plan.' 'खाली फाराम छाप्नुहोस् वा पीडीएफमा राख्नुहोस्। उपचार टोलीसँग निजी रूपमा भर्नुहोस्। यसले उपचार योजनाको स्थान लिँदैन।' %}</p>
-<a href="?download=text" download>{% t 'Download offline copy' 'अफलाइन प्रति डाउनलोड गर्नुहोस्' %}</a> <button data-print>{% t 'Print or save PDF' 'छाप्नुहोस् वा पीडीएफमा राख्नुहोस्' %}</button>
-{% for prompt in prompts %}<div class="write">{{ prompt }}</div>{% endfor %}
+<a href="?download=text{% if topic %}&amp;condition={{ topic }}{% endif %}" download>{% t 'Download blank worksheet' 'खाली फाराम डाउनलोड गर्नुहोस्' %}</a> <button data-print>{% t 'Print or save PDF' 'छाप्नुहोस् वा पीडीएफमा राख्नुहोस्' %}</button>
+<p class="private-note">{% t 'Your answers stay on this page. Print a copy before you leave.' 'तपाईंले लेखेको कुरा यही पृष्ठमा मात्र रहन्छ। पृष्ठ बन्द गर्नुअघि प्रति छाप्नुहोस्।' %}</p>
+{% for prompt in prompts %}<label class="write">{{ prompt }}<textarea autocomplete="off" rows="2"></textarea></label>{% endfor %}
 {% elif area == 'contact' %}
 <p>{% t 'Sanobharyang, Kathmandu, Nepal' 'सानोभर्‍याङ, काठमाडौं, नेपाल' %} · <a href="mailto:{{ setting.contact|default:'info@hcan.org.np' }}">{{ setting.contact|default:'info@hcan.org.np' }}</a></p>
 {% if request.GET.sent %}<p role="status">{% t 'Your message was received.' 'तपाईंको सन्देश प्राप्त भयो।' %}</p>{% else %}
@@ -19,11 +20,11 @@
 <label for="{{ field.id_for_label }}">{% if lang == 'ne' %}{% cycle 'प्रकार' 'विषय (ऐच्छिक)' 'जवाफका लागि इमेल (ऐच्छिक)' 'सन्देश' 'यो सन्देश राख्न र हेर्न एचसीएएनलाई सहमति दिन्छु।' %}{% else %}{% cycle 'Type' 'Topic (optional)' 'Reply email (optional)' 'Message' 'I consent to HCAN storing and reviewing this message.' %}{% endif %}</label>{{ field }}{{ field.errors }}
 {% endfor %}<a href="{{ base }}privacy/">{{ pages.privacy }}</a><button>{% t 'Send message' 'सन्देश पठाउनुहोस्' %}</button></form>{% endif %}
 {% elif program %}
-<strong class="status">{% status_label program %}</strong><p class="lead">{{ program.objective }}</p>
+<strong class="status">{% status_label program %}</strong><p class="lead">{{ program.objective }}</p><div class="programme-copy">
 <h2>{% t 'Who it is for' 'कसका लागि' %}</h2><p>{{ program.beneficiaries }}</p>
 <h2>{% t 'How it works' 'कार्यविधि' %}</h2><p>{{ program.activities }}</p>
 {% for event in events %}<p>{{ event.date|date:"Y-m-d" }} · {{ event.title }} · {{ event.place }}</p>{% endfor %}
-<h2>{% t 'Participation' 'सहभागिता' %}</h2><p>{{ program.participation }}</p>
+<h2>{% t 'Participation' 'सहभागिता' %}</h2><p>{{ program.participation }}</p></div>
 <div class="quick"><a href="{{ base }}contact/?topic={{ key }}{% if key == 'patient-experience' %}&type=feedback{% endif %}">{% t 'Contact us' 'सम्पर्क' %} →</a>
 {% if key == 'family-health-action-plan' %}<a href="{{ base }}tools/family/">{{ tools.family }} →</a>{% elif key == 'patient-navigation' %}<a href="{{ base }}facilities/">{% t 'Facility directory' 'संस्था सूची' %} →</a>{% elif key == 'after-discharge' %}<a href="{{ base }}tools/discharge/">{{ tools.discharge }} →</a>{% else %}<a href="{{ base }}library/">{% t 'Health library' 'पुस्तकालय' %} →</a>{% endif %}</div>
 {% elif area == 'programmes' %}{% include "programmes.html" %}
@@ -49,13 +50,15 @@
 <div><div class="kicker">{% t 'At your next visit' 'अर्को भेटमा' %}</div>
 <h2>{% t 'A question to ask your health worker' 'स्वास्थ्यकर्मीलाई सोध्न सकिने प्रश्न' %}</h2>
 <blockquote>“{{ subject.question }}”</blockquote>
-<a class="btn" href="{{ base }}tools/visit/">{{ tools.visit }} →</a></div>
+<a class="btn" href="{{ base }}tools/visit/?condition={{ key }}">{{ tools.visit }} →</a></div>
 <div><h2>{% t 'For you and your family' 'तपाईं र परिवारका लागि' %}</h2>
 <div class="sheets">
 <a href="{{ base }}tools/family/">{{ tools.family }} <i>→</i></a>
 <a href="{{ base }}tools/care/">{{ tools.care }} <i>→</i></a>
 <a href="{{ base }}library/?condition={{ key }}">{% t 'Browse related materials' 'सम्बन्धित सामग्री खोज्नुहोस्' %} <i>→</i></a>
-</div></div></section>{% endif %}
+</div></div></section>
+{% include 'visit_prompts.html' %}
+{% endif %}
 {% if related %}<h2>{% t 'Related resources' 'सम्बन्धित सामग्री' %}</h2>{% include 'cards.html' with items=related %}{% endif %}
 <div class="quick"><a href="{{ base }}contact/?type=feedback&topic={{ key }}">{% t 'Give feedback' 'सुझाव दिनुहोस्' %} →</a>
 <a href="{{ base }}conditions/">{% t 'All health conditions' 'सबै स्वास्थ्य समस्या' %} →</a></div>
@@ -63,7 +66,7 @@
 <p class="lead">{% if lang == 'ne' %}{% if area == 'patients' %}भेटको तयारी गर्नुहोस् र घर फर्कंदा वा पुनः जाँचमा सोध्ने कुरा लेख्नुहोस्।{% elif area == 'caregivers' %}उहाँको सहमतिमा काम बाँड्नुहोस् र स्वास्थ्यकर्मीसँग सिक्नुपर्ने कुरा लेख्नुहोस्।{% elif area == 'institutions' %}स्थानीय सामग्री, सेवा विवरण र सुपरिवेक्षणमा सिकाइबारे छलफल गर्न सम्पर्क गर्नुहोस्।{% else %}परामर्श र अभ्यासका लागि शैक्षिक सामग्री। यी उपचार प्रोटोकल होइनन्।{% endif %}{% else %}{% if area == 'patients' %}Prepare questions for your visit, plan for leaving hospital or organise your next follow-up.{% elif area == 'caregivers' %}With the person’s permission, share tasks and record questions to practise with the care team.{% elif area == 'institutions' %}Contact HCAN to discuss local education materials, service verification and supervised practice sessions.{% else %}Use these teaching tools to practise counselling and discharge conversations. Follow your institution’s clinical protocols for care decisions.{% endif %}{% endif %}</p>
 {% include 'worksheets.html' with sheets=worksheets %}
 <div class="quick"><a href="{{ base }}conditions/">{% t 'Health conditions' 'स्वास्थ्य समस्या' %} →</a><a href="{{ base }}facilities/">{% t 'Facilities' 'स्वास्थ्य संस्था' %} →</a><a href="{{ base }}library/?audience={{ area }}">{% t 'Library' 'पुस्तकालय' %} →</a></div>
-</div>{% include 'family.html' %}</div>{% if results %}{% include 'cards.html' with items=results %}{% endif %}
+</div>{% include 'family.html' %}</div>{% include 'visit_prompts.html' %}{% if results %}{% include 'cards.html' with items=results %}{% endif %}
 {% else %}
 <form class="filters"><label>{% t 'Topic or keyword' 'विषय वा शब्द' %}<input name="q" value="{{ q }}"></label>
 {% if area == 'library' %}

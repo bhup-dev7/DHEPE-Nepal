@@ -62,8 +62,8 @@ PAGES = {
     "privacy": (
         "Privacy policy",
         "गोपनीयता नीति",
-        "Public reading requires no account. The contact form stores your message, topic, consent, time and optional reply address for authorised staff. Staff sign-ins are logged. Security cookies protect forms and sessions. Print tools send no entries to us. Contact HCAN for correction or removal. Retention terms await institutional approval.",
-        "पढ्न खाता चाहिँदैन। सम्पर्क फाराममा सन्देश, विषय, सहमति, समय र इच्छाअनुसार इमेल सुरक्षित हुन्छ। अधिकृत कर्मचारीले मात्र हेर्न सक्छन्। कर्मचारी प्रवेशको अभिलेख रहन्छ। सुरक्षाका लागि कुकी प्रयोग हुन्छ। छाप्ने फारामका विवरण हामीलाई आउँदैनन्। सच्याउन वा हटाउन सम्पर्क गर्नुहोस्। भण्डारण अवधि स्वीकृत हुन बाँकी छ।",
+        "Public reading requires no account. The contact form stores your message, topic, consent, time and optional reply address for authorised staff. Staff sign-ins are logged. Security cookies protect forms and sessions. A language cookie remembers your choice for 180 days. Print tools send no entries to us. Contact HCAN for correction or removal. Retention terms await institutional approval.",
+        "पढ्न खाता चाहिँदैन। सम्पर्क फाराममा सन्देश, विषय, सहमति, समय र इच्छाअनुसार इमेल सुरक्षित हुन्छ। अधिकृत कर्मचारीले मात्र हेर्न सक्छन्। कर्मचारी प्रवेशको अभिलेख रहन्छ। सुरक्षाका लागि कुकी प्रयोग हुन्छ। तपाईंले छानेको भाषा १८० दिनसम्म कुकीमा राखिन्छ। छाप्ने फारामका विवरण हामीलाई आउँदैनन्। सच्याउन वा हटाउन सम्पर्क गर्नुहोस्। भण्डारण अवधि स्वीकृत हुन बाँकी छ।",
     ),
     "terms": (
         "Terms of use",

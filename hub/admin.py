@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.contrib import admin, messages
 from django.contrib.admin.models import LogEntry
 from django.core.exceptions import PermissionDenied
@@ -7,7 +9,16 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import Edition, Event, Facility, Message, Programme, Review, Setting
+from .models import (
+    Edition,
+    Event,
+    Facility,
+    LearningBlock,
+    Message,
+    Programme,
+    Review,
+    Setting,
+)
 
 admin.site.site_header = "DHEPE Nepal · Staff"
 admin.site.index_title = "Overview"
@@ -65,6 +76,7 @@ class Reviews(History):
 
 
 TRANSITIONS = {
+    "archive": ("change", ["draft", "returned"], "archived"),
     "submit": ("change", ["draft", "returned"], "submitted"),
     "assess": ("review", ["submitted"], "clinical review"),
     "approve": ("review", ["clinical review"], "approved"),
@@ -93,9 +105,37 @@ def transition(user, pk, action):
         raise PermissionDenied
     if perm == "review" and (
         obj.editor_id == user.pk
+        or obj.review_set.filter(
+            actor=user, action__in=["edited", "draft imported", "revision created"]
+        ).exists()
         or not user.groups.filter(name="Clinical Reviewer").exists()
     ):
         raise PermissionDenied
+    if action in ("approve", "publish") and obj.condition == "copd":
+        if obj.layout == "leaflet" and list(
+            obj.blocks.filter(kind="panel").values_list("position", flat=True)
+        ) != list(range(1, 7)):
+            raise PermissionDenied("Six unique panels are required.")
+        if (
+            obj.layout == "leaflet"
+            and action == "publish"
+            and not Edition.ready_leaflets().filter(pk=obj.pk).exists()
+        ):
+            raise PermissionDenied(
+                "Release the risk, daily care, caregiver and warning sheets with a verified local contact first."
+            )
+        if obj.layout == "urgent" and not all(
+            obj.blocks.filter(kind=k).exclude(body="").exists()
+            for k in ("warning", "today")
+        ):
+            raise PermissionDenied("Both levels of advice are required.")
+        if any(
+            not b.verification.strip() or not b.heading.strip() or not b.body.strip()
+            for b in obj.blocks.filter(kind="contact")
+        ):
+            raise PermissionDenied("Verification missing.")
+        if (obj.picture or obj.subtitles or obj.file) and not obj.rights.strip():
+            raise PermissionDenied("Media rights missing.")
     if action == "approve":
         if not user.get_full_name() or obj.review_due <= today:
             raise PermissionDenied
@@ -139,9 +179,19 @@ class Library(admin.ModelAdmin):
         "version",
         "state",
         "review_due",
+        "preview_link",
         "attachment",
     )
-    list_filter = ("state", "kind", "language", "condition", "review_due", "featured")
+    list_filter = (
+        "layout",
+        "playlist",
+        "state",
+        "kind",
+        "language",
+        "condition",
+        "review_due",
+        "featured",
+    )
     search_fields = ("title", "slug", "summary")
     readonly_fields = (
         "version",
@@ -152,7 +202,134 @@ class Library(admin.ModelAdmin):
         "published",
         "attachment",
     )
-    actions = [action_for(k) for k in TRANSITIONS]
+    actions = [action_for(k) for k in TRANSITIONS] + ["revise"]
+
+    @admin.action(description="Copy to a new draft for review", permissions=["add"])
+    @transaction.atomic
+    def revise(self, request, queryset):
+        """Copy locked content while leaving the original in service."""
+        for prior in queryset.select_for_update():
+            if translator(request.user) and prior.language != "ne":
+                raise PermissionDenied
+            versions = Edition.objects.filter(slug=prior.slug, language=prior.language)
+            if versions.filter(
+                state__in=[
+                    "draft",
+                    "returned",
+                    "submitted",
+                    "clinical review",
+                    "approved",
+                ]
+            ).exists():
+                self.message_user(
+                    request,
+                    f"{prior}: an open revision already exists.",
+                    messages.WARNING,
+                )
+                continue
+            blocks = list(prior.blocks.all())
+            previous = prior.pk
+            prior.pk = None
+            prior.version = versions.aggregate(Max("version"))["version__max"] + 1
+            prior.state = "draft"
+            prior.review_due = timezone.localdate() + timedelta(days=180)
+            prior.editor = request.user
+            prior.published = prior.reviewed = prior.reviewer = None
+            prior.reviewer_name = prior.review_note = ""
+            prior.save(force_insert=True)
+            for block in blocks:
+                block.pk = None
+                block.edition = prior
+                if block.kind == "contact":
+                    block.verification = ""
+                block.save(force_insert=True)
+            Review.objects.create(
+                edition=prior,
+                actor=request.user,
+                action="revision created",
+                note=f"Based on edition {previous}",
+            )
+            self.log_addition(request, prior, "Created new draft for review.")
+            self.message_user(request, f"Created {prior}", messages.SUCCESS)
+
+    @admin.display(description="Review preview")
+    def preview_link(self, obj):
+        if obj.condition == "copd":
+            return format_html(
+                '<a href="{}">Preview</a>',
+                reverse("copd-preview", args=[obj.language, obj.pk]),
+            )
+
+    def get_fieldsets(self, request, obj=None):
+        return [
+            (
+                "Edition",
+                {
+                    "fields": (
+                        "slug",
+                        ("language", "kind"),
+                        ("condition", "audience"),
+                        "layout",
+                        ("position", "featured"),
+                        "title",
+                        "summary",
+                        "overview",
+                    )
+                },
+            ),
+            (
+                "Clinical sections",
+                {
+                    "classes": ("collapse",),
+                    "fields": (
+                        "symptoms",
+                        "daily",
+                        "discharge",
+                        "followup",
+                        "help",
+                        "family",
+                        "faq",
+                    ),
+                },
+            ),
+            (
+                "Media and playlist",
+                {
+                    "classes": ("collapse",),
+                    "fields": (
+                        "file",
+                        "attachment",
+                        "picture",
+                        "alt_text",
+                        "caption",
+                        "playlist",
+                        "subtitles",
+                        "duration",
+                        "rights",
+                    ),
+                },
+            ),
+            (
+                "Search",
+                {"classes": ("collapse",), "fields": ("seo_title", "seo_description")},
+            ),
+            (
+                "Review",
+                {
+                    "fields": (
+                        "sources",
+                        "review_due",
+                        "review_note",
+                        "version",
+                        "editor",
+                        "state",
+                        "reviewer",
+                        "reviewed",
+                        "published",
+                    )
+                },
+            ),
+        ]
 
     def attachment(self, obj):
         if obj and obj.file:
@@ -165,8 +342,11 @@ class Library(admin.ModelAdmin):
         return {
             k: v
             for k, v in super().get_actions(request).items()
-            if k in TRANSITIONS
-            and request.user.has_perm("hub." + TRANSITIONS[k][0] + "_edition")
+            if k == "revise"
+            or (
+                k in TRANSITIONS
+                and request.user.has_perm("hub." + TRANSITIONS[k][0] + "_edition")
+            )
         }
 
     def has_delete_permission(self, request, obj=None):
@@ -197,6 +377,8 @@ class Library(admin.ModelAdmin):
         )
 
     def save_model(self, request, obj, form, change):
+        if obj.position is None:
+            obj.position = 100
         if change:
             current = Edition.objects.select_for_update().get(pk=obj.pk)
             if (
@@ -220,3 +402,27 @@ class Library(admin.ModelAdmin):
         obj.editor = request.user
         obj.save()
         Review.objects.create(edition=obj, actor=request.user, action="edited")
+
+
+class Blocks(admin.StackedInline):
+    model = LearningBlock
+    extra = 0
+    verbose_name_plural = "Learning blocks · Arrange by position within a section. Use Contact on the warning sheet for emergency number, facility, ambulance and local contact. Record who verified each and when."
+    fields = (("position", "kind", "symbol"), "heading", "body", "link", "verification")
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.has_perm("hub.view_edition")
+
+    def has_change_permission(self, request, obj=None):
+        if not obj:
+            return request.user.has_perm("hub.add_edition")
+        return (
+            obj.state in ("draft", "returned")
+            and request.user.has_perm("hub.change_edition")
+            and (not translator(request.user) or obj.language == "ne")
+        )
+
+    has_add_permission = has_delete_permission = has_change_permission
+
+
+Library.inlines = [Blocks]

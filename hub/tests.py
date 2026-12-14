@@ -130,6 +130,7 @@ class PortalTests(TestCase):
 
     def test_download(self):
         with tempfile.TemporaryDirectory() as d, override_settings(MEDIA_ROOT=d):
+            self.item.rights = "Synthetic test file owned by test suite"
             self.item.file = SimpleUploadedFile("example.pdf", b"%PDF-test")
             self.item.save()
             path = f"/files/{self.item.pk}/"
@@ -178,6 +179,8 @@ class PortalTests(TestCase):
     def test_translation(self):
         self.client.force_login(self.translator)
         data = {
+            "blocks-TOTAL_FORMS": "0",
+            "blocks-INITIAL_FORMS": "0",
             "slug": "visit",
             "language": "en",
             "kind": "article",
@@ -205,7 +208,7 @@ class PortalTests(TestCase):
         for index, lang in enumerate(("en", "ne")):
             home = self.client.get(f"/{lang}/")
             self.assertContains(home, "courtyard-640.webp")
-            self.assertContains(home, "family-640.webp")
+            self.assertContains(home, "communities-720.webp")
             self.assertContains(home, ("Proposed", "प्रस्तावित")[index], count=5)
             self.assertNotContains(home, ("Latest resources", "नयाँ सामग्री")[index])
             for key, words in DISCUSSION.items():

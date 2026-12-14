@@ -1,0 +1,11 @@
+{% load ui %}
+<section id="watch"><h2>{% t 'Video learning' 'भिडियोबाट सिकौँ' %}</h2>
+{% for name,videos in series %}<div class="screening" data-en="{% t 'Next' 'अर्को' %}" data-last="{% t 'End of playlist' 'सूचीको अन्त्य' %}" data-error="{% t 'Video unavailable. Try another lesson.' 'भिडियो खुलेन। अर्को सामग्री रोज्नुहोस्।' %}">
+<div>
+<video controls playsinline preload="none" aria-label="{{ name|default:title }}"></video>
+<h3 class="now"></h3><p class="about-video"></p>
+<div class="video-nav"><button class="prev">{% t 'Previous' 'अघिल्लो' %}</button><button class="next">{% t 'Next' 'अर्को' %}</button></div>
+<p role="status" aria-live="polite"></p></div>
+<div><h3>{{ name|default:title }}</h3>
+{% for v in videos %}<button class="track" {% if v.pk == item.pk %}data-selected="true"{% endif %} data-media="/copd-media/{{ v.pk }}/file/{% if review_mode %}?preview=1{% endif %}" data-title="{{ v.title }}" data-summary="{{ v.summary }}" {% if v.picture %}data-poster="/copd-media/{{ v.pk }}/picture/{% if review_mode %}?preview=1{% endif %}"{% endif %} {% if v.subtitles %}data-vtt="/copd-media/{{ v.pk }}/subtitles/{% if review_mode %}?preview=1{% endif %}"{% endif %}>{{ forloop.counter }}. {{ v.title }} {{ v.duration }}</button><a href="{{ v.address }}">{% t 'Read lesson' 'पाठ पढ्नुहोस्' %} →</a>{% endfor %}
+</div></div>{% empty %}<p>{% t 'No approved video is available in this language yet.' 'यस भाषामा स्वीकृत भिडियो उपलब्ध छैन।' %}</p>{% endfor %}</section>

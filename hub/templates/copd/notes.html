@@ -1,0 +1,5 @@
+{% load ui %}
+<div class="notes">
+{% if caregiver %}<label>{% t 'Agreed help and who will provide it' 'तय भएको सहयोग र सहयोग गर्ने व्यक्ति' %}<textarea rows="2" autocomplete="off"></textarea></label><label>{% t 'Travel arrangements' 'यात्राको व्यवस्था' %}<textarea rows="2" autocomplete="off"></textarea></label>{% endif %}
+<label>{% t 'My next review' 'मेरो अर्को जाँच' %}<textarea autocomplete="off" rows="1"></textarea></label>
+<small>{% t 'For your own copy. These notes are not sent to HCAN.' 'आफ्नो प्रतिका लागि। यी कुरा एचसीएएनलाई पठाइँदैनन्।' %}</small></div>

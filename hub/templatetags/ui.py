@@ -47,3 +47,8 @@ def media_label(context, item):
     from hub.catalog import FORMATS
 
     return FORMATS[item.kind][int(context["lang"] == "ne")]
+
+
+@register.filter
+def panel(mapping, number):
+    return mapping.get(number)

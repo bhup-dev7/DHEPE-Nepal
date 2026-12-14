@@ -23,3 +23,9 @@ document.addEventListener("click", (e) => {
 document.addEventListener("focusin", (e) => {
   if (!nav.contains(e.target) && !menu.contains(e.target)) toggle(false);
 });
+for (const field of document.querySelectorAll(".write textarea")) {
+  field.addEventListener("input", () => {
+    field.style.height = "auto";
+    field.style.height = field.scrollHeight + 4 + "px";
+  });
+}
