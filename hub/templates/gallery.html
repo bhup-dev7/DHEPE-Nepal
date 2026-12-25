@@ -1,4 +1,7 @@
 {% load ui %}
-<div class="gallery">{% for pic in photos %}<figure><a class="zoom" href="/photos/{{ pic.pk }}/1280.jpeg">{% include 'ui/picture.html' %}</a>
-<figcaption><b>{{ pic.display_title }}</b> {{ pic.display_caption }}<small>{% if pic.location %}{{ pic.location }} · {% endif %}{% if pic.taken %}{{ pic.taken|date:"Y-m-d" }} · {% endif %}© {{ pic.credit }}</small></figcaption></figure>
+{% if categories %}<nav class="actions gallery-tabs" aria-label="{% t 'Photo categories' 'तस्बिरका प्रकार' %}"><a href="?" {% if not category %}aria-current="true"{% endif %}>{% t 'All photographs' 'सबै तस्बिर' %}</a>
+{% for id,label in categories.items %}<a href="?category={{ id }}" {% if category == id %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}
+<div class="gallery field-gallery">{% for pic in photos %}<figure><a class="zoom" href="/photos/{{ pic.pk }}/1600.jpeg?natural=1{% if photo_preview %}&amp;preview=1{% endif %}">{% include 'ui/picture.html' %}</a>
+<figcaption>{{ pic.display_caption|default:pic.display_title }}<small>{% if pic.location %}{{ pic.location }} · {% endif %}{% if pic.taken %}{{ pic.taken|date:"Y-m-d" }} · {% endif %}{% if pic.programme %}{{ pic.programme.title }} · {% endif %}{{ pic.credit }}</small></figcaption></figure>
 {% empty %}<div class="empty"><p>{% t 'No photographs have been released for this gallery.' 'यस सङ्ग्रहमा हाल कुनै तस्बिर प्रकाशित छैन।' %}</p><a href="{{ base }}programmes/">{% t 'Explore programmes' 'कार्यक्रम हेर्नुहोस्' %} →</a></div>{% endfor %}</div>
+{% if album %}{% include 'ui/pager.html' with results=album %}{% endif %}

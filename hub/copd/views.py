@@ -106,6 +106,9 @@ def compose(ctx, request, selected=None):
         if staff
         else Edition.live()
     )
+    from hub.book import KINDS
+
+    source = source.exclude(kind__in=KINDS)
     rows = (
         source.filter(condition="copd", language=lang)
         .prefetch_related("blocks")

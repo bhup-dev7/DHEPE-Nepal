@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.models import LogEntry
 from django.core.exceptions import PermissionDenied
@@ -114,6 +115,17 @@ def transition(user, pk, action):
         or not user.groups.filter(name="Clinical Reviewer").exists()
     ):
         raise PermissionDenied
+    if action in ("approve", "publish") and obj.kind in (
+        "illustrated",
+        "outreach",
+        "fiction",
+    ):
+        from .book import release_ready
+
+        if not release_ready(obj):
+            raise PermissionDenied(
+                "Check public artwork, permissions, accessible text and reading test evidence before approval."
+            )
     if action in ("approve", "publish") and obj.condition == "copd":
         if obj.layout == "leaflet" and list(
             obj.blocks.filter(kind="panel").values_list("position", flat=True)
@@ -173,8 +185,24 @@ def action_for(key):
     return admin.action(description=description)(run)
 
 
+class EditionForm(forms.ModelForm):
+    class Meta:
+        model = Edition
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        from .reader_form import ReadingField
+
+        super().__init__(*args, **kwargs)
+        if "reading" in self.fields:
+            field = ReadingField()
+            field.initial_index = self.instance.reading or {}
+            self.fields["reading"] = field
+
+
 @admin.register(Edition)
 class Library(admin.ModelAdmin):
+    form = EditionForm
     list_display = (
         "title",
         "kind",
@@ -233,6 +261,8 @@ class Library(admin.ModelAdmin):
             blocks = list(prior.blocks.all())
             previous = prior.pk
             prior.pk = None
+            prior.reader_verified = False
+            prior.release_checks = ""
             prior.version = versions.aggregate(Max("version"))["version__max"] + 1
             prior.state = "draft"
             prior.review_due = timezone.localdate() + timedelta(days=180)
@@ -257,6 +287,13 @@ class Library(admin.ModelAdmin):
 
     @admin.display(description="Review preview")
     def preview_link(self, obj):
+        if obj.kind in ("illustrated", "outreach", "fiction"):
+            return format_html(
+                '<a href="/review/site/{}/library/{}/?revision={}">Preview</a>',
+                obj.language,
+                obj.slug,
+                obj.pk,
+            )
         if obj.condition == "copd":
             return format_html(
                 '<a href="{}">Preview</a>',
@@ -278,6 +315,18 @@ class Library(admin.ModelAdmin):
                         "summary",
                         "overview",
                     )
+                },
+            ),
+            (
+                "Illustrated guides and stories",
+                {
+                    "classes": ("collapse",),
+                    "fields": (
+                        "second_condition",
+                        "reading",
+                        "release_checks",
+                        "reader_verified",
+                    ),
                 },
             ),
             (
@@ -413,6 +462,29 @@ class Library(admin.ModelAdmin):
                 )["version__max"]
                 or 0
             ) + 1
+        if change and any(
+            f in form.changed_data
+            for f in (
+                "reading",
+                "overview",
+                "second_condition",
+                "condition",
+                "kind",
+                "rights",
+            )
+        ):
+            obj.reader_verified = False
+            obj.release_checks = ""
+        if (
+            obj.kind in ("illustrated", "outreach")
+            and obj.file
+            and not obj.file._committed
+        ):
+            from .book import index_document
+
+            obj.reading = index_document(obj.file, obj.kind)
+            obj.reader_verified = False
+            obj.release_checks = ""
         obj.editor = request.user
         obj.save()
         Review.objects.create(edition=obj, actor=request.user, action="edited")
@@ -463,6 +535,8 @@ class GalleryAdmin(admin.ModelAdmin):
         "approved",
         "permission",
         "archived",
+        "category",
+        "in_gallery",
     )
     search_fields = ("title", "title_ne", "credit", "location")
     readonly_fields = ("thumbnail",)

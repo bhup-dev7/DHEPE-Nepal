@@ -23,6 +23,7 @@
 <a href="{{ base }}contact/?type=collaboration" class="btn">{% t 'Discuss collaboration' 'सहकार्यबारे कुरा गरौँ' %} →</a>
 {% include 'worksheets.html' with sheets=worksheets %}</div>{% include 'ui/audience_art.html' %}</div>
 {% endif %}
+{% include "ui/collection.html" %}{% include "ui/stories.html" %}
 <div class="bar"><h2>{% t 'Learning resources' 'सिकाइ सामग्री' %}</h2><a href="{{ base }}library/?audience={{ area }}">{% t 'Open library' 'पुस्तकालय खोल्नुहोस्' %} →</a></div>
 {% if results %}{% include 'cards.html' with items=results %}{% else %}<div class="actions"><a href="{{ base }}library/#print">{% t 'Printable worksheets' 'छाप्न मिल्ने फाराम' %} →</a><a href="{{ base }}facilities/">{% t 'Facility directory' 'स्वास्थ्य संस्था सूची' %} →</a></div>{% endif %}
 {% if area == 'institutions' %}{% include 'visit_prompts.html' %}{% endif %}

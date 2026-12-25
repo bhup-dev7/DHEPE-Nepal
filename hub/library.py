@@ -3,6 +3,7 @@ from datetime import date
 from django.core.paginator import Paginator
 from django.db.models import Case, Q, Value, When
 
+from .book import KINDS, educational
 from .catalog import LANG, SECTIONS
 from .discovery import topics
 from .models import Edition
@@ -14,19 +15,28 @@ def keywords(q):
         | Q(summary__icontains=q)
         | Q(overview__icontains=q)
         | Q(condition__in=topics(q))
+        | Q(second_condition__in=topics(q))
     )
 
 
 def options(ctx, request, i):
     params = request.GET
-    lang = params.get("language", ctx["lang"])
+    lang = params.get("language") or (
+        "all" if params.get("kind") in KINDS else ctx["lang"]
+    )
     if lang not in ("ne", "en", "all"):
         lang = ctx["lang"]
     data = Edition.live().exclude(kind="condition")
+    if ctx.get("book_preview"):
+        data = data.exclude(kind__in=KINDS) | educational(True)
     if ctx["area"] == "videos":
         data = data.filter(kind="video")
     if lang != "all":
-        data = data.filter(language=lang)
+        data = (
+            data.filter(Q(language=lang) | Q(kind__in=KINDS, language="ne"))
+            if "language" not in params and lang == "en"
+            else data.filter(language=lang)
+        )
     fields = [
         ("condition", ("Condition", "स्वास्थ्य समस्या"), ctx["conditions"]),
         ("audience", ("Audience", "कसका लागि"), ctx["audiences"]),
@@ -51,6 +61,19 @@ def options(ctx, request, i):
             },
         ),
     ]
+    if ctx["area"] == "library" and data.filter(kind__in=KINDS).exists():
+        fields.insert(
+            3,
+            (
+                "mode",
+                ("Reading mode", "पढ्ने तरिका"),
+                {
+                    "easy": ("Section by section", "खण्डअनुसार"),
+                    "original": ("Full pages", "मूल पृष्ठहरू"),
+                    "story": ("Story", "कथा"),
+                },
+            ),
+        )
     filters = []
     chips = []
 
@@ -72,10 +95,19 @@ def options(ctx, request, i):
         if key in ("condition", "kind", "audience"):
             if key == "kind" and value == "leaflet":
                 data = data.filter(Q(layout="leaflet") | Q(kind="leaflet"))
+            elif key == "condition":
+                data = data.filter(Q(condition=value) | Q(second_condition=value))
             elif key == "audience":
                 data = data.filter(Q(audience=value) | Q(audience=""))
             else:
                 data = data.filter(**{key: value})
+        if key == "mode":
+            if value == "easy":
+                data = data.filter(kind="illustrated", reading__panels__0__isnull=False)
+            elif value == "original":
+                data = data.filter(kind__in=["illustrated", "outreach"])
+            else:
+                data = data.filter(kind="fiction")
         if key == "topic":
             data = data.exclude(**{value: ""})
         if key == "length":

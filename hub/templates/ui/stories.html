@@ -1,0 +1,4 @@
+{% load ui %}
+{% if stories %}<section class="story-directory screen"><h2>{% t 'Learn through stories' 'कथाबाट सिकौँ' %}</h2>
+<p>{% t 'Illustrative fictional stories for health education. Read in Nepali.' 'स्वास्थ्य शिक्षाका लागि तयार गरिएका काल्पनिक कथाहरू।' %}</p>
+<div>{% for s in stories %}<a href="{{ base }}library/{{ s.slug }}/"><b lang="{{ s.language }}">{{ s.reading.character }}</b><span>{{ conditions|lookup:s.condition }} →</span></a>{% endfor %}</div></section>{% endif %}

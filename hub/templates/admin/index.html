@@ -2,6 +2,9 @@
 {% load ui %}
 {% block content %}
 {% if perms.hub.view_edition %}<p><a class="staff-link" href="/admin/hub/edition/?condition=copd">COPD teaching materials and previews</a></p>{% endif %}
+{% if perms.hub.view_edition or perms.hub.view_photograph %}
+<p><a class="staff-link" href="/review/site/en/">Private website preview</a> · <a href="/review/site/ne/">नेपाली पूर्वावलोकन</a> · <a href="/review/site/en/library/?kind=illustrated">Illustrated guides</a> · <a href="/review/site/ne/library/?kind=fiction">Stories</a> · <a href="/review/site/en/gallery/">Photographs</a></p>
+{% endif %}
 {% overview as stats %}
 <section class="staff-snapshot">
 {% if perms.hub.view_edition %}<div><h2>Clinical publishing</h2><a href="/admin/hub/edition/?state=draft">{{ stats.drafts }} drafts</a> · {{ stats.pending }} under review · {{ stats.soon }} due within 30 days<br>{{ stats.translations }} live items without a live translation · {{ stats.alt }} missing image descriptions</div>{% endif %}

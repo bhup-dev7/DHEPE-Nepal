@@ -7,6 +7,10 @@ Health Care Association of Nepal (HCAN) · Sanobharyang, Kathmandu, Nepal
 
 This is the application source. Public access requires hosting. The initial database contains five proposed programmes in English and Nepali. Clinical editions, verified facilities, confirmed events and staff accounts start empty. The public interface includes seven condition pages, four audience pathways, printable worksheets, a library, search, contact, organisational and policy pages. Staff sign-in is bilingual. The internal administration workspace is in English.
 
+## Field photography and illustrated learning
+
+Follow the [private media import guide](docs/MEDIA_IMPORT_GUIDE.md) for migration 0013, source preparation, first sign-in and the protected preview. The branch contains no new private field material or clinical drafts. Public pages use the approved fallback design until staff release eligible material. See the [photograph inventory](docs/IMAGE_INVENTORY.md), [guide map](docs/IEC_CONTENT_MAPPING.md) and [fictional story map](docs/PATIENT_STORY_MAPPING.md).
+
 ## Redesign review
 
 Read the [changes and assessment](docs/CHANGESET.md), [route list](docs/ROUTE_VERIFICATION.md), [staff setup and content guide](docs/ADMIN_CONTENT_GUIDE.md) and [test results](docs/TEST_RESULTS.md). This branch builds on hub migration 0005. If your local copy has an independent 0006_homepageslide or other divergent migration, use a separate worktree with a fresh development database. Reconcile the histories before applying changes to existing data. Never fake a migration to bypass a conflict.
@@ -86,10 +90,11 @@ python manage.py migrate --plan
 python manage.py migrate
 ~~~
 
-For a new installation only, initialise the standard staff groups and create an account as described above. Running setup_roles again resets the standard groups' permissions. Use an existing named staff Content Editor who can create English and Nepali drafts. In the example, replace EDITOR_USERNAME with the account's actual username.
+For a new installation only, initialise the standard staff groups and create an account as described above. Running setup_roles again resets the standard groups' permissions. Use an existing named staff Content Editor who can create English and Nepali drafts. In Windows Command Prompt, enter that account's exact username when prompted. See the private media guide for the separate illustrated learning import.
 
-~~~sh
-python manage.py import_copd --editor EDITOR_USERNAME
+~~~bat
+set /p DHEPE_EDITOR=Content Editor username:
+python manage.py import_copd --editor "%DHEPE_EDITOR%"
 python manage.py runserver 127.0.0.1:8000
 ~~~
 

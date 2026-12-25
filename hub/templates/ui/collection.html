@@ -1,0 +1,13 @@
+{% load ui %}
+{% if guides %}<section class="reading-room screen">
+{% if not area %}<div class="kicker">{% t 'Illustrated health guides' 'सचित्र स्वास्थ्य मार्गदर्शिका' %}</div>
+<h2>{% t 'Health information you can use' 'तपाईंका लागि उपयोगी स्वास्थ्य जानकारी' %}</h2>
+<p>{% t 'Explore illustrated guides in simple Nepali about daily care and warning signs.' 'दैनिक हेरचाह र खतराका सङ्केतबारे सरल नेपालीमा सचित्र सामग्री पढ्नुहोस्।' %}</p>
+{% else %}<h2>{% t 'Illustrated health guides' 'सचित्र स्वास्थ्य मार्गदर्शिका' %}</h2>{% endif %}
+<div class="publications{% if subject %} by-topic{% endif %}">{% for g in guides %}{% include "ui/guide.html" %}
+{% if subject and g.reading.panels %}<div class="contents-list"><h3>{% t 'Read one section at a time' 'एक पटकमा एउटा खण्ड पढौँ' %}</h3>
+<a class="btn" href="{{ base }}library/{{ g.slug }}/?mode=easy&amp;p={{ guide_start }}#book">{% if guide_start == 3 %}{% t 'Start with liver health' 'कलेजोबारे पढ्नुहोस्' %}{% else %}{% t 'Start reading' 'पढ्न सुरु गर्नुहोस्' %}{% endif %} →</a>
+<ol lang="{{ g.language }}">{% for panel in g.reading.panels %}<li><a href="{{ base }}library/{{ g.slug }}/?mode=easy&amp;p={{ forloop.counter }}#book">{{ panel.title }}</a></li>{% endfor %}</ol></div>{% endif %}
+{% endfor %}</div>
+{% if not subject %}<a class="trail" href="{{ base }}library/?kind=illustrated&amp;language=all">{% t 'All illustrated guides' 'सबै सचित्र मार्गदर्शिका' %} →</a>{% endif %}</section>{% endif %}
+{% if awareness %}<section class="reading-room screen"><h2>{% t 'Lung health awareness' 'फोक्सोको स्वास्थ्यबारे जनचेतना' %}</h2><div class="publications">{% for g in awareness %}{% include 'ui/guide.html' %}{% endfor %}</div><a class="trail" href="{{ base }}library/?kind=outreach&amp;language=all">{% t 'Browse lung health materials' 'फोक्सोसम्बन्धी सामग्री हेर्नुहोस्' %} →</a></section>{% endif %}

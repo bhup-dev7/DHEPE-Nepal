@@ -1,5 +1,6 @@
 {% load ui %}
-{% if copy %}
+{% if study %}{% include 'study.html' %}
+{% elif copy %}
 {% if area == "accessibility" %}<button data-open="preferences" class="requires-js">{% t "Reading preferences and saved links" "पढ्ने सुविधा र सुरक्षित लिङ्क" %}</button>{% endif %}
 {% if area == "privacy" %}<p class="band">{% t "If you choose to save links or enable reading history, page titles and links stay in this browser. Clear them on shared devices. Low-data mode uses a preference cookie. Worksheet answers are not stored." "लिङ्क वा पढाइको इतिहास राख्न रोज्नुभयो भने शीर्षक र लिङ्क यही ब्राउजरमा रहन्छन्। साझा उपकरणमा तिनलाई हटाउनुहोस्। कम डाटा विकल्पले कुकी प्रयोग गर्छ। अभ्यास फारामका उत्तर सुरक्षित गरिँदैनन्।" %}</p>{% endif %}
 {% if area == "about" or area == "about-hcan" %}<div class="split"><div>{% endif %}
@@ -7,7 +8,7 @@
 <p class="lead">{{ copy }}</p>
 {% if area == 'about' or area == 'about-hcan' %}<p>SWASTHYA SEWA SANG NEPAL<br>Sanobharyang, Kathmandu, Nepal<br>{% t 'Programme lead' 'कार्यक्रम प्रमुख' %} · Dr. Prajwal Bhandari, MBBS<br><a href="https://www.hcanepal.org.np">www.hcanepal.org.np</a></p>{% endif %}
 {% if area != 'urgent-help' %}<a href="{{ base }}contact/">{% t 'Contact HCAN' 'सम्पर्क गर्नुहोस्' %} →</a>{% endif %}
-{% if area == "about" or area == "about-hcan" %}</div>{% include 'family.html' %}</div>{% include 'visit_prompts.html' %}{% endif %}
+{% if area == "about" or area == "about-hcan" %}</div>{% if field_photo %}{% include 'ui/field.html' with pic=field_photo.0 %}{% else %}{% include 'family.html' %}{% endif %}</div>{% include 'visit_prompts.html' %}{% endif %}
 {% include "ui/organisation.html" %}
 {% elif area == 'tools' %}{% include "sheet.html" %}
 {% elif area == 'contact' %}
@@ -28,7 +29,7 @@
 <div class="quick"><a href="{{ base }}contact/?topic={{ key }}{% if key == 'patient-experience' %}&type=feedback{% endif %}">{% t 'Contact us' 'सम्पर्क' %} →</a>
 {% if key == 'family-health-action-plan' %}<a href="{{ base }}tools/family/">{{ tools.family }} →</a>{% elif key == 'patient-navigation' %}<a href="{{ base }}facilities/">{% t 'Facility directory' 'संस्था सूची' %} →</a>{% elif key == 'after-discharge' %}<a href="{{ base }}tools/discharge/">{{ tools.discharge }} →</a>{% else %}<a href="{{ base }}library/">{% t 'Health library' 'पुस्तकालय' %} →</a>{% endif %}</div>
 {% if photos %}{% include "gallery.html" %}{% endif %}{% include "community.html" %}
-{% elif area == "programmes" or area == "news" or area == "events" %}{% include "community.html" %}
+{% elif area == "programmes" or area == "news" or area == "events" %}{% if field_photo %}<div class="field-feature">{% include 'ui/field.html' with pic=field_photo.0 %}</div>{% endif %}{% include "community.html" %}
 {% elif area == "facilities" %}{% include "facilities.html" %}
 {% elif area == 'conditions' and not key %}{% include 'directory.html' %}
 {% elif key %}{% include 'learning.html' %}

@@ -27,3 +27,7 @@ Cold Playwright contexts before the final COPD image and heading refinement. One
 |/en/programmes/community-days/|136|0.0000|354511|392|0.0001|354511|
 |/en/search/?q=copd|136|0.0000|353958|436|0.0001|353958|
 |Staff paper|144|0.0000|381620|764|0.0015|381620|
+
+## Illustrated reader and responsive photography
+
+In the local public Home sample, Chromium reported 459,756 encoded subresource bytes across 19 requests at 390px and 730,664 across 20 at 1440px. These figures exclude the HTML document. The populated staff Home sweep deliberately decoded visible and below-fold assets for screenshots. It measured 962,745 and 1,087,413 encoded subresource bytes respectively across 26 requests. This is a full capture workload, not a network speed estimate. No full original PDF was embedded in Home. The browser selects a responsive image. Original documents load on demand. Reader thumbnails and covers are separate from the full print set. Optional pre-generation reduces first-view processing. No production timing or real-device battery measurement was made.

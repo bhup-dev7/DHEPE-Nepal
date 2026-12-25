@@ -4,7 +4,7 @@
 <title>{{ item.seo_title|default:title }}{% if area %} · DHEPE Nepal{% else %} · {% t 'Health education for everyone' 'सबैका लागि स्वास्थ्य शिक्षा' %}{% endif %}</title>
 <meta name="description" content="{{ meta|default:title }} · {% t 'Health education for patients, families and health workers in Nepal.' 'नेपालका बिरामी, परिवार र स्वास्थ्यकर्मीका लागि स्वास्थ्य शिक्षा।' %}">
 {% if is_index and not photo and not item.picture and not lite %}<link rel="preload" as="image" media="(max-width:550px)" fetchpriority="high" href="/static/copd-walk-640.webp">{% endif %}
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/static/{% t "inter" "ne400" %}.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/static/{% t "poppins400" "ne400" %}.woff2">
 {% if not area and not slides and not lite %}<link rel="preload" as="image" media="(max-width:550px)" fetchpriority="high" href="/static/courtyard-640.webp">{% endif %}
 <link rel="icon" href="/static/hcan.webp" type="image/webp"><link rel="canonical" href="{{ canonical }}"><meta property="og:title" content="{{ title }}"><meta property="og:url" content="{{ canonical }}"><meta property="og:type" content="website">
 {% if not review_mode %}
@@ -16,7 +16,7 @@
 <script type="application/ld+json">{{ schema|safe }}</script>
 {% endif %}
 <script src="/static/boot.js"></script>
-<link rel="stylesheet" href="/static/site.css"><script defer src="/static/site.js"></script>{% if copd %}<link rel="stylesheet" href="/static/copd.css"><script defer src="/static/copd.js"></script>{% endif %}<link rel="stylesheet" href="/static/system.css"><link rel="stylesheet" href="/static/editorial.css"></head>
+<link rel="stylesheet" href="/static/site.css"><script defer src="/static/site.js"></script>{% if copd %}<link rel="stylesheet" href="/static/copd.css"><script defer src="/static/copd.js"></script>{% endif %}<link rel="stylesheet" href="/static/system.css"><link rel="stylesheet" href="/static/editorial.css"><link rel="stylesheet" href="/static/field.css"><script defer src="/static/field.js"></script>{% if studio %}<meta name="robots" content="noindex,nofollow,noarchive">{% endif %}</head>
 <body {% if lite %}class="lite"{% endif %}>
 <a href="#main" class="skip">{% t 'Skip to content' 'मुख्य भागमा जानुहोस्' %}</a>
 <header>
@@ -42,13 +42,14 @@
 <div class="actions"><a href="{{ base }}search/">{% t 'Search' 'खोज्नुहोस्' %}</a><a href="{{ alt|default:opposite }}">{% t 'नेपाली' 'English' %}</a><a href="{{ base }}urgent-help/">{% t "Urgent help" "तुरुन्त सहयोग" %}</a><a href="{{ base }}accessibility/" data-open="preferences">{{ pages.accessibility }}</a><a href="/admin/login/?language={{ lang }}">{% t 'Staff sign in' 'कर्मचारी प्रवेश' %}</a></div></dialog>
 <dialog id="site-search" aria-labelledby="seek"><div class="bar"><h2 id="seek">{% t 'Search DHEPE' 'सामग्री खोज्नुहोस्' %}</h2><button data-close>{% t 'Close' 'बन्द गर्नुहोस्' %} ×</button></div>{% include 'ui/search.html' %}</dialog>
 <main id="main">
+{% if studio %}<aside class="proof" role="note"><div class="wrap"><b>{% t 'Staff preview · Unapproved materials · Do not share' 'कर्मचारी पूर्वावलोकन · स्वीकृति बाँकी · साझा नगर्नुहोस्' %}</b> <a href="{{ base }}">DHEPE</a> · <a href="{{ base }}library/?kind=illustrated">{% t 'Guides' 'मार्गदर्शिका' %}</a> · <a href="{{ base }}library/?kind=fiction">{% t 'Stories' 'कथा' %}</a> · <a href="{{ base }}gallery/">{% t 'Gallery' 'तस्बिर' %}</a> · <a href="/{{ lang }}/">{% t 'Exit preview' 'बाहिर जानुहोस्' %}</a></div></aside>{% endif %}
 {% if copd %}{% include "copd/main.html" %}{% elif not area %}{% include 'home.html' %}
 {% else %}
-<div class="mast"><div class="wrap">
+<div class="mast{% if photo and not audience_page %} illustrated-mast{% endif %}"><div class="wrap">
 <div class="crumb"><a href="{{ base }}">{% t 'Home' 'गृहपृष्ठ' %}</a>{% if key and parent %} / <a href="{{ base }}{{ area }}/">{{ parent }}</a>{% endif %}</div>
 {% if subject %}<svg aria-hidden="true" class="organ"><use href="/static/subjects.svg#{{ key }}"/></svg>{% endif %}
-<h1>{{ title }}</h1>
-{% if photo and not audience_page %}{% include "ui/picture.html" with pic=photo.0 %}{% endif %}
+<h1 {% if study %}lang="{{ study.language }}"{% endif %}>{{ title }}</h1>
+{% if photo and not audience_page %}{% include "ui/picture.html" with pic=photo.0 priority=True %}{% endif %}
 {% if subject %}<p>{{ subject.focus }}</p>{% endif %}
 {% if area == 'conditions' and not key %}<p>{% t 'Choose a topic to prepare questions for your next visit.' 'अर्को भेटमा सोध्ने प्रश्न तयार गर्न विषय छान्नुहोस्।' %}</p>{% endif %}
 {% if area == 'library' and not key %}<p>{% t 'Find health education by language, topic and format, or download a blank worksheet.' 'भाषा, विषय र ढाँचाअनुसार सामग्री खोज्नुहोस् वा खाली फाराम डाउनलोड गर्नुहोस्।' %}</p>{% endif %}

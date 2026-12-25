@@ -1,7 +1,9 @@
 from io import BytesIO
 
 from django.core.cache import cache
-from django.http import Http404, HttpResponse
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_safe
 from PIL import Image, ImageOps
@@ -23,19 +25,46 @@ def localise(photo, lang):
     return photo
 
 
-def pictures(slot, lang, count=1):
+def inventory(preview):
+    if not preview:
+        return Photograph.available()
+    return Photograph.objects.filter(archived=False).exclude(consent="withdrawn")
+
+
+def pictures(slot, lang, count=1, preview=False):
     if not slot:
         return []
     return [
         localise(p, lang)
-        for p in Photograph.available().filter(placement=slot)[:count]
+        for p in inventory(preview).filter(placement=slot)[:count]
         if p.source_file and p.source_file.storage.exists(p.source_file.name)
     ]
 
 
+def rendition(asset, size, fmt):
+    name = f"pictures/{asset.digest}/{size}.{fmt}"
+    if not default_storage.exists(name):
+        with asset.source_file.open() as f, Image.open(f) as raw:
+            if raw.width * raw.height > 16000000 or raw.format not in ("JPEG", "PNG"):
+                raise Http404
+            im = ImageOps.exif_transpose(raw).convert("RGB")
+            im.thumbnail((size, 3840), Image.Resampling.LANCZOS)
+            im.info.clear()
+            data = BytesIO()
+            im.save(data, format=fmt, quality=78 if fmt != "avif" else 60, speed=8)
+            saved = default_storage.save(name, ContentFile(data.getvalue()))
+            if saved != name:
+                default_storage.delete(saved)
+    return name
+
+
 @require_safe
 def photo(request, pk, size, fmt):
-    if size not in (200, 480, 800, 1280) or fmt not in ("webp", "jpeg"):
+    if size not in (200, 320, 480, 640, 800, 960, 1280, 1600, 1920) or fmt not in (
+        "webp",
+        "jpeg",
+        "avif",
+    ):
         raise Http404
     staff = "preview" in request.GET
     if staff and not (
@@ -51,6 +80,19 @@ def photo(request, pk, size, fmt):
         asset.source_file.name
     ):
         raise Http404
+    if "natural" in request.GET or size not in (200, 480, 800, 1280) or fmt == "avif":
+        try:
+            path = rendition(asset, size, fmt)
+            return FileResponse(
+                default_storage.open(path, "rb"),
+                content_type=f"image/{fmt}",
+                headers={
+                    "Cache-Control": "private, no-store",
+                    "X-Robots-Tag": "noindex",
+                },
+            )
+        except (OSError, ValueError, KeyError, Image.DecompressionBombError) as exc:
+            raise Http404 from exc
     center = (
         (asset.mobile_x, asset.mobile_y)
         if size <= 480

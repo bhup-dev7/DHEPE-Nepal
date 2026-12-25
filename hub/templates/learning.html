@@ -1,7 +1,7 @@
 {% load ui %}
 {% include 'ui/reading.html' %}
 {% if item.help %}<section class="warning" id="help"><h2>{% t 'When to get help' 'कहिले सहयोग लिने' %}</h2>{{ item.help|linebreaks }}</section>{% endif %}
-{% if subject %}{% include 'ui/path.html' %}{% endif %}
+{% if subject %}{% include 'ui/path.html' %}{% include 'ui/collection.html' %}{% include 'ui/stories.html' %}{% endif %}
 <div class="reader">
 <details class="contents screen" open><summary>{% t 'On this page' 'यस पृष्ठमा' %}</summary>
 {% for k,label,body in sections %}<a href="#{{ k }}">{{ label }}</a>{% endfor %}

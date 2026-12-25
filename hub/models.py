@@ -62,6 +62,24 @@ def validate_captions(file):
 
 
 class Edition(m.Model):
+    second_condition = m.CharField(
+        max_length=50, choices=choices(CONDITIONS), blank=True
+    )
+    source_hash = m.CharField(max_length=64, blank=True, editable=False, db_index=True)
+    reading = m.JSONField(
+        default=dict,
+        blank=True,
+        help_text="Reader pages and section text, or fictional story segments. Check the exact source and Unicode before release.",
+    )
+    release_checks = m.TextField(
+        blank=True,
+        help_text="Private record of rights, accessibility, local contacts and final artwork checks. For fiction, record the patient reading test. Do not identify patients.",
+    )
+    reader_verified = m.BooleanField(
+        default=False,
+        help_text="I checked the text, final public file, permission and reading test where required. No draft marks or reviewer pages.",
+    )
+
     layout = m.CharField(
         max_length=20,
         blank=True,
@@ -149,6 +167,31 @@ class Edition(m.Model):
         return f"{self.title} ({self.language} v{self.version})"
 
     def clean(self):
+        from .book import KINDS, SOURCES, validate_reading
+
+        if self.source_hash in SOURCES and self.kind not in KINDS:
+            raise ValidationError(
+                "Keep imported material in its reviewed reader format."
+            )
+        if (
+            self.file
+            and not self.file._committed
+            and self.file.name.lower().endswith(".pdf")
+        ):
+            import hashlib
+
+            self.file.seek(0)
+            fingerprint = hashlib.file_digest(self.file, "sha256").hexdigest()
+            self.file.seek(0)
+            code = SOURCES.get(fingerprint)
+            if code == "Patient":
+                raise ValidationError(
+                    "Never attach the story manuscript. Import the text-only drafts."
+                )
+            if code and self.kind not in KINDS:
+                raise ValidationError("Import the source as a private reader edition.")
+        if self.kind in ("illustrated", "fiction", "outreach"):
+            validate_reading(self)
         if self.picture and not self.alt_text.strip():
             raise ValidationError("Describe the image for screen readers.")
         if (
@@ -228,6 +271,10 @@ class Edition(m.Model):
     def live(cls):
         return (
             cls.objects.filter(state="published", review_due__gt=timezone.localdate())
+            .exclude(
+                m.Q(kind__in=("illustrated", "outreach", "fiction"))
+                & (m.Q(reader_verified=False) | m.Q(release_checks=""))
+            )
             .filter(
                 ~m.Q(layout="leaflet") | m.Q(pk__in=cls.ready_leaflets().values("pk"))
             )
@@ -485,6 +532,30 @@ class Photograph(m.Model):
     """Private original. Public access always rechecks the current release."""
 
     source_file = m.ImageField(upload_to=private_path, validators=[validate_upload])
+    original_hash = m.CharField(
+        max_length=64, default=None, null=True, editable=False, unique=True
+    )
+    category = m.CharField(
+        max_length=24,
+        blank=True,
+        choices=[
+            ("screening", "Community screening"),
+            ("breathing", "Respiratory health"),
+            ("counselling", "Patient counselling"),
+            ("education", "Health education"),
+            ("training", "Training"),
+            ("outreach", "Outreach"),
+            ("support", "Facility support"),
+            ("team", "HCAN team"),
+            ("rural", "Rural Nepal"),
+        ],
+    )
+    in_gallery = m.BooleanField(
+        default=False,
+        help_text="Include this authorised photograph in the community gallery as well as its main placement.",
+    )
+    pixel_width = m.PositiveIntegerField(default=0, editable=False)
+    pixel_height = m.PositiveIntegerField(default=0, editable=False)
     digest = m.CharField(max_length=64, unique=True, editable=False)
     title = m.CharField(max_length=160)
     title_ne = m.CharField(max_length=180)
@@ -586,6 +657,10 @@ class Photograph(m.Model):
                     "Archive this photograph and add the replacement separately."
                 )
             self.digest = h.hexdigest()
+            self.pixel_width, self.pixel_height = (
+                self.source_file.width,
+                self.source_file.height,
+            )
             if (
                 Photograph.objects.exclude(pk=self.pk)
                 .filter(digest=self.digest)

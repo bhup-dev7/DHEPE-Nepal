@@ -1,0 +1,33 @@
+{% load ui %}
+{% if study.reading.panels %}<nav class="book-modes" aria-label="{% t 'Reading mode' 'पढ्ने तरिका' %}">
+<a href="{% querystring mode='original' p=page_number print=None %}#book" {% if not panel %}aria-current="page"{% endif %}>{% t 'Original document' 'मूल सामग्री' %}</a>
+<a href="{% querystring mode='easy' p=first_panel print=None %}#book" {% if panel %}aria-current="page"{% endif %}>{% t 'Easy reading' 'खण्डअनुसार पढ्नुहोस्' %}</a></nav>{% endif %}
+<div id="book" class="book" tabindex="0" role="region" aria-label="{% t 'Document reader' 'पढ्ने ठाउँ' %}">
+<div class="bookbar">
+<div>{% if number > 1 %}<a data-turn="-1" href="{% querystring p=number|add:'-1' print=None %}#book" aria-label="{% t 'Previous' 'अघिल्लो' %}">←</a>{% endif %}
+<b>{% if panel %}{% t 'Section' 'खण्ड' %}{% else %}{% t 'Page' 'पृष्ठ' %}{% endif %} {{ number }} / {{ total }}</b>
+{% if number < total %}<a data-turn="1" href="{% querystring p=number|add:'1' print=None %}#book" aria-label="{% t 'Next' 'अर्को' %}">→</a>{% endif %}</div>
+<div class="requires-js"><button data-zoom="out" aria-label="{% t 'Zoom out' 'सानो बनाउनुहोस्' %}">−</button><output id="scale-label">100%</output><button data-zoom="in" aria-label="{% t 'Zoom in' 'ठूलो बनाउनुहोस्' %}">+</button>
+<button data-zoom="width">{% t 'Fit width' 'चौडाइ' %}</button><button data-zoom="page">{% t 'Fit page' 'पूरै पृष्ठ' %}</button>
+<button data-full>{% t 'Full screen' 'पूरा स्क्रिन' %}</button></div></div>
+<progress value="{{ number }}" max="{{ total }}" aria-label="{% t 'Reading progress' 'पढाइको प्रगति' %}"></progress>
+<div class="bookstage">
+<nav aria-label="{% t 'Choose a page' 'पृष्ठ छान्नुहोस्' %}">{% for n in page_range %}<a href="{% querystring p=n mode='original' print=None %}#book" {% if n == page_number %}aria-current="true"{% endif %}>{% if not lite %}<img loading="lazy" width="132" height="94" src="/education/{{ study.pk }}/thumb/{{ n }}/{% if book_preview %}?preview=1{% endif %}" alt="">{% endif %}{% t 'Page' 'पृष्ठ' %} {{ n }}</a>{% endfor %}</nav>
+<div class="paper-window" tabindex="0" role="region" aria-label="{% t 'Document image' 'सामग्रीको चित्र' %}">
+<img id="print-page" fetchpriority="high" class="{% if panel %}single-panel{% endif %}" src="/education/{{ study.pk }}/{{ part }}/{{ number }}/{% if book_preview %}?preview=1{% endif %}" alt="{{ study.title }} · {{ panel.title|default:number }}" lang="{{ study.language }}">
+</div>
+{% if panel %}<div class="book-text">
+<h2 lang="{{ study.language }}">{{ panel.title }}</h2>
+<details {% if study.reader_verified %}open{% endif %}><summary>{% t 'Read as text' 'अक्षरमा पढ्नुहोस्' %}</summary>
+{% if book_preview and not study.reader_verified %}<strong>{% t 'Extracted draft. Check wording against the illustration.' 'मस्यौदा। चित्रसँग अक्षर मिलाएर जाँच्नुहोस्।' %}</strong>{% endif %}<p lang="{{ study.language }}">{{ panel.text }}</p></details>
+<ol lang="{{ study.language }}">{% for s in study.reading.panels %}<li><a {% if number == forloop.counter %}aria-current="step"{% endif %} href="{% querystring mode='easy' p=forloop.counter print=None %}#book">{{ s.title }}</a></li>{% endfor %}</ol></div>
+{% endif %}
+</div></div>
+<div class="actions study-next">
+<a class="btn" href="{% if book_preview %}/review-file/{% else %}/files/{% endif %}{{ study.pk }}/" download>{% t 'Download' 'डाउनलोड' %} {% if study.reading.format == "pdf" %}PDF{% elif study.file.name|slice:"-3:" == "png" %}PNG{% else %}JPG{% endif %}</a>
+{% if printing %}<button class="secondary requires-js" data-print>{% t 'Print now' 'छाप्नुहोस्' %}</button>{% else %}<a class="secondary" href="{% querystring print='1' %}#book">{% t 'Print all pages' 'सबै पृष्ठ छाप्नुहोस्' %}</a>{% endif %}
+{% if not book_preview %}<button data-book-copy class="requires-js secondary">{% t 'Copy link' 'लिङ्क कपी' %}</button><button data-book-share hidden>{% t 'Share' 'साझा' %}</button>{% endif %}
+<output id="book-note"></output></div>
+{% if printing %}<div class="print-set {% if landscape %}landscape{% endif %}">{% for n in page_range %}<img src="/education/{{ study.pk }}/page/{{ n }}/{% if book_preview %}?preview=1{% endif %}" alt="{{ study.title }} · {{ n }}">{% endfor %}</div>{% endif %}
+{% if study.reading.panels and not panel %}<section><h2>{% t 'Sections on this page' 'यस पृष्ठका खण्डहरू' %}</h2><div class="actions">{% for s in study.reading.panels %}{% if s.page == page_number %}<a lang="{{ study.language }}" class="secondary" href="{% querystring p=forloop.counter mode='easy' print=None %}#book">{{ s.title }} →</a>{% endif %}{% endfor %}</div></section>
+{% elif not panel %}<p lang="{{ study.language }}">{{ study.overview }}</p>{% endif %}

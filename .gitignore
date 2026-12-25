@@ -22,3 +22,11 @@ node_modules/
 venv/
 screenshots/
 test-results/
+source_materials/
+private_media/
+*.heic
+*.HEIC
+*.MOV
+*.zip
+*.har
+playwright-report/

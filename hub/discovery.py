@@ -186,7 +186,10 @@ def results(lang, q):
         add(("Facilities", "स्वास्थ्य संस्था"), f.name, "facilities/" + str(f.pk), 2)
     for obj in (
         Edition.live()
-        .filter(language=lang)
+        .filter(
+            Q(language=lang)
+            | Q(language="ne", kind__in=["illustrated", "fiction", "outreach"])
+        )
         .exclude(kind="condition")
         .filter(keywords(q))[:80]
     ):

@@ -52,7 +52,7 @@ def home(request):
 
 def robots(request):
     return HttpResponse(
-        "User-agent: *\nDisallow: /admin/\nDisallow: /review-file/\nDisallow: /review/\nDisallow: /files/\nDisallow: /photos/\nDisallow: /copd-media/\nSitemap: "
+        "User-agent: *\nDisallow: /admin/\nDisallow: /review-file/\nDisallow: /review/\nDisallow: /files/\nDisallow: /education/\nDisallow: /photos/\nDisallow: /copd-media/\nSitemap: "
         + settings.ORIGIN
         + "/sitemap.xml",
         content_type="text/plain",
@@ -117,6 +117,7 @@ def serve(item, attachment=True):
         raise Http404
     response["Cache-Control"] = "private, no-store"
     response["Content-Security-Policy"] = "sandbox"
+    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
     return response
 
 
@@ -152,7 +153,22 @@ class Contact(forms.ModelForm):
                 )
 
 
-def page(request, lang, area="", key="", review_item=None):
+@require_safe
+def studio(request, lang, area="", key=""):
+    from .book import allowed
+
+    if not (allowed(request, "edition") or allowed(request, "photograph")):
+        raise Http404
+    return page(request, lang, area, key, studio_mode=True)
+
+
+def page(request, lang, area="", key="", review_item=None, studio_mode=False):
+    from .book import KINDS, allowed
+    from .exhibit import gallery, open_reader
+
+    books = (studio_mode or bool(review_item)) and allowed(request, "edition")
+    photographs = (studio_mode or bool(review_item)) and allowed(request, "photograph")
+    prefix = "/review/site" if studio_mode or review_item else ""
     if lang not in ("en", "ne") or (
         area not in MAIN and not (area == "tools" and key in TOOLS)
     ):
@@ -179,20 +195,27 @@ def page(request, lang, area="", key="", review_item=None):
         query.pop("language", None)
     suffix = ("?" + query.urlencode()) if query else ""
     ctx = dict(
+        studio=studio_mode,
+        book_preview=books,
+        photo_preview=photographs,
+        preview_prefix=prefix,
         subjects=subjects,
         lite=request.COOKIES.get("dhepe_lite") == "1",
         menu_photo=pictures("menu", lang),
         recommendation=resources.filter(featured=True).first(),
-        photo=pictures(key or area, lang)[0:1],
-        slides=pictures("hero", lang, 6) if not area else [],
-        community=pictures("community", lang) if not area else [],
+        photo=pictures(key or area, lang, preview=photographs),
+        slides=pictures("hero", lang, 6, photographs) if not area else [],
+        community=pictures("community", lang, preview=photographs) if not area else [],
         subject=subjects.get(key) if area == "conditions" else None,
         audience_page=area in AUDIENCES,
         parent=MAIN.get(area, ("", ""))[i],
         lang=lang,
-        base="/" + lang + "/",
-        opposite="/" + other + "/",
-        alt=("/en/" if i else "/ne/") + request.path[4:] + suffix,
+        base=prefix + "/" + lang + "/",
+        opposite=prefix + "/" + other + "/",
+        alt=prefix
+        + ("/en/" if i else "/ne/")
+        + request.path.removeprefix(prefix)[4:]
+        + suffix,
         area=area,
         key=key,
         title=MAIN.get(area, ("", ""))[i],
@@ -207,6 +230,8 @@ def page(request, lang, area="", key="", review_item=None):
         canonical=settings.ORIGIN + request.path,
         setting=Setting.objects.filter(language=lang).first(),
     )
+    if area == "library" and key and not review_item and open_reader(ctx, request):
+        return public_response(request, ctx)
     if area == "conditions" and key in CONDITIONS:
         pathway(ctx, request, resources, i)
     if (
@@ -215,11 +240,20 @@ def page(request, lang, area="", key="", review_item=None):
         or (
             area == "library"
             and key
-            and resources.filter(condition="copd", slug=key).exists()
+            and resources.exclude(kind__in=KINDS)
+            .filter(condition="copd", slug=key)
+            .exists()
         )
     ):
         from hub.copd.views import compose
 
+        if books and not review_item and area == "conditions":
+            review_item = (
+                Edition.objects.filter(slug="copd", language=lang, kind="condition")
+                .exclude(state__in=["rejected", "archived", "withdrawn"])
+                .order_by("-version")
+                .first()
+            )
         compose(ctx, request, review_item)
         response = public_response(request, ctx)
         response["Cache-Control"] = "private, no-store"
@@ -349,7 +383,7 @@ def page(request, lang, area="", key="", review_item=None):
     elif area in ("news", "events", "programmes"):
         community(ctx, request)
     elif area == "gallery":
-        ctx["photos"] = pictures("gallery", lang, 60)
+        gallery(ctx, request)
     elif area in ("library", "videos"):
         options(ctx, request, i)
     elif area == "search":
@@ -397,9 +431,17 @@ def page(request, lang, area="", key="", review_item=None):
 
 
 def public_response(request, ctx):
+    from .exhibit import populate
+
+    if ctx.get("studio"):
+        ctx["review_mode"] = True
+    populate(ctx, request)
     describe(ctx, request)
     response = render(request, "page.html", ctx)
     response["Cache-Control"] = "private, no-store"
+    if ctx.get("review_mode"):
+        response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+        response["Referrer-Policy"] = "no-referrer"
     response["Vary"] = "Cookie"
     if not ctx.get("review_mode") and request.COOKIES.get("dhepe_lang") != ctx["lang"]:
         response.set_cookie(

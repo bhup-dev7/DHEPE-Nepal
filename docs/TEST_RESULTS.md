@@ -36,3 +36,29 @@ The final local review used Python 3.12.16, Django 6.1.4, SQLite and Chromium. T
 A failed staff import with the placeholder username now returns setup instructions and creates no accounts or editions. The updated command still checks staff status, edition permission and language eligibility. The clinical workflow tests retain their original assertions. Explicitly closing streamed test responses addresses file handle cleanup. Native Windows file locking was not tested.
 
 The public screenshot archive is separate from the repository. Its Before folder includes the original homepage and representative routes. The After folder contains both languages, topic pages, audience pages, worksheets, institutional and resource examples, and dedicated footer views. Match the language prefix and width in the filenames. The public test site intentionally has no live clinical editions. No administrative or private draft views are included.
+
+## Photography and IEC integration on 25 December 2026
+
+The following results supersede the earlier counts for this pass. Tests used Python 3.12, Django 6.1, SQLite and local Chromium.
+
+| Check | Result |
+| --- | --- |
+| Django system check, migration drift, migration list and plan | Passed, hub 0013 applied with no pending changes |
+| Static collection | 170 registered files, no private source or rendered proof in static |
+| Django default suite | 40 passed, including 7 new regression tests with synthetic fixtures |
+| Separate COPD and editorial browser cases | 2 passed |
+| Ruff and mypy | Lint passed, 76 files formatted, 50 source files checked |
+| Public navigation | 90 routes × 5 widths, 450 successful page loads. English and Nepali journeys and mobile throttling passed |
+| Public responsive audit | 90 routes × 12 widths, 1,080 checks. Additional 200% root text at 390px and local fragment checks passed |
+| Automated accessibility | 180 public and 60 populated staff scans at 390 and 1440. No violations reported in the selected axe-core WCAG A and AA rules |
+| Populated screenshots | 280 renders across 360×800, 390×844, 768×1024, 1440×1000 and 1920×1080 including staff interfaces |
+| Reader sweep | 92 Nepali phone views across 55 panels, 20 guide pages, 10 outreach pages and 7 stories |
+| COPD checks | 13 paper or warning records per language at desktop and phone widths, with working section associations |
+| Files and print | All 13 downloadable originals matched their source SHA-256. All five print proofs produced four 842 × 595 point landscape pages, a single page image each, with no navigation text |
+| Privacy | 310 anonymous image probes denied, 40 anonymous detail views denied, authorised equivalents loaded, no public manuscript, draft slugs absent from sitemap |
+| Source reproducibility | Second fresh database reproduced 27 photographs and 20 educational entries, zero released. Repeat import skipped all 47 |
+| Derivatives | 486 responsive renditions checked for aspect, scale and absence of EXIF and XMP. 128 document derivatives checked through the application |
+
+No failed image, unexpected HTTP error, console exception or horizontal overflow was recorded in the final populated sweep. Expected access denials were tested separately. The additional portfolio includes reference checks for each of the 14 language and condition combinations, gallery keyboard navigation, hero controls, reader zoom and full screen. Browser observations do not establish clinical quality or human accessibility conformance.
+
+The separately delivered private archive DHEPE-Private-Review-Screenshots.zip contains 438 screenshots. Folders cover Before, Public, Staff preview, Reader checks and Related lessons. Ten administrative screenshots were checked locally and excluded from the archive. The earlier Before view corresponds to 58f74f5. No private screenshots are tracked.

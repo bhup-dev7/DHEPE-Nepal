@@ -5,40 +5,6 @@ for (const field of document.querySelectorAll(".write textarea")) {
   });
 }
 const ne = document.documentElement.lang === "ne";
-const deck = document.querySelector(".scene-list");
-if (deck?.querySelector("[data-play]")) {
-  const play = deck.querySelector("[data-play]"),
-    frames = deck.querySelectorAll("figure");
-  let n = 0,
-    timer;
-  function pause() {
-    clearInterval(timer);
-    timer = null;
-    play.textContent = ne ? "चलाउनुहोस्" : "Play";
-  }
-  function move(d) {
-    frames[n].hidden = true;
-    n = (n + d + frames.length) % frames.length;
-    frames[n].hidden = false;
-    deck.querySelector("[aria-live]").textContent =
-      n + 1 + " / " + frames.length;
-  }
-  deck.querySelectorAll("[data-step]").forEach(
-    (btn) =>
-      (btn.onclick = () => {
-        pause();
-        move(Number(btn.dataset.step));
-      }),
-  );
-  play.onclick = () => {
-    if (timer) return pause();
-    play.textContent = ne ? "रोक्नुहोस्" : "Pause";
-    timer = setInterval(() => move(1), 8000);
-  };
-  deck.addEventListener("focusin", pause);
-  deck.addEventListener("mouseenter", pause);
-  document.addEventListener("visibilitychange", pause);
-}
 document.addEventListener(
   "error",
   (e) => {

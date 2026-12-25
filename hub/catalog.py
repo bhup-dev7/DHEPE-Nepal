@@ -20,6 +20,9 @@ AUDIENCES = {
     "institutions": ("Healthcare institutions", "स्वास्थ्य संस्था"),
 }
 FORMATS = {
+    "illustrated": ("Illustrated health guide", "सचित्र स्वास्थ्य मार्गदर्शिका"),
+    "fiction": ("Fictional learning story", "काल्पनिक सिकाइ कथा"),
+    "outreach": ("Lung health collection", "फोक्सोको स्वास्थ्यसम्बन्धी सामग्री"),
     "worksheet": ("Worksheet", "अभ्यास फाराम"),
     "poster": ("Poster", "पोस्टर"),
     "training": ("Training", "तालिम"),

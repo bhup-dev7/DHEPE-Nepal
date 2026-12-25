@@ -2,19 +2,23 @@
 <section class="opening">
 <div class="wrap">
 <div class="intro">
-<div class="kicker">{% t 'DHEPE Nepal' 'डीएचईपीई नेपाल' %}</div>
+<div class="kicker">{% t 'My Health, My Right.' 'मेरो स्वास्थ्य, मेरो अधिकार।' %}</div>
+{% if slides %}<h1 data-headline>{{ slides.0.display_title }}</h1>
+<p data-intro>{{ slides.0.display_note|default:slides.0.display_caption }}</p>{% else %}
 <h1>{% t 'One Nepal.' 'एक नेपाल।' %} <em>{% t 'One Health Education Platform.' 'एक स्वास्थ्य शिक्षा मञ्च।' %}</em></h1>
 <p>{% if setting.home_intro %}{{ setting.home_intro }}{% else %}{% t 'Find practical health information in Nepali and English. Understand your condition, prepare for a healthcare visit and support everyday care at home.' 'नेपाली र अङ्ग्रेजीमा सजिलो भाषामा स्वास्थ्य जानकारी पाउनुहोस्। आफ्नो रोगबारे बुझ्नुहोस्, जाँचका लागि तयारी गर्नुहोस् र घरमा गरिने हेरचाहबारे सिक्नुहोस्।' %}{% endif %}</p>
-{% include 'ui/search.html' %}
-<div class="actions"><a href="{{ base }}conditions/">{% t 'Explore health conditions' 'स्वास्थ्य समस्या हेर्नुहोस्' %}&nbsp;→</a><a href="{{ base }}library/">{% t 'Browse health resources' 'स्वास्थ्य सामग्री खोज्नुहोस्' %}&nbsp;→</a></div>
+{% endif %}{% include 'ui/search.html' %}
+<div class="actions">{% if slides %}<a class="hero-action" href="{{ base }}{{ slides.0.target }}/">{{ slides.0.action }}</a>{% else %}<a href="{{ base }}conditions/">{% t 'Explore health conditions' 'स्वास्थ्य समस्या हेर्नुहोस्' %}&nbsp;→</a>{% endif %}<a href="{{ base }}library/">{% t 'Browse health resources' 'स्वास्थ्य सामग्री खोज्नुहोस्' %}&nbsp;→</a></div>
 </div>
 {% if not lite %}<div class="scene-list" aria-label="{% t 'Health education in Nepal' 'नेपालमा स्वास्थ्य शिक्षा' %}" role="region">
-{% for pic in slides %}<figure {% if not forloop.first %}hidden{% endif %}>{% include 'ui/picture.html' with priority=forloop.first %}
-<figcaption><a href="{{ base }}{{ pic.target }}/">{{ pic.display_title }} →</a>{{ pic.display_note|default:pic.display_caption }}<small>© {{ pic.credit }}</small></figcaption></figure>
+{% for pic in slides %}<figure data-headline="{{ pic.display_title }}" data-intro="{{ pic.display_note|default:pic.display_caption }}" data-action="{{ pic.action }}" data-href="{{ base }}{{ pic.target }}/" {% if not forloop.first %}hidden{% endif %}>{% include 'ui/picture.html' with priority=forloop.first %}
+<figcaption>{{ pic.display_caption }} <small>· {{ pic.credit }}</small></figcaption></figure>
 {% empty %}<picture class="painting"><source media="(max-width:550px)" srcset="/static/courtyard-640.webp"><img class="art" src="/static/courtyard-1280.webp" srcset="/static/courtyard-640.webp 640w, /static/courtyard-960.webp 960w, /static/courtyard-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 59vw" width="1280" height="853" fetchpriority="high" alt="{% t 'Illustration of a health worker and an older woman reading together in a Himalayan hill village.' 'हिमाल देखिने पहाडी गाउँमा स्वास्थ्यकर्मी र ज्येष्ठ महिला सँगै पढ्दै गरेको चित्र।' %}"></picture>{% endfor %}
 {% if slides|length > 1 %}<div class="actions controls"><button data-step="-1" aria-label="{% t 'Previous story' 'अघिल्लो कथा' %}">←</button><span aria-live="polite">1 / {{ slides|length }}</span><button data-step="1" aria-label="{% t 'Next story' 'अर्को कथा' %}">→</button><button data-play>{% t 'Play' 'चलाउनुहोस्' %}</button></div>{% endif %}
 </div>{% endif %}</div></section>
+{% if slides %}<div class="mission-line">{% t 'One Nepal. One Health Education Platform.' 'एक नेपाल। एक स्वास्थ्य शिक्षा मञ्च।' %}</div>{% endif %}
 {% include 'ui/tasks.html' %}
+{% if guides %}<div class="wrap">{% include 'ui/collection.html' %}</div>{% endif %}
 <section class="paths"><div class="wrap"><h2>{% t 'Learning for you' 'तपाईंका लागि सिकाइ' %}</h2>
 <div class="audience">
 {% for k,v in audiences.items %}
@@ -35,6 +39,7 @@
 <a href="{{ base }}library/" class="btn">{% t 'Visit the health library' 'स्वास्थ्य पुस्तकालय खोल्नुहोस्' %}&nbsp;→</a></div>
 {% include 'worksheets.html' with sheets=tools %}
 </div></section>
+{% if stories %}<div class="wrap">{% include 'ui/stories.html' %}</div>{% endif %}
 {% if featured or latest %}<section class="wrap section">{% if featured %}<h2>{% t 'Featured resources' 'छानिएका सामग्री' %}</h2>{% include 'cards.html' with items=featured %}{% endif %}
 {% if latest %}<h2>{% t 'Latest resources' 'नयाँ सामग्री' %}</h2>{% include 'cards.html' with items=latest %}{% endif %}</section>{% endif %}
 {% if videos and not setting.hide_videos %}<section class="wrap section"><h2>{% t 'Learn with videos' 'भिडियोबाट सिक्नुहोस्' %}</h2>{% include 'cards.html' with items=videos %}</section>{% endif %}

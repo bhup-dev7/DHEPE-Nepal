@@ -21,7 +21,7 @@
 {% include "copd/journey.html" %}
 {% if is_index %}
 {% if module %}<p class="lead">{{ module.overview }}</p>{% endif %}
-{% include 'copd/alerts.html' %}
+{% include 'copd/alerts.html' %}{% include 'ui/collection.html' %}{% include 'ui/stories.html' %}
 <section {% if papers %}id="learn"{% endif %}>
 <h2>{% t 'COPD learning papers' 'सीओपीडीबारे पढौँ' %}</h2>
 {% if leaflet %}<a class="leaflink" href="{{ leaflet.address }}"><svg aria-hidden="true"><use href="/static/icons.svg#BookOpen"/></svg>{{ leaflet.title }} <i>→</i></a>{% endif %}
@@ -61,6 +61,7 @@
 <dl>{% for b in item.parts.glossary %}<dt>{{ b.heading }}</dt><dd>{{ b.body }}</dd>{% endfor %}</dl></section>{% endif %}
 {% endif %}
 {% if number or item.kind == "video" or item.layout == "leaflet" %}<div class="band screen"><h2>{% t "Try it together" "सँगै अभ्यास गर्नुहोस्" %}</h2><p>{% t "In your own words, what did you learn? Which question would you ask at your next visit?" "आफूले सिकेको कुरा आफ्नै शब्दमा भन्नुहोस्। अर्को भेटमा के सोध्न चाहनुहुन्छ?" %}</p><div class="actions"><a href="{{ base }}tools/visit/?condition=copd">{{ tools.visit }} →</a><a href="{{ base }}tools/{% if item.audience == "caregivers" %}care/{% else %}family/{% endif %}">{% if item.audience == "caregivers" %}{{ tools.care }}{% else %}{{ tools.family }}{% endif %} →</a></div></div>{% endif %}
+{% if lesson_guide %}<aside class="reference-panel screen"><div><div class="kicker">{% t "Illustrated guide · Nepali" "सचित्र मार्गदर्शिका · नेपाली" %}</div><h2 lang="ne">{{ lesson_title }}</h2><a class="btn" href="{{ base }}library/{{ lesson_guide.slug }}/?mode=easy&amp;p={{ lesson_panel }}#book">{% t 'Open section' 'खण्ड हेर्नुहोस्' %} {{ lesson_panel }} →</a></div>{% if lesson_photo %}{% include "ui/field.html" with pic=lesson_photo %}{% elif not lite %}<img loading="lazy" src="/education/{{ lesson_guide.pk }}/panel/{{ lesson_panel }}/{% if book_preview %}?preview=1{% endif %}" alt="{{ lesson_title }}">{% endif %}</aside>{% endif %}
 {% if item %}<section class="sources">
 <h2>{% t 'Sources and review' 'स्रोत र समीक्षा' %}</h2>
 {% for r in item.parts.reference %}<a href="{{ r.link }}" lang="en">{{ r.heading }}</a> · {{ r.body }}<br>{% empty %}{{ item.sources|linebreaks }}{% endfor %}
