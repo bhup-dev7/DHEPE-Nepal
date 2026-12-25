@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DHEPE system check",
+      "command": "${command:python.interpreterPath}",
+      "type": "process",
+      "args": [
+        "manage.py",
+        "check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DHEPE migration plan",
+      "command": "${command:python.interpreterPath}",
+      "type": "process",
+      "args": [
+        "manage.py",
+        "migrate",
+        "--plan"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DHEPE Django tests",
+      "command": "${command:python.interpreterPath}",
+      "type": "process",
+      "args": [
+        "manage.py",
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DHEPE clinical and editorial browser tests",
+      "command": "${command:python.interpreterPath}",
+      "type": "process",
+      "args": [
+        "manage.py",
+        "test",
+        "hub.copd_browser",
+        "hub.editorial_browser"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

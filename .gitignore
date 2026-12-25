@@ -9,3 +9,16 @@ private/
 build/
 *.log
 *.key
+media/
+uploads/
+photo-inbox/
+*.pem
+*.pfx
+*.db
+*.bak
+*.tmp
+credentials*.json
+node_modules/
+venv/
+screenshots/
+test-results/

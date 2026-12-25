@@ -7,6 +7,12 @@ Health Care Association of Nepal (HCAN) · Sanobharyang, Kathmandu, Nepal
 
 This is the application source. Public access requires hosting. The initial database contains five proposed programmes in English and Nepali. Clinical editions, verified facilities, confirmed events and staff accounts start empty. The public interface includes seven condition pages, four audience pathways, printable worksheets, a library, search, contact, organisational and policy pages. Staff sign-in is bilingual. The internal administration workspace is in English.
 
+## Redesign review
+
+Read the [changes and assessment](docs/CHANGESET.md), [route list](docs/ROUTE_VERIFICATION.md), [staff setup and content guide](docs/ADMIN_CONTENT_GUIDE.md) and [test results](docs/TEST_RESULTS.md). This branch builds on hub migration 0005. If your local copy has an independent 0006_homepageslide or other divergent migration, use a separate worktree with a fresh development database. Reconcile the histories before applying changes to existing data. Never fake a migration to bypass a conflict.
+
+VS Code users can select the new virtual environment with the Python extension. Use Run and Debug for **DHEPE local Django** with the Python Debugger extension or run the check, plan and test tasks from **Terminal → Run Task**. These shortcuts do not create staff accounts or run migrations.
+
 ## Installation and local development
 
 Use Python 3.12 and Git. In VS Code select **Git: Clone**, enter https://github.com/bhup-dev7/DHEPE-Nepal.git and open the cloned folder. Run these commands in the integrated terminal.
@@ -29,12 +35,12 @@ Open http://127.0.0.1:8000/en/ or http://127.0.0.1:8000/ne/ and http://127.0.0.1
 
 ## Architecture
 
-Django renders accessible HTML on the server so public reading works without a client framework. CSS, local Inter and Noto Sans Devanagari fonts, and Lucide icons live in hub/static with the relevant licenses. The supplied identity artwork remains HCAN material. The small JavaScript file opens mobile navigation and invokes browser printing. Django forms and ORM queries handle requests and validation. PostgreSQL supports production transactions, partial unique indexes and row locking.
+Django renders accessible HTML on the server so public reading works without a client framework. CSS, local Inter, Anek and Noto Sans Devanagari fonts, and Lucide icons live in hub/static with the relevant licenses. The supplied identity artwork remains HCAN material. Progressive enhancements handle navigation, reading controls, search, filters, media and printing. Django forms and ORM queries handle requests and validation. PostgreSQL supports production transactions, partial unique indexes and row locking.
 
 - portal/settings.py and portal/urls.py define environments and HTTP endpoints.
 - hub/catalog.py stores paired public labels, general pages and nonclinical worksheet prompts. Edit both languages together and obtain sign-off before release.
 - hub/models.py and hub/migrations define editions per language/version, history, settings, programmes, events, messages and facilities. Django manages identities, groups, permissions, sessions and administrative logs.
-- hub/views.py serves bilingual HTML, filtered queries, contact POST, controlled attachments, sitemap and robots. There is no separate public JSON or patient records API.
+- hub/views.py serves bilingual HTML, filtered queries, contact POST, controlled attachments, sitemap and robots. The search suggestion endpoint returns a limited JSON response drawn from public pages. No patient records API is provided.
 - hub/admin.py enforces workflow transitions. Programme administration, site notices, event details and facility descriptions are operational fields. Never use them for clinical guidance.
 - Local uploads reside outside static assets. The public file endpoint rechecks publication on every request. Staff can preview attachments with edition view permission.
 
@@ -46,7 +52,7 @@ python manage.py makemigrations --check --dry-run
 python manage.py test
 ruff check
 ruff format --check
-mypy hub portal browser_check.py
+mypy hub portal browser*.py
 python manage.py collectstatic --noinput
 ~~~
 
@@ -56,7 +62,7 @@ See [Staff guide](STAFF.md), [Deployment and security](OPERATIONS.md) and [relea
 
 ## Interface and asset guide
 
-Public templates are shared across English and Nepali. The main shell is hub/templates/page.html. The home, footer, subjects, programme list, family illustration and worksheets use separate includes. The public style sheet is hub/static/site.css. The sign-in and staff area use staff.css and Django's authentication controls. No public registration or patient account is required.
+Public templates are shared across English and Nepali. The main shell is hub/templates/page.html. The home, footer, subjects, programme list, family illustration and worksheets use separate includes. Shared public styles are in site.css, system.css and editorial.css. The sign-in and staff area use staff.css and Django's authentication controls. No public registration or patient account is required.
 
 Edit teaching materials, translated editions, programme statuses, verified listings and notices in the existing staff area. Short topic labels and questions in hub/catalog.py support navigation and conversations. They do not supply clinical recommendations. Editorial staff must review any proposed clinical text through Editions. Only current publications populate the resource lists.
 
@@ -67,19 +73,20 @@ Edit teaching materials, translated editions, programme statuses, verified listi
 - The weave ornament is an original geometric interpretation inspired by Dhaka textiles. The seven SVG topic symbols are navigation aids and are not diagnostic illustrations. They accompany text labels. The existing Lucide and font license files remain alongside the corresponding assets.
 - Set intrinsic dimensions and translated alternatives on new images. Avoid loading the large source artwork for small placements. Check both languages and preserve the review controls before adding any material.
 
-Run browser_check.py against a clean development database after changes. It checks 72 initial UI routes at five viewport widths, follows the navigation, switches languages, checks keyboard dismissal and fails on client errors. Newly published editions add routes to the sitemap.
+Run browser_check.py against a clean development database after changes. It checks 90 initial UI routes at five viewport widths, follows the navigation, switches languages, checks keyboard dismissal and fails on client errors. Newly published editions add routes to the sitemap.
 
 ## Bilingual website and COPD staff preview
 
 This revision keeps the existing Django project and URLs. In an existing checkout, preserve any local work, activate the project's virtual environment and run the following in the folder containing manage.py.
 
 ~~~sh
-git pull --ff-only origin main
+git status --short --branch
 python -m pip install -r requirements-dev.txt
+python manage.py migrate --plan
 python manage.py migrate
 ~~~
 
-For a new installation only, initialise the standard staff groups and create an account as described above. Running setup_roles again resets the standard groups' permissions. Use an existing active Content Editor or a local superuser. In the example, replace EDITOR_USERNAME with the account's actual username.
+For a new installation only, initialise the standard staff groups and create an account as described above. Running setup_roles again resets the standard groups' permissions. Use an existing named staff Content Editor who can create English and Nepali drafts. In the example, replace EDITOR_USERNAME with the account's actual username.
 
 ~~~sh
 python manage.py import_copd --editor EDITOR_USERNAME
