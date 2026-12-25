@@ -16,7 +16,12 @@ class Command(BaseCommand):
     help = "Install missing COPD teaching drafts for an existing content editor."
 
     def add_arguments(self, parser):
-        parser.add_argument("--editor", required=True)
+        parser.add_argument(
+            "--editor",
+            required=True,
+            metavar="USERNAME",
+            help="Exact username of an active staff Content Editor for both languages.",
+        )
 
     @transaction.atomic
     def handle(self, *args, **opts):
@@ -25,7 +30,9 @@ class Command(BaseCommand):
         ).first()
         if not owner or not owner.has_perm("hub.add_edition") or translator(owner):
             raise CommandError(
-                "Choose an existing staff content editor with both languages."
+                "Use --editor with the exact username of an active staff Content Editor "
+                "for English and Nepali. EDITOR_USERNAME is a placeholder. "
+                "Check Users in /admin/ and see docs/ADMIN_CONTENT_GUIDE.md for first sign-in."
             )
         count = 0
         root = Path(__file__).resolve().parents[2] / "copd"

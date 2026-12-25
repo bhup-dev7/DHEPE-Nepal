@@ -3,19 +3,22 @@
 {% if review_mode %}<div role="note" class="draft">{% t 'Staff preview · Includes unapproved drafts · Do not distribute' 'कर्मचारीका लागि मस्यौदा · स्वीकृति बाँकी · वितरण नगर्नुहोस्' %}</div>{% endif %}
 <div class="cp-top"><div class="wrap">
 <div class="crumb"><a href="{{ base }}conditions/">{% t 'Health conditions' 'स्वास्थ्य समस्या' %}</a> / {% if not is_index %}<a href="{{ origin }}">{% t 'COPD' 'सीओपीडी' %}</a>{% else %}{% t 'COPD' 'सीओपीडी' %}{% endif %}</div>
-<div class="cp-title"><div>{% include "copd/brand.html" %}
+<div class="cp-title"><div><div class="paper-brand">{% include "copd/brand.html" %}</div>
 <h1>{{ title }}</h1>
 {% if item %}<p>{{ item.summary }}</p>{% else %}<p>{{ subject.focus }}</p>{% endif %}
 <div class="quick">
 {% if is_index %}<a class="btn" href="#learn">{% if papers %}{% t 'Start learning' 'सिक्न सुरु गरौँ' %}{% else %}{% t 'Prepare for a visit' 'भेटको तयारी' %}{% endif %} ↓</a>
-{% else %}<button data-print>{% t 'Print or save PDF' 'छाप्नुहोस् वा पीडीएफमा राख्नुहोस्' %}</button>{% endif %}
+{% else %}<a href="{{ origin }}#learn">{% t "All topics" "सबै पाठ" %} →</a>{% endif %}
 <a class="redlink" href="{% if alerts and is_index or item.layout == 'urgent' or item.layout == 'leaflet' %}#warning{% elif alerts %}{{ alerts.address }}#warning{% else %}{{ base }}urgent-help/{% endif %}"><svg aria-hidden="true"><use href="/static/icons.svg#CircleAlert"/></svg> {% t 'Urgent help' 'तत्काल सहयोग' %}</a>
 </div></div>
-{% if item.picture %}<figure><img class="cover" src="/copd-media/{{ item.pk }}/picture/{% if review_mode %}?preview=1{% endif %}" alt="{{ item.alt_text }}"><figcaption>{{ item.caption }}</figcaption></figure>
-{% elif is_index %}<img class="cover" width="990" height="660" src="/static/copd-walk.webp" alt="{% t 'A man pauses for breath on an uphill path with his daughter nearby. Illustration.' 'उकालोमा सास फेर्न रोकिएका व्यक्ति र नजिकै उनकी छोरीको चित्र।' %}">
+{% if is_index and photo %}{% include "ui/picture.html" with pic=photo.0 priority=True %}{% elif item.picture %}<figure><img class="cover" src="/copd-media/{{ item.pk }}/picture/{% if review_mode %}?preview=1{% endif %}" alt="{{ item.alt_text }}"><figcaption>{{ item.caption }}</figcaption></figure>
+{% elif is_index and not lite %}<picture><source media="(max-width:550px)" srcset="/static/copd-walk-640.webp"><img class="cover" fetchpriority="high" width="990" height="660" src="/static/copd-walk.webp" alt="{% t 'A man pauses for breath on an uphill path with his daughter nearby. Illustration.' 'उकालोमा सास फेर्न रोकिएका व्यक्ति र नजिकै उनकी छोरीको चित्र।' %}"></picture>
 {% else %}<svg class="paper-icon" aria-hidden="true"><use href="/static/copd-icons.svg#{{ item.badge }}"/></svg>{% endif %}
 </div></div></div>
 <div class="wrap cp-body">
+{% include "ui/reading.html" %}
+{% if is_index %}{% include "ui/path.html" %}{% endif %}
+{% include "copd/journey.html" %}
 {% if is_index %}
 {% if module %}<p class="lead">{{ module.overview }}</p>{% endif %}
 {% include 'copd/alerts.html' %}
@@ -24,7 +27,7 @@
 {% if leaflet %}<a class="leaflink" href="{{ leaflet.address }}"><svg aria-hidden="true"><use href="/static/icons.svg#BookOpen"/></svg>{{ leaflet.title }} <i>→</i></a>{% endif %}
 {% if papers %}<div class="papers">{% for p in papers %}<a href="{{ p.address }}">
 {% if p.picture %}<img alt="{{ p.alt_text }}" loading="lazy" src="/copd-media/{{ p.pk }}/picture/{% if review_mode %}?preview=1{% endif %}">{% else %}<svg aria-hidden="true"><use href="/static/copd-icons.svg#{{ p.badge }}"/></svg>{% endif %}
-{% if p.featured %}<small>{% t 'Featured' 'छानिएको' %}</small>{% endif %}
+<span class="caps">{% t "Lesson" "पाठ" %} {{ forloop.counter }} / {{ papers|length }}</span>{% if p.featured %}<small>{% t 'Featured' 'छानिएको' %}</small>{% endif %}
 <h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span>{% t 'Read paper' 'पढ्नुहोस्' %} →</span></a>{% endfor %}</div>
 {% else %}<p class="notice">{% t 'Clinically reviewed COPD papers are not yet available in this language. You can still prepare for your appointment.' 'यस भाषामा समीक्षा भएका सीओपीडी सामग्री उपलब्ध छैनन्। भेटको तयारीका लागि तलका फाराम प्रयोग गर्न सक्नुहुन्छ।' %}</p>{% endif %}</section>
 <section class="prepare" {% if not papers %}id="learn"{% endif %}><div><h2>{% t 'Ask at your next visit' 'अर्को भेटमा सोध्नुहोस्' %}</h2><blockquote>“{{ subject.question }}”</blockquote></div>
@@ -57,6 +60,7 @@
 {% if item.parts.glossary %}<section><h2>{% t 'Words you may hear' 'जाँचमा सुनिने शब्दहरू' %}</h2>
 <dl>{% for b in item.parts.glossary %}<dt>{{ b.heading }}</dt><dd>{{ b.body }}</dd>{% endfor %}</dl></section>{% endif %}
 {% endif %}
+{% if number or item.kind == "video" or item.layout == "leaflet" %}<div class="band screen"><h2>{% t "Try it together" "सँगै अभ्यास गर्नुहोस्" %}</h2><p>{% t "In your own words, what did you learn? Which question would you ask at your next visit?" "आफूले सिकेको कुरा आफ्नै शब्दमा भन्नुहोस्। अर्को भेटमा के सोध्न चाहनुहुन्छ?" %}</p><div class="actions"><a href="{{ base }}tools/visit/?condition=copd">{{ tools.visit }} →</a><a href="{{ base }}tools/{% if item.audience == "caregivers" %}care/{% else %}family/{% endif %}">{% if item.audience == "caregivers" %}{{ tools.care }}{% else %}{{ tools.family }}{% endif %} →</a></div></div>{% endif %}
 {% if item %}<section class="sources">
 <h2>{% t 'Sources and review' 'स्रोत र समीक्षा' %}</h2>
 {% for r in item.parts.reference %}<a href="{{ r.link }}" lang="en">{{ r.heading }}</a> · {{ r.body }}<br>{% empty %}{{ item.sources|linebreaks }}{% endfor %}
@@ -64,6 +68,7 @@
 <small>{{ disclaimer }}</small></section>{% endif %}
 {% if is_index %}<section><h2>{% t 'Other health topics' 'अन्य स्वास्थ्य विषय' %}</h2><div class="quick">{% for slug,name in related_topics %}<a href="{{ base }}conditions/{{ slug }}/">{{ name }} →</a>{% endfor %}<a href="{{ base }}conditions/">{% t 'All conditions' 'सबै विषय' %} →</a></div></section>
 {% else %}<div class="quick">{% if previous %}<a href="{{ previous.address }}">← {{ previous.title }}</a>{% endif %}<a href="{{ origin }}">{% t 'All COPD resources' 'सीओपीडीका सबै सामग्री' %}</a>{% if following %}<a href="{{ following.address }}">{{ following.title }} →</a>{% endif %}</div>{% endif %}
+{% include "ui/feedback.html" %}
 <div class="quick"><a href="{{ base }}contact/?type=feedback&topic={{ key }}">{% t 'Give feedback' 'सुझाव दिनुहोस्' %} →</a><a href="{{ base }}library/?condition=copd">{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %} →</a></div>
 </div>
 </article>

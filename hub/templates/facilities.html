@@ -1,0 +1,10 @@
+{% load ui %}
+{% if facility %}{% include 'ui/facility.html' with f=facility %}<button data-print>{% t 'Print' 'छाप्नुहोस्' %}</button>
+{% else %}
+{{ geography|json_script:"locations" }}
+<form class="directory bar" id="places"><label>{% t 'Name or place' 'नाम वा स्थान' %}<input name="q" value="{{ q }}"></label><label>{% t 'Service' 'सेवा' %}<input name="service" value="{{ request.GET.service }}"></label>
+{% for k,label,opts,val in fields %}<label>{{ label }}<select name="{{ k }}"><option value="">{% t 'Any' 'सबै' %}</option>{% for opt in opts %}<option {% if val == opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}</select></label>{% endfor %}
+<input type="hidden" name="view" value="{{ request.GET.view }}"><button>{% t 'Find' 'खोज्नुहोस्' %}</button><a href="{{ request.path }}">{% t 'Clear' 'हटाउनुहोस्' %}</a></form>
+<div class="bar"><b>{% t 'Verified facilities' 'विवरण पुष्टि भएका संस्था' %} ({{ results.paginator.count }})</b>{% include 'ui/switch.html' %}</div>
+<div class="resources {% if request.GET.view == 'list' %}as-list{% endif %}">{% for f in results %}<article><div><h3><a href="{{ base }}facilities/{{ f.pk }}/">{{ f.name }} →</a></h3>{% include "ui/facility.html" %}</div></article>
+{% empty %}{% t 'No verified facilities found for this selection. Check another location or service.' 'यस छनोटमा विवरण पुष्टि भएका संस्था भेटिएनन्। अर्को स्थान वा सेवा छान्नुहोस्।' as msg %}{% include "ui/empty.html" with message=msg %}{% endfor %}</div>{% include "ui/pager.html" %}{% endif %}

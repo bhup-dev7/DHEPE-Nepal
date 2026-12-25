@@ -1,0 +1,7 @@
+{% load ui %}{% if not review_mode and item %}
+<details class="screen response"><summary>{% t 'Was this information helpful?' 'यो जानकारी उपयोगी लाग्यो?' %}</summary>
+<form action="{{ base }}contact/" method="post" class="stack band">{% csrf_token %}
+<input type="hidden" name="topic" value="{{ item.slug }}">
+<label>{% t 'Comments (optional). Leave out personal medical details.' 'सुझाव (ऐच्छिक)। व्यक्तिगत स्वास्थ्य विवरण नलेख्नुहोस्।' %}<textarea name="message" rows="2" maxlength="1200"></textarea></label>
+<label><input type="checkbox" name="consent" required> {% t 'HCAN may store and read this feedback.' 'एचसीएएनले यो सुझाव राख्न र पढ्न सक्छ।' %}</label>
+<div class="actions"><button name="rating" value="yes">{% t 'Yes' 'लाग्यो' %}</button><button name="rating" value="partly">{% t 'Partly' 'केही हदसम्म' %}</button><button name="rating" value="no">{% t 'No' 'लागेन' %}</button></div></form></details>{% endif %}

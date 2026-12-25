@@ -50,9 +50,7 @@ def media(request, pk, slot):
         request.user.is_staff and request.user.has_perm("hub.view_edition")
     ):
         raise Http404
-    item = get_object_or_404(
-        Edition.objects if staff else Edition.live(), pk=pk, condition="copd"
-    )
+    item = get_object_or_404(Edition.objects if staff else Edition.live(), pk=pk)
     file = getattr(item, slot)
     if not file or (slot == "file" and item.kind != "video"):
         raise Http404
@@ -215,6 +213,16 @@ def compose(ctx, request, selected=None):
         ctx.update(title=item.title, meta=item.seo_description or item.summary)
         if item in papers:
             n = papers.index(item)
+            ctx["number"] = n + 1
+            ctx["minutes"] = max(
+                1,
+                (
+                    len(item.overview.split())
+                    + sum(len(b.body.split()) for b in item.blocks.all())
+                    + 179
+                )
+                // 180,
+            )
             ctx["previous"] = papers[n - 1] if n else None
             ctx["following"] = papers[n + 1] if n + 1 < len(papers) else None
     if staff:

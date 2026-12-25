@@ -1,0 +1,13 @@
+{% load ui %}
+{% if area == 'about' or area == 'about-hcan' or area == 'mission' or area == 'approach' or area == 'methodology' or area == 'clinical-review' or area == 'editorial-policy' %}
+<div class="actions band">
+{% for k,label in pages.items %}{% if k == 'mission' or k == 'approach' or k == 'methodology' or k == 'clinical-review' or k == 'editorial-policy' %}{% if k != area %}<a href="{{ base }}{{ k }}/">{{ label }} →</a>{% endif %}{% endif %}{% endfor %}
+<a href="{{ base }}institutions/">{% t 'Work with HCAN' 'एचसीएएनसँग सहकार्य' %} →</a></div>
+{% if area == 'methodology' %}<a class="btn" href="{{ base }}tools/teach/">{{ tools.teach }} →</a>{% endif %}
+{% if area == 'clinical-review' or area == 'editorial-policy' %}<a class="btn" href="{{ base }}contact/?type=correction">{% t 'Report an error' 'गल्तीबारे जानकारी दिनुहोस्' %}</a>{% endif %}
+{% else %}
+<div class="actions band">
+{% if area == 'accessibility' %}<a href="{{ base }}contact/?type=access">{% t 'Request accessibility support' 'पहुँचका लागि सहयोग माग्नुहोस्' %} →</a>{% endif %}
+{% if area == 'privacy' %}<a href="{{ base }}contact/?type=enquiry">{% t 'Ask about your information' 'आफ्नो विवरणबारे सोध्नुहोस्' %} →</a>{% endif %}
+{% if area == 'disclaimer' or area == 'urgent-help' %}<a href="{{ base }}facilities/">{% t 'Find a verified facility' 'विवरण पुष्टि भएका संस्था खोज्नुहोस्' %} →</a>{% endif %}
+<a href="{{ base }}editorial-policy/">{% t 'Editorial policy' 'सम्पादकीय नीति' %}</a><a href="{{ base }}clinical-review/">{% t 'Clinical review' 'चिकित्सकीय समीक्षा' %}</a></div>{% endif %}

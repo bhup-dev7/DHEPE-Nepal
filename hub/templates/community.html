@@ -1,0 +1,19 @@
+{% load ui %}
+{% if area == "programmes" and not key %}
+<form class="directory bar"><label>{% t 'Status' 'अवस्था' %}<select name="status"><option value="">{% t 'All' 'सबै' %}</option>{% for k,v in statuses.items %}<option value="{{ k }}" {% if request.GET.status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label><button>{% t 'Filter' 'छान्नुहोस्' %}</button>
+<a href="{{ base }}events/">{% t 'Events' 'कार्यक्रम तालिका' %} →</a><a href="{{ base }}news/">{% t 'News and stories' 'समाचार र अनुभव' %} →</a></form>
+{% for p in filtered %}<section class="{% if forloop.first %}band{% endif %}"><span class="status">{% status_label p %}</span><h2><a href="{{ base }}programmes/{{ p.slug }}/">{{ p.title }} →</a></h2><p>{{ p.objective }}</p></section>{% if not forloop.last %}<hr>{% endif %}{% empty %}<a href="{{ request.path }}">{% t 'No programmes match. See all programmes.' 'मिल्दो कार्यक्रम भेटिएन। सबै कार्यक्रम हेर्नुहोस्।' %}</a>{% endfor %}
+{% elif story %}
+<article class="prose"><small>{{ story.starts|date:"Y-m-d" }} · {{ story.location }} {% if story.picture %} · © {{ story.picture.credit }}{% endif %}</small><p class="lead">{{ story.summary }}</p>{{ story.body|linebreaks }}{% if story.programme %}<a href="{{ base }}programmes/{{ story.programme.slug }}/">{{ story.programme.title }} →</a>{% endif %}</article>
+{% elif area == 'news' %}
+<form class="directory bar"><label>{% t 'Keyword' 'शब्द' %}<input name="q" type="search" value="{{ q }}"></label><label>{% t 'Category' 'प्रकार' %}<select name="category"><option value="">{% t 'All' 'सबै' %}</option><option value="story" {% if request.GET.category == "story" %}selected{% endif %}>{% t 'Community stories' 'समुदायका अनुभव' %}</option><option value="news" {% if request.GET.category == "news" %}selected{% endif %}>{% t 'News' 'समाचार' %}</option></select></label><button>{% t 'Search' 'खोज्नुहोस्' %}</button></form>
+{% include 'ui/feed.html' with updates=results %}{% include 'ui/pager.html' %}
+{% elif event %}
+<div class="prose"><p class="lead">{{ event.date|date:"Y-m-d" }} {% if event.end_date %} – {{ event.end_date|date:"Y-m-d" }}{% endif %} · {{ event.place }}</p>
+{% if event.start_time %}<time datetime="{{ event.starts_at|date:'c' }}">{{ event.start_time|time:"H:i" }} NPT</time>{% endif %}{% if event.online %} · {% t 'Online' 'अनलाइन' %}{% endif %}{{ event.details|linebreaks }}
+<div class="actions">{% if not event.past %}<a href="{{ base }}calendar/{{ event.pk }}/" download>{% t 'Add to calendar' 'पात्रोमा राख्नुहोस्' %}</a>{% if event.registration_verified and event.registration %}<a class="btn" href="{{ event.registration }}">{% t 'Register' 'दर्ता गर्नुहोस्' %} →</a>{% endif %}{% endif %}<a href="{{ base }}programmes/{{ event.programme.slug }}/">{{ event.programme.title }}</a></div></div>
+{% elif area == 'events' %}
+<h2>{% t 'Current and upcoming' 'चलिरहेका र आगामी कार्यक्रम' %}</h2>
+{% include "ui/events.html" %}{% if past %}<h2>{% t 'Past events' 'विगतका कार्यक्रम' %}</h2>{% include "ui/events.html" with events=past %}{% endif %}
+{% elif updates %}<h2>{% t 'News and stories' 'समाचार र अनुभव' %}</h2>{% include 'ui/feed.html' %}{% endif %}
+{% if resources %}{% include 'cards.html' with items=resources %}{% endif %}

@@ -1,2 +1,4 @@
 {% load ui %}
-<img class="family" loading="lazy" width="1280" height="853" src="/static/family-1280.webp" srcset="/static/family-640.webp 640w, /static/family-1280.webp 1280w" sizes="(max-width: 760px) 100vw, (max-width: 1250px) 42vw, 560px" alt="{% t 'Illustration of a family sharing a health leaflet in a courtyard near a town in the Terai.' 'तराईको बस्तीनजिक आँगनमा परिवारले स्वास्थ्यसम्बन्धी पर्चा पढिरहेको चित्र।' %}">
+{% if not lite %}
+<picture><source media="(max-width:550px)" srcset="/static/family-640.webp"><img class="family" loading="lazy" width="1280" height="853" src="/static/family-1280.webp" srcset="/static/family-640.webp 640w, /static/family-1280.webp 1280w" sizes="(max-width: 760px) 100vw, (max-width: 1250px) 42vw, 560px" alt="{% t 'Illustration of a family sharing a health leaflet in a courtyard near a town in the Terai.' 'तराईको बस्तीनजिक आँगनमा परिवारले स्वास्थ्यसम्बन्धी पर्चा पढिरहेको चित्र।' %}"></picture>
+{% endif %}

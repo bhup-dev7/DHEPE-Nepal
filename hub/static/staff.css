@@ -127,3 +127,34 @@ body.login #content-main .form-row input {
   max-width: 100%;
   box-sizing: border-box;
 }
+.staff-snapshot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.staff-snapshot > div {
+  background: var(--body-bg);
+  border: 1px solid var(--hairline-color);
+  border-left: 4px solid #08777a;
+  border-radius: 8px;
+  padding: 16px;
+  line-height: 1.6;
+}
+.staff-snapshot h2 {
+  font-size: 1rem;
+  margin-top: 0;
+}
+body.dashboard #content {
+  width: auto;
+  max-width: 1220px;
+}
+@media (max-width: 760px) {
+  .staff-snapshot {
+    grid-template-columns: 1fr;
+  }
+  .form-row img {
+    max-width: 100%;
+    height: auto;
+  }
+}

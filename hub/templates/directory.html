@@ -1,0 +1,10 @@
+{% load ui %}
+<form class="directory bar">
+<label>{% t 'Condition name' 'रोगको नाम' %}<input type="search" name="q" value="{{ q }}" maxlength="100"></label>
+<label>{% t 'Health topic' 'स्वास्थ्य विषय' %}<select name="group"><option value="">{% t 'All topics' 'सबै विषय' %}</option>{% for k,v in categories.items %}<option value="{{ k }}" {% if k == request.GET.group %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>{% t 'Order' 'क्रम' %}<select name="order"><option value="">{% t 'Suggested' 'सुझाइएको' %}</option><option value="az" {% if request.GET.order == 'az' %}selected{% endif %}>{% t 'A to Z' 'वर्णक्रम' %}</option></select></label>
+<input type="hidden" name="view" value="{{ request.GET.view }}"><button>{% t 'Search' 'खोज्नुहोस्' %}</button><a href="{{ request.path }}">{% t 'Clear' 'हटाउनुहोस्' %}</a></form>
+<div class="bar"><b>{% t 'Conditions' 'स्वास्थ्य समस्या' %} ({{ directory|length }})</b>{% include 'ui/switch.html' %}</div>
+{% if directory %}{% include 'conditions.html' with subjects=directory %}{% else %}{% t "No matching condition. Try a shorter name or choose another topic." "मिल्दो रोग भेटिएन। छोटो नाम वा अर्को विषय छान्नुहोस्।" as msg %}{% include 'ui/empty.html' with message=msg %}{% endif %}
+<div class="bar"><a href="{{ base }}patients/">{% t 'Patient learning' 'बिरामी शिक्षा' %} →</a><a class="urgent" href="{{ base }}urgent-help/">{% t 'Urgent help' 'तुरुन्त सहयोग' %} →</a></div>
+{% if related %}{% include 'cards.html' with items=related %}{% endif %}

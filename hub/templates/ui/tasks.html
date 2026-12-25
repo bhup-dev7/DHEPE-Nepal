@@ -1,0 +1,6 @@
+{% load ui %}
+<section class="wrap task-set">
+<h2>{% t 'What would you like to do today?' 'आज तपाईं के गर्न चाहनुहुन्छ?' %}</h2>
+<div class="tasks">
+{% for icon,path,label in tasks %}<a href="{{ base }}{{ path }}"><svg aria-hidden="true"><use href="/static/icons.svg#{{ icon }}"/></svg>{{ label }}<i aria-hidden="true">→</i></a>{% endfor %}
+</div></section>

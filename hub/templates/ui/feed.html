@@ -1,0 +1,1 @@
+{% load ui %}<div class="resources">{% for post in updates %}<article><div><small>{{ post.starts|date:"Y-m-d" }} · {{ post.location }}</small><h3><a href="{{ base }}news/{{ post.slug }}/">{{ post.title }} →</a></h3><p>{{ post.summary }}</p></div></article>{% empty %}<p>{% t 'No published updates here yet.' 'अहिले यहाँ कुनै समाचार प्रकाशित छैन।' %}</p>{% endfor %}</div>

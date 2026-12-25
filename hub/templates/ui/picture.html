@@ -1,0 +1,6 @@
+{% if pic %}<picture class="photo">
+<source media="(max-width: 600px)" type="image/webp" srcset="/photos/{{ pic.pk }}/480.webp">
+<source type="image/webp" sizes="(max-width:760px) 100vw, 55vw" srcset="/photos/{{ pic.pk }}/800.webp 800w, /photos/{{ pic.pk }}/1280.webp 1280w">
+<source media="(max-width:600px)" srcset="/photos/{{ pic.pk }}/480.jpeg">
+<img src="/photos/{{ pic.pk }}/800.jpeg" alt="{{ pic.display_alt }}" width="800" height="560" {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+</picture>{% endif %}

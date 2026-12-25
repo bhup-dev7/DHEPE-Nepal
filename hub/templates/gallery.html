@@ -1,0 +1,4 @@
+{% load ui %}
+<div class="gallery">{% for pic in photos %}<figure><a class="zoom" href="/photos/{{ pic.pk }}/1280.jpeg">{% include 'ui/picture.html' %}</a>
+<figcaption><b>{{ pic.display_title }}</b> {{ pic.display_caption }}<small>{% if pic.location %}{{ pic.location }} · {% endif %}{% if pic.taken %}{{ pic.taken|date:"Y-m-d" }} · {% endif %}© {{ pic.credit }}</small></figcaption></figure>
+{% empty %}<div class="empty"><p>{% t 'No photographs have been released for this gallery.' 'यस सङ्ग्रहमा हाल कुनै तस्बिर प्रकाशित छैन।' %}</p><a href="{{ base }}programmes/">{% t 'Explore programmes' 'कार्यक्रम हेर्नुहोस्' %} →</a></div>{% endfor %}</div>

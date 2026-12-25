@@ -1,0 +1,40 @@
+{% load ui %}
+{% include 'ui/reading.html' %}
+{% if item.help %}<section class="warning" id="help"><h2>{% t 'When to get help' 'कहिले सहयोग लिने' %}</h2>{{ item.help|linebreaks }}</section>{% endif %}
+{% if subject %}{% include 'ui/path.html' %}{% endif %}
+<div class="reader">
+<details class="contents screen" open><summary>{% t 'On this page' 'यस पृष्ठमा' %}</summary>
+{% for k,label,body in sections %}<a href="#{{ k }}">{{ label }}</a>{% endfor %}
+{% if subject %}<a href="#ask">{{ tools.visit }}</a><a href="{{ base }}library/?condition={{ key }}&amp;kind=video">{{ formats.video }}</a><a href="{{ base }}library/?condition={{ key }}&amp;kind=handout">{{ formats.handout }}</a>{% endif %}
+{% if item %}<a href="#references">{% t 'References and review' 'स्रोत र समीक्षा' %}</a>{% endif %}
+<a href="#main">↑ {% t 'Back to top' 'माथि जानुहोस्' %}</a></details>
+<article>
+{% if item %}
+<p class="lead">{{ item.summary }}</p>
+{% if item.kind == 'video' %}<video controls playsinline preload="none" aria-label="{{ item.title }}" {% if item.picture %}poster="/copd-media/{{ item.pk }}/picture/"{% endif %} src="/copd-media/{{ item.pk }}/file/">{% if item.subtitles %}<track kind="captions" srclang="{{ lang }}" src="/copd-media/{{ item.pk }}/subtitles/" default>{% endif %}</video><h2>{% t "Transcript" "भिडियोको लिखित विवरण" %}</h2>{% elif item.kind == 'audio' %}<audio controls preload="none" src="/files/{{ item.pk }}/?play"></audio>{% elif item.kind == 'graphic' %}<figure><a class="zoom" href="/files/{{ item.pk }}/?play"><img alt="{{ item.summary }}" src="/files/{{ item.pk }}/?play"></a><figcaption>{{ item.caption }}</figcaption></figure>{% endif %}
+<div class="quick">{% if item.file|present %}<a href="/files/{{ item.pk }}/" download>{% t 'Download' 'डाउनलोड' %} ({{ item.file.size|filesizeformat }})</a>{% endif %}</div>
+{% for k,label,body in sections %}{% if k != "help" %}<h2 id="{{ k }}">{{ label }}</h2>{{ body|linebreaks }}{% endif %}{% endfor %}
+<h2 id="references">{% t 'References and further reading' 'स्रोत र थप अध्ययन' %}</h2>{{ item.sources|linebreaks }}
+<p>{% t 'Clinical reviewer' 'चिकित्सकीय समीक्षक' %} · {{ item.reviewer_name }}<br>{% t 'Reviewed' 'समीक्षा' %} {{ item.reviewed|date:"Y-m-d" }} · {% t 'Published' 'प्रकाशित' %} {{ item.published|date:"Y-m-d" }} · {% t 'Next review' 'अर्को समीक्षा' %} {{ item.review_due|date:"Y-m-d" }} · v{{ item.version }}</p>
+{% else %}<p class="notice">{% t 'Clinically reviewed information is not yet available in this language.' 'यस भाषामा चिकित्सकीय समीक्षा भएको जानकारी अहिले उपलब्ध छैन।' %}</p>{% endif %}
+{% if subject %}
+<section id="ask" class="consult split">
+<div><div class="kicker">{% t 'At your next visit' 'अर्को भेटमा' %}</div>
+<h2>{% t 'A question to ask your health worker' 'स्वास्थ्यकर्मीलाई सोध्न सकिने प्रश्न' %}</h2>
+<blockquote>“{{ subject.question }}”</blockquote>
+<a class="btn" href="{{ base }}tools/visit/?condition={{ key }}">{{ tools.visit }} →</a></div>
+<div><h2>{% t 'For you and your family' 'तपाईं र परिवारका लागि' %}</h2>
+<div class="sheets">
+<a href="{{ base }}tools/family/">{{ tools.family }} <i>→</i></a>
+<a href="{{ base }}tools/care/">{{ tools.care }} <i>→</i></a>
+<a href="{{ base }}library/?condition={{ key }}">{% t 'Browse related materials' 'सम्बन्धित सामग्री खोज्नुहोस्' %} <i>→</i></a>
+</div></div></section>
+{% include 'visit_prompts.html' %}
+{% endif %}
+{% if related %}<h2>{% t 'Related resources' 'सम्बन्धित सामग्री' %}</h2>{% include 'cards.html' with items=related %}{% endif %}
+<div class="quick"><a href="{{ base }}contact/?type=feedback&topic={{ key }}">{% t 'Give feedback' 'सुझाव दिनुहोस्' %} →</a>
+<a href="{{ base }}conditions/">{% t 'All health conditions' 'सबै स्वास्थ्य समस्या' %} →</a></div>
+
+{% if neighbours %}<h2>{% t 'Other conditions' 'अन्य स्वास्थ्य समस्या' %}</h2><div class="actions">{% for k,label in neighbours.items %}<a href="{{ base }}conditions/{{ k }}/">{{ label }}</a>{% endfor %}</div>{% endif %}
+{% include "ui/feedback.html" %}
+</article></div>

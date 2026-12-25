@@ -667,3 +667,13 @@
     padding: 6pt 8pt;
   }
 }
+
+@media screen {
+  /* The site header identifies the organisation. Printed copies stand alone. */
+  .paper-brand {
+    display: none;
+  }
+  .cp-title h1 {
+    text-wrap: balance;
+  }
+}

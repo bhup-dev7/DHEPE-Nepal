@@ -15,18 +15,21 @@ from .models import (
     Facility,
     LearningBlock,
     Message,
+    Photograph,
     Programme,
     Review,
     Setting,
+    Update,
 )
 
 admin.site.site_header = "DHEPE Nepal · Staff"
 admin.site.index_title = "Overview"
-admin.site.register([Event, Setting])
+admin.site.register(Setting)
 
 
 @admin.register(Programme)
 class ProgrammeAdmin(admin.ModelAdmin):
+    search_fields = ("title", "slug")
     list_display = ("title", "language", "status")
     list_filter = ("language", "status")
 
@@ -283,6 +286,17 @@ class Library(admin.ModelAdmin):
                     "classes": ("collapse",),
                     "fields": (
                         "symptoms",
+                        "causes",
+                        "risks",
+                        "prevention",
+                        "diagnosis",
+                        "investigations",
+                        "treatment",
+                        "medicines",
+                        "nutrition",
+                        "activity",
+                        "monitoring",
+                        "complications",
                         "daily",
                         "discharge",
                         "followup",
@@ -426,3 +440,75 @@ class Blocks(admin.StackedInline):
 
 
 Library.inlines = [Blocks]
+
+
+@admin.register(Photograph)
+class GalleryAdmin(admin.ModelAdmin):
+    list_display = (
+        "thumbnail",
+        "title",
+        "placement",
+        "position",
+        "consent",
+        "permission",
+        "approved",
+        "archived",
+        "starts",
+        "expires",
+    )
+    list_filter = (
+        "placement",
+        "topic",
+        "consent",
+        "approved",
+        "permission",
+        "archived",
+    )
+    search_fields = ("title", "title_ne", "credit", "location")
+    readonly_fields = ("thumbnail",)
+    actions = ("archive",)
+
+    @admin.action(
+        description="Archive and unpublish photographs", permissions=["change"]
+    )
+    def archive(self, request, queryset):
+        queryset.update(archived=True, approved=False)
+
+    def thumbnail(self, obj):
+        if obj and obj.pk:
+            return format_html(
+                '<img width="120" src="/photos/{}/200.webp?preview=1" alt="{}">',
+                obj.pk,
+                obj.alt,
+            )
+        return "Save the private draft to preview."
+
+
+@admin.register(Update)
+class NewsAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "category",
+        "language",
+        "status",
+        "starts",
+        "expires",
+        "featured",
+    )
+    search_fields = ("title", "slug", "summary")
+    list_filter = ("status", "language", "category", "featured")
+    autocomplete_fields = ("picture", "programme")
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "programme",
+        "date",
+        "place",
+        "confirmed",
+        "registration_verified",
+    )
+    list_filter = ("confirmed", "online", "date")
+    search_fields = ("title", "place")

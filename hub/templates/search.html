@@ -1,0 +1,7 @@
+{% load ui %}
+<div class="actions">{% include 'ui/search.html' with term=q %}<a href="{{ request.path }}">{% t 'Clear' 'हटाउनुहोस्' %}</a></div>
+{% if q %}<p>{{ count }} {% t 'matches for' 'नतिजा' %} “{{ q }}”</p>{% endif %}
+{% for label,rows in groups.items %}<h2>{{ label }}</h2>
+<div class="rows">{% for title,path in rows %}<a href="{{ path }}"><span>{{ title|highlight:q }}</span> →</a>{% endfor %}</div>
+{% empty %}<section class="band"><h2>{% if q %}{% t 'No matching topics' 'मिल्दो विषय भेटिएन' %}{% else %}{% t 'Try a topic' 'विषय रोज्नुहोस्' %}{% endif %}</h2>
+<p>{% t 'Search by condition name or abbreviation. For example, COPD, blood pressure or diabetes.' 'रोगको नाम वा छोटकरी रूप लेख्नुहोस्। जस्तै, सीओपीडी, रक्तचाप वा मधुमेह।' %}</p><div class="actions"><a href="{{ base }}conditions/">{% t 'Conditions' 'स्वास्थ्य समस्या' %} →</a><a href="{{ base }}library/">{% t 'Library' 'पुस्तकालय' %} →</a></div></section>{% endfor %}

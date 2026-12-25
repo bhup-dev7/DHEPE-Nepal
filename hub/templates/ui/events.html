@@ -1,0 +1,1 @@
+{% load ui %}<div class="rows">{% for e in events %}<a href="{{ base }}events/{{ e.pk }}/"><span><small>{{ e.date|date:"Y-m-d" }} · {{ e.place }}</small>{{ e.title }}</span> →</a>{% empty %}<p>{% t 'No upcoming events are confirmed.' 'आगामी कार्यक्रमको पुष्टि भएको छैन।' %}</p>{% endfor %}</div>

@@ -7,7 +7,7 @@ from django.db import models as m
 from django.utils import timezone
 from PIL import Image
 
-from .catalog import AUDIENCES, CONDITIONS, FORMATS, LANG, SECTIONS, choices
+from .catalog import AUDIENCES, CONDITIONS, ENQUIRIES, FORMATS, LANG, SECTIONS, choices
 
 
 def private_path(instance, name):
@@ -244,6 +244,28 @@ class Review(m.Model):
 
 
 class Facility(m.Model):
+    municipality = m.CharField(max_length=100, blank=True)
+    ward = m.CharField(max_length=20, blank=True)
+    access = m.TextField(blank=True)
+    referral = m.TextField(blank=True)
+    directions = m.URLField(
+        blank=True, help_text="Only a verified HTTPS directions link."
+    )
+    verified_on = m.DateField(null=True, blank=True)
+    expires = m.DateField(null=True, blank=True)
+
+    @classmethod
+    def listed(cls):
+        return (
+            cls.objects.filter(verified=True)
+            .exclude(evidence="")
+            .filter(m.Q(expires__isnull=True) | m.Q(expires__gt=timezone.localdate()))
+            .filter(
+                m.Q(verified_on__isnull=True)
+                | m.Q(verified_on__lte=timezone.localdate())
+            )
+        )
+
     name = m.CharField(max_length=150)
     language = m.CharField(max_length=2, choices=LANG)
     facility_type = m.CharField(max_length=100)
@@ -259,6 +281,10 @@ class Facility(m.Model):
     updated = m.DateField(auto_now=True)
 
     def clean(self):
+        if self.directions and not self.directions.startswith("https://"):
+            raise ValidationError("Use HTTPS for directions.")
+        if self.expires and self.verified_on and self.expires <= self.verified_on:
+            raise ValidationError("Check verification dates.")
         if self.verified and not self.evidence.strip():
             raise ValidationError("Document verification first.")
 
@@ -267,6 +293,23 @@ class Facility(m.Model):
 
 
 class Programme(m.Model):
+    background = m.TextField(blank=True)
+    location = m.CharField(max_length=160, blank=True)
+    timeline = m.CharField(max_length=160, blank=True)
+    approach = m.TextField(blank=True)
+    achievements = m.TextField(blank=True)
+    evidence = m.URLField(blank=True)
+    featured = m.BooleanField(default=False)
+
+    def clean(self):
+        if self.achievements and (
+            not self.evidence.startswith("https://")
+            or self.status in ("planned", "proposed")
+        ):
+            raise ValidationError(
+                "Use a verified public source for achievements of an implemented programme."
+            )
+
     slug = m.SlugField()
     language = m.CharField(max_length=2, choices=LANG)
     title = m.CharField(max_length=160)
@@ -291,6 +334,30 @@ class Programme(m.Model):
 
 
 class Event(m.Model):
+    details = m.TextField(blank=True)
+    start_time = m.TimeField(blank=True, null=True)
+    end_date = m.DateField(blank=True, null=True)
+    registration = m.URLField(blank=True)
+    registration_verified = m.BooleanField(default=False)
+    online = m.BooleanField(default=False)
+
+    def clean(self):
+        if self.date and self.end_date and self.end_date < self.date:
+            raise ValidationError("Check the end date.")
+        if self.registration_verified and not self.registration.startswith("https://"):
+            raise ValidationError("Verify the HTTPS registration address.")
+
+    @property
+    def past(self):
+        return (self.end_date or self.date) < timezone.localdate()
+
+    @property
+    def starts_at(self):
+        from datetime import datetime
+
+        if self.start_time:
+            return timezone.make_aware(datetime.combine(self.date, self.start_time))
+
     programme = m.ForeignKey(Programme, on_delete=m.PROTECT)
     title = m.CharField(max_length=180)
     place = m.CharField(max_length=160)
@@ -299,9 +366,7 @@ class Event(m.Model):
 
 
 class Message(m.Model):
-    category = m.CharField(
-        max_length=20, choices=[("feedback", "Feedback"), ("enquiry", "Enquiry")]
-    )
+    category = m.CharField(max_length=20, choices=choices(ENQUIRIES))
     topic = m.CharField(max_length=150, blank=True)
     email = m.EmailField(blank=True)
     message = m.TextField(max_length=1500)
@@ -314,6 +379,11 @@ class Message(m.Model):
 
 
 class Setting(m.Model):
+    lead_condition = m.CharField(max_length=50, choices=choices(CONDITIONS), blank=True)
+    hide_programmes = m.BooleanField(default=False)
+    hide_updates = m.BooleanField(default=False)
+    hide_videos = m.BooleanField(default=False)
+    hide_community = m.BooleanField(default=False)
     home_intro = m.TextField(
         blank=True,
         max_length=220,
@@ -409,3 +479,181 @@ class LearningBlock(m.Model):
 
     def __str__(self):
         return self.heading or self.kind
+
+
+class Photograph(m.Model):
+    """Private original. Public access always rechecks the current release."""
+
+    source_file = m.ImageField(upload_to=private_path, validators=[validate_upload])
+    digest = m.CharField(max_length=64, unique=True, editable=False)
+    title = m.CharField(max_length=160)
+    title_ne = m.CharField(max_length=180)
+    alt = m.CharField(max_length=300)
+    alt_ne = m.CharField(max_length=300)
+    caption = m.TextField(blank=True, max_length=380)
+    caption_ne = m.TextField(blank=True, max_length=380)
+    note = m.TextField(blank=True, max_length=500)
+    note_ne = m.TextField(blank=True, max_length=500)
+    programme = m.ForeignKey(Programme, on_delete=m.SET_NULL, null=True, blank=True)
+    topic = m.CharField(max_length=50, choices=choices(CONDITIONS), blank=True)
+    placement = m.SlugField(
+        blank=True,
+        help_text="Use hero, community, menu, gallery, a page slug or a condition slug. Blank for an attachment only.",
+    )
+    destination = m.SlugField(
+        blank=True, help_text="For a hero feature, use a page slug or condition slug."
+    )
+    source = m.CharField(max_length=300)
+    location = m.CharField(max_length=180, blank=True)
+    taken = m.DateField(blank=True, null=True)
+    credit = m.CharField(max_length=160)
+    permission = m.BooleanField(default=False)
+    consent = m.CharField(
+        max_length=15,
+        default="pending",
+        choices=[
+            ("pending", "Not checked"),
+            ("verified", "Recorded consent"),
+            ("exempt", "No identifiable people"),
+            ("withdrawn", "Withdrawn"),
+        ],
+    )
+    evidence = m.TextField(
+        blank=True,
+        help_text="Private reference to permission and consent records. No patient information.",
+    )
+    approved = m.BooleanField(default=False)
+    archived = m.BooleanField(default=False)
+    starts = m.DateTimeField(default=timezone.now)
+    expires = m.DateTimeField(null=True, blank=True)
+    position = m.PositiveSmallIntegerField(default=10)
+    for axis in ("desktop_x", "desktop_y", "mobile_x", "mobile_y"):
+        locals()[axis] = m.PositiveSmallIntegerField(
+            default=50, help_text="Focal point, 0 to 100 percent"
+        )
+
+    class Meta:
+        ordering = ["position", "pk"]
+
+    def __str__(self):
+        return self.title
+
+    @classmethod
+    def available(cls):
+        now = timezone.now()
+        return (
+            cls.objects.filter(
+                approved=True,
+                permission=True,
+                archived=False,
+                consent__in=["verified", "exempt"],
+                starts__lte=now,
+            )
+            .exclude(evidence="")
+            .filter(m.Q(expires__gt=now) | m.Q(expires__isnull=True))
+        )
+
+    def clean(self):
+        import hashlib
+
+        if self.expires and self.starts and self.expires <= self.starts:
+            raise ValidationError("Expiry must follow the start.")
+        if self.approved and (
+            not self.permission
+            or not self.evidence.strip()
+            or self.consent not in ("verified", "exempt")
+        ):
+            self.approved = False
+        if any(
+            (getattr(self, a) or 0) > 100
+            for a in ("desktop_x", "desktop_y", "mobile_x", "mobile_y")
+        ):
+            raise ValidationError("Use percentages from 0 to 100.")
+        if self.destination:
+            from .views import MAIN
+
+            if self.destination not in MAIN and self.destination not in CONDITIONS:
+                raise ValidationError("Choose a public page or condition slug.")
+        if self.source_file and (not self.digest or not self.source_file._committed):
+            if Path(self.source_file.name).suffix.lower() not in (".jpg", ".png"):
+                raise ValidationError("Use a JPG or PNG.")
+            h = hashlib.sha256()
+            for chunk in self.source_file.chunks():
+                h.update(chunk)
+            self.source_file.seek(0)
+            if self.digest and self.digest != h.hexdigest():
+                raise ValidationError(
+                    "Archive this photograph and add the replacement separately."
+                )
+            self.digest = h.hexdigest()
+            if (
+                Photograph.objects.exclude(pk=self.pk)
+                .filter(digest=self.digest)
+                .exists()
+            ):
+                raise ValidationError("Duplicate photograph.")
+
+    def save(self, *args, **kwargs):
+        self.clean()
+        return super().save(*args, **kwargs)
+
+
+class Update(m.Model):
+    slug = m.SlugField()
+    language = m.CharField(max_length=2, choices=LANG)
+    category = m.CharField(
+        max_length=10, choices=[("news", "News"), ("story", "Community story")]
+    )
+    title = m.CharField(max_length=180)
+    summary = m.CharField(max_length=400)
+    body = m.TextField(
+        help_text="Non-clinical announcements only. Link approved teaching material below."
+    )
+    location = m.CharField(max_length=160, blank=True)
+    programme = m.ForeignKey(Programme, null=True, blank=True, on_delete=m.SET_NULL)
+    picture = m.ForeignKey(Photograph, null=True, blank=True, on_delete=m.SET_NULL)
+    related = m.SlugField(blank=True, help_text="Public learning resource slug")
+    featured = m.BooleanField(default=False)
+    starts = m.DateTimeField(default=timezone.now)
+    expires = m.DateTimeField(null=True, blank=True)
+    consent_record = m.TextField(
+        blank=True, help_text="Private reference only. Mandatory for stories."
+    )
+    status = m.CharField(
+        max_length=12,
+        default="draft",
+        choices=[
+            ("draft", "Draft"),
+            ("released", "Released"),
+            ("archived", "Archived"),
+        ],
+    )
+
+    class Meta:
+        unique_together = ("slug", "language")
+        ordering = ["-featured", "-starts", "pk"]
+
+    def __str__(self):
+        return self.title
+
+    def clean(self):
+        if self.starts and self.expires and self.expires <= self.starts:
+            raise ValidationError("Check the end date.")
+        if self.programme_id and self.programme.language != self.language:
+            raise ValidationError("Choose the same language.")
+        if (
+            self.category == "story"
+            and self.status == "released"
+            and not self.consent_record.strip()
+        ):
+            raise ValidationError("Record the consent reference.")
+
+    @classmethod
+    def live(cls):
+        now = timezone.now()
+        return (
+            cls.objects.filter(status="released", starts__lte=now)
+            .filter(m.Q(expires__isnull=True) | m.Q(expires__gt=now))
+            .exclude(category="story", consent_record="")
+            .filter(m.Q(picture=None) | m.Q(picture__in=Photograph.available()))
+        )

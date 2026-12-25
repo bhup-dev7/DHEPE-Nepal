@@ -1,0 +1,7 @@
+{% load ui %}<p><b>{{ f.facility_type }}</b><br>{{ f.address }} {% if f.ward %} · {% t 'Ward' 'वडा' %} {{ f.ward }}{% endif %} {{ f.municipality }} · {{ f.district }} · {{ f.province }}</p>
+{{ f.services|linebreaks }}
+{% if facility %}{% if f.access %}<h2>{% t 'Accessibility' 'पहुँच' %}</h2>{{ f.access|linebreaks }}{% endif %}
+{% if f.referral %}<h2>{% t 'Referral information' 'प्रेषण जानकारी' %}</h2>{{ f.referral|linebreaks }}{% endif %}{% endif %}
+<p>{{ f.hours }}</p>
+<div class="actions">{% if f.phone %}<a href="tel:{{ f.phone|cut:' ' }}">{{ f.phone }}</a>{% endif %}{% if f.directions %}<a href="{{ f.directions }}">{% t 'Directions' 'बाटो हेर्नुहोस्' %}</a>{% endif %}{% if f.website %}<a href="{{ f.website }}">{% t 'Website' 'वेबसाइट' %}</a>{% endif %}</div>
+{% if f.verified_on %}<small>{% t 'Verified' 'पुष्टि मिति' %} {{ f.verified_on|date:"Y-m-d" }}</small>{% endif %}

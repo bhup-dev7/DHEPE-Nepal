@@ -1,0 +1,12 @@
+{% load ui %}
+<div class="work">
+{% if key == "visit" %}<form class="screen directory bar"><label>{% t 'Prepare for a conversation about' 'छलफल गर्न चाहेको विषय' %}<select name="condition"><option value="">{% t 'Any condition' 'जुनसुकै समस्या' %}</option>{% for k,v in conditions.items %}<option value="{{ k }}" {% if topic == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label><button>{% t 'Choose' 'छान्नुहोस्' %}</button></form>{% endif %}
+<p>{% t 'Print this blank worksheet or save as PDF. Fill it in privately with your care team. It does not replace your care plan.' 'खाली फाराम छाप्नुहोस् वा पीडीएफमा राख्नुहोस्। उपचार टोलीसँग निजी रूपमा भर्नुहोस्। यसले उपचार योजनाको स्थान लिँदैन।' %}</p>
+<a href="?download=text{% if topic %}&amp;condition={{ topic }}{% endif %}" download>{% t 'Download blank worksheet' 'खाली फाराम डाउनलोड गर्नुहोस्' %}</a> <button data-print>{% t 'Print or save PDF' 'छाप्नुहोस् वा पीडीएफमा राख्नुहोस्' %}</button>
+<p class="private-note">{% t 'Your answers stay on this page. Print a copy before you leave.' 'तपाईंले लेखेको कुरा यही पृष्ठमा मात्र रहन्छ। पृष्ठ बन्द गर्नुअघि प्रति छाप्नुहोस्।' %}</p>
+<div class="bar screen tracker" hidden><label>{% t 'My checklist' 'मेरो सूची' %} <progress value="0" max="{{ prompts|length }}"></progress></label><output aria-live="polite"></output><button class="secondary" id="erase">{% t 'Clear entries' 'लेखेको कुरा मेट्नुहोस्' %}</button></div>
+{% for prompt in prompts %}<div class="sheet-row">
+<label class="write"><span>{{ forloop.counter }}. {{ prompt }}</span><textarea autocomplete="off" spellcheck="false" rows="2"></textarea></label>
+<label class="check"><input type="checkbox" autocomplete="off"> {% t 'Done' 'सकियो' %}</label></div>{% endfor %}
+<div class="screen actions"><button data-print>{% t 'Print preview' 'छाप्नुअघि हेर्नुहोस्' %}</button><a href="{{ base }}library/#print">{% t 'Other worksheets' 'अन्य फाराम' %} →</a></div>
+</div>

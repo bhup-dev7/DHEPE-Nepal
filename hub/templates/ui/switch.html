@@ -1,0 +1,1 @@
+{% load ui %}<div class="actions view-switch"><a {% if request.GET.view != 'list' %}aria-current="true"{% endif %} href="{% querystring view='grid' %}">{% t 'Grid' 'समूह' %}</a><a {% if request.GET.view == 'list' %}aria-current="true"{% endif %} href="{% querystring view='list' %}">{% t 'List' 'सूची' %}</a></div>

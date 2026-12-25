@@ -3,32 +3,44 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ item.seo_title|default:title }}{% if area %} · DHEPE Nepal{% else %} · {% t 'Health education for everyone' 'सबैका लागि स्वास्थ्य शिक्षा' %}{% endif %}</title>
 <meta name="description" content="{{ meta|default:title }} · {% t 'Health education for patients, families and health workers in Nepal.' 'नेपालका बिरामी, परिवार र स्वास्थ्यकर्मीका लागि स्वास्थ्य शिक्षा।' %}">
+{% if is_index and not photo and not item.picture and not lite %}<link rel="preload" as="image" media="(max-width:550px)" fetchpriority="high" href="/static/copd-walk-640.webp">{% endif %}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/static/{% t "inter" "ne400" %}.woff2">
+{% if not area and not slides and not lite %}<link rel="preload" as="image" media="(max-width:550px)" fetchpriority="high" href="/static/courtyard-640.webp">{% endif %}
 <link rel="icon" href="/static/hcan.webp" type="image/webp"><link rel="canonical" href="{{ canonical }}"><meta property="og:title" content="{{ title }}"><meta property="og:url" content="{{ canonical }}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="/static/site.css"><script defer src="/static/site.js"></script>{% if copd %}<link rel="stylesheet" href="/static/copd.css"><script defer src="/static/copd.js"></script>{% endif %}</head>
-<body>
+{% if not review_mode %}
+<meta property="og:image" content="{{ origin_url }}/static/identity.png">
+<meta property="og:description" content="{{ meta|default:title|truncatechars:230 }}">
+<meta property="og:locale" content="{% t 'en_NP' 'ne_NP' %}">
+{% for code,url in alternates.items %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">{% endfor %}
+{% if area == "search" or untranslated %}<meta name="robots" content="noindex">{% endif %}
+<script type="application/ld+json">{{ schema|safe }}</script>
+{% endif %}
+<script src="/static/boot.js"></script>
+<link rel="stylesheet" href="/static/site.css"><script defer src="/static/site.js"></script>{% if copd %}<link rel="stylesheet" href="/static/copd.css"><script defer src="/static/copd.js"></script>{% endif %}<link rel="stylesheet" href="/static/system.css"><link rel="stylesheet" href="/static/editorial.css"></head>
+<body {% if lite %}class="lite"{% endif %}>
 <a href="#main" class="skip">{% t 'Skip to content' 'मुख्य भागमा जानुहोस्' %}</a>
 <header>
 <div class="utility"><div class="wrap">
 <a href="{{ base }}about-hcan/">{% t 'An initiative of Health Care Association of Nepal' 'हेल्थ केयर एसोसिएसन अफ नेपालको पहल' %}</a>
 <a href="{{ base }}urgent-help/"><svg aria-hidden="true"><use href="/static/icons.svg#CircleAlert"/></svg>{% t 'Need urgent help?' 'तुरुन्तै सहयोग चाहियो?' %}</a>
+<a class="extra" href="{{ base }}facilities/">{% t 'Find a facility' 'स्वास्थ्य संस्था खोज्नुहोस्' %}</a>
+<a class="extra" href="{{ base }}accessibility/" data-open="preferences">{{ pages.accessibility }}</a>
 <a href="{{ base }}contact/">{% t 'Contact' 'सम्पर्क' %}</a>
+<a class="extra" href="/admin/login/?language={{ lang }}">{% t 'Staff sign in' 'कर्मचारी प्रवेश' %}</a>
 </div></div>
 <div class="wrap top">
 <a href="{{ base }}"><img class="logo" src="/static/identity.webp" width="500" height="197" alt="DHEPE Nepal"></a>
-<nav id="nav" aria-label="{% t 'Main' 'मुख्य' %}">
-<a href="{{ base }}conditions/" {% if area == 'conditions' %}aria-current="page"{% endif %}>{% t 'Health conditions' 'स्वास्थ्य समस्या' %}</a>
-<a href="{{ base }}library/" {% if area == 'library' %}aria-current="page"{% endif %}>{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %}</a>
-<a href="{{ base }}programmes/" {% if area == 'programmes' %}aria-current="page"{% endif %}>{% t 'Programmes' 'कार्यक्रम' %}</a>
-<a href="{{ base }}facilities/" {% if area == 'facilities' %}aria-current="page"{% endif %}>{% t 'Find a facility' 'स्वास्थ्य संस्था खोज्नुहोस्' %}</a>
-<a href="{{ base }}about/" {% if area == 'about' %}aria-current="page"{% endif %}>{% t 'About' 'हाम्रो बारेमा' %}</a>
-{% for k,v in audiences.items %}<a class="mobile" href="{{ base }}{{ k }}/">{{ v }}</a>{% endfor %}
-</nav>
-<a class="find" href="{{ base }}search/" aria-label="{% t 'Search' 'खोज्नुहोस्' %}"><svg aria-hidden="true"><use href="/static/icons.svg#Search"/></svg></a>
+{% include "ui/navigation.html" %}
+<a class="find" data-open="site-search" href="{{ base }}search/" aria-label="{% t 'Search' 'खोज्नुहोस्' %}"><svg aria-hidden="true"><use href="/static/icons.svg#Search"/></svg></a>
 <a class="lang" href="{{ alt|default:opposite }}" lang="{% t 'ne' 'en' %}"><svg aria-hidden="true"><use href="/static/icons.svg#Languages"/></svg> {% t 'नेपाली' 'English' %}</a>
 <button id="menu" aria-label="{% t 'Menu' 'मेनु' %}" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="/static/icons.svg#Menu"/></svg></button>
 </div>
 {% if setting.notice %}<p class="wrap notice">{{ setting.notice }}</p>{% endif %}
 </header>
+{% include "ui/settings.html" %}
+<dialog id="drawer" aria-label="{% t 'Menu' 'मेनु' %}"><div class="bar"><b>DHEPE Nepal</b><button data-close>{% t 'Close' 'बन्द गर्नुहोस्' %} ×</button></div><div id="mobile-links"></div>
+<div class="actions"><a href="{{ base }}search/">{% t 'Search' 'खोज्नुहोस्' %}</a><a href="{{ alt|default:opposite }}">{% t 'नेपाली' 'English' %}</a><a href="{{ base }}urgent-help/">{% t "Urgent help" "तुरुन्त सहयोग" %}</a><a href="{{ base }}accessibility/" data-open="preferences">{{ pages.accessibility }}</a><a href="/admin/login/?language={{ lang }}">{% t 'Staff sign in' 'कर्मचारी प्रवेश' %}</a></div></dialog>
+<dialog id="site-search" aria-labelledby="seek"><div class="bar"><h2 id="seek">{% t 'Search DHEPE' 'सामग्री खोज्नुहोस्' %}</h2><button data-close>{% t 'Close' 'बन्द गर्नुहोस्' %} ×</button></div>{% include 'ui/search.html' %}</dialog>
 <main id="main">
 {% if copd %}{% include "copd/main.html" %}{% elif not area %}{% include 'home.html' %}
 {% else %}
@@ -36,16 +48,18 @@
 <div class="crumb"><a href="{{ base }}">{% t 'Home' 'गृहपृष्ठ' %}</a>{% if key and parent %} / <a href="{{ base }}{{ area }}/">{{ parent }}</a>{% endif %}</div>
 {% if subject %}<svg aria-hidden="true" class="organ"><use href="/static/subjects.svg#{{ key }}"/></svg>{% endif %}
 <h1>{{ title }}</h1>
+{% if photo and not audience_page %}{% include "ui/picture.html" with pic=photo.0 %}{% endif %}
 {% if subject %}<p>{{ subject.focus }}</p>{% endif %}
 {% if area == 'conditions' and not key %}<p>{% t 'Choose a topic to prepare questions for your next visit.' 'अर्को भेटमा सोध्ने प्रश्न तयार गर्न विषय छान्नुहोस्।' %}</p>{% endif %}
 {% if area == 'library' and not key %}<p>{% t 'Find health education by language, topic and format, or download a blank worksheet.' 'भाषा, विषय र ढाँचाअनुसार सामग्री खोज्नुहोस् वा खाली फाराम डाउनलोड गर्नुहोस्।' %}</p>{% endif %}
 {% if area == 'facilities' %}<p>{% t 'Only facilities with verified details are listed here.' 'विवरण पुष्टि भएका संस्था मात्र यहाँ राखिन्छन्।' %}</p>{% endif %}
 {% if area == 'programmes' and not key %}<p>{% t 'Check the status of each initiative before making plans.' 'सहभागी हुनुअघि कार्यक्रमको हालको अवस्था हेर्नुहोस्।' %}</p>{% endif %}
 </div></div>
-<div class="wrap inner {{ area }} {% if key %}detail{% endif %}">
+<div class="wrap inner {% if area == "search" %}results-page{% else %}{{ area }}{% endif %} {% if key %}detail{% endif %}">
 {% if untranslated %}<a href="{{ alt|default:opposite }}">{% t 'Read in Nepali' 'अङ्ग्रेजीमा पढ्नुहोस्' %} →</a>{% else %}{% include "inside.html" %}{% endif %}
 </div>
 {% endif %}
 </main>
+{% if photos or item.kind == "graphic" %}{% include "ui/zoom.html" %}{% endif %}
 {% include 'footer.html' %}
 </body></html>

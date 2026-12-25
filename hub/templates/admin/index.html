@@ -3,6 +3,13 @@
 {% block content %}
 {% if perms.hub.view_edition %}<p><a class="staff-link" href="/admin/hub/edition/?condition=copd">COPD teaching materials and previews</a></p>{% endif %}
 {% overview as stats %}
+<section class="staff-snapshot">
+{% if perms.hub.view_edition %}<div><h2>Clinical publishing</h2><a href="/admin/hub/edition/?state=draft">{{ stats.drafts }} drafts</a> · {{ stats.pending }} under review · {{ stats.soon }} due within 30 days<br>{{ stats.translations }} live items without a live translation · {{ stats.alt }} missing image descriptions</div>{% endif %}
+{% if perms.hub.view_photograph %}<div><h2>Photographs</h2><a href="/admin/hub/photograph/">{{ stats.hero }} active homepage photos</a> · {{ stats.future }} scheduled · {{ stats.pending_photos }} without permission</div>{% endif %}
+{% if perms.hub.view_update %}<div><h2>News and stories</h2><a href="/admin/hub/update/">{{ stats.stories }} current</a> · {{ stats.scheduled }} scheduled</div>{% endif %}
+{% if perms.hub.view_programme %}<div><h2>Community</h2><a href="/admin/hub/programme/">{{ stats.programmes }} programme records</a>{% if perms.hub.view_event %} · {{ stats.events }} upcoming events{% endif %}{% if perms.hub.view_facility %} · {{ stats.facilities }} verified facility records{% endif %}</div>{% endif %}
+{% if perms.hub.view_message %}<div><h2>Feedback</h2><a href="/admin/hub/message/">{{ stats.recent }} messages in the last seven days</a></div>{% endif %}
+</section>
 {% if perms.hub.view_message %}<p><a href="/admin/hub/message/?resolved__exact=0">Open feedback and enquiries ({{ stats.open }})</a></p>{% endif %}
 {% if perms.hub.view_edition %}<p>{{ stats.submitted }} awaiting review · {{ stats.live }} live · {{ stats.due }} overdue and hidden</p>
 <p><a href="/admin/hub/edition/?kind=condition">Conditions</a> · <a href="/admin/hub/edition/?kind=video">Videos</a> · <a href="/admin/hub/edition/?kind=audio">Audio</a> · <a href="/admin/hub/edition/?kind=pdf">PDFs</a></p>{% endif %}

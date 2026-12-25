@@ -1,0 +1,23 @@
+{% load ui %}
+<div class="collection">
+<aside><button class="sheet-launch" data-open="refine">{% t 'Search and filters' 'खोज र छनोट' %}</button>
+<dialog id="refine" aria-labelledby="refine-title"><div class="bar"><h2 id="refine-title">{% t 'Filters' 'छनोट' %}</h2><button data-close>{% t 'Close' 'बन्द गर्नुहोस्' %} ×</button></div></dialog>
+<form id="library-filters" class="stack band">
+<label>{% t 'Keyword' 'शब्द' %}<input type="search" name="q" maxlength="100" value="{{ q }}"></label>
+{% for key,name,options,val in filters %}
+<label>{{ name }}<select name="{{ key }}"><option value="{% if key == 'language' %}all{% endif %}">{% if key == 'sort' %}{% t 'Recommended' 'सुझाइएको' %}{% else %}{% t 'All' 'सबै' %}{% endif %}</option>{% for k,v in options.items %}<option value="{{ k }}" {% if k == val %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+{% endfor %}
+<details {% if request.GET.since or request.GET.until %}open{% endif %}><summary>{% t 'Publication dates' 'प्रकाशन मिति' %}</summary>
+<label>{% t 'From' 'देखि' %}<input type="date" name="since" value="{{ request.GET.since }}"></label>
+<label>{% t 'Until' 'सम्म' %}<input type="date" name="until" value="{{ request.GET.until }}"></label></details>
+<label><input type="checkbox" name="downloadable" value="1" {% if request.GET.downloadable %}checked{% endif %}> {% t 'Downloads only' 'डाउनलोड गर्न मिल्ने मात्र' %}</label>
+<input type="hidden" name="view" value="{{ request.GET.view }}">
+<button>{% t 'Apply filters' 'छनोट लागू गर्नुहोस्' %}</button><a href="{{ request.path }}">{% t 'Clear all' 'सबै हटाउनुहोस्' %}</a>
+</form></aside>
+<section>
+<div class="bar"><h2>{% if area == 'videos' %}{{ formats.video }}{% else %}{% t 'Resources' 'सामग्री' %}{% endif %} ({{ results.paginator.count }})</h2>{% include 'ui/switch.html' %}</div>
+{% if chips %}<div class="actions">{% for label,params in chips %}<a class="tag" aria-label="{% t 'Remove' 'हटाउनुहोस्' %} {{ label }}" href="?{{ params }}">{{ label }} ×</a>{% endfor %}<a href="{{ request.path }}">{% t 'Clear all' 'सबै हटाउनुहोस्' %}</a></div>{% endif %}
+{% if results %}{% include 'cards.html' with items=results %}{% include 'ui/pager.html' %}
+{% else %}{% t 'No reviewed resources match this selection yet. Try another format or choose a worksheet below.' 'यो छनोटमा समीक्षा भएको सामग्री भेटिएन। अर्को ढाँचा वा तलको अभ्यास फाराम छान्नुहोस्।' as msg %}{% include 'ui/empty.html' with message=msg %}{% endif %}
+<h2 id="print">{% t 'Printable worksheets' 'छाप्न मिल्ने फाराम' %}</h2>{% include 'worksheets.html' with sheets=tools %}
+</section></div>

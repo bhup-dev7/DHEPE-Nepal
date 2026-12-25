@@ -1,0 +1,16 @@
+{% load ui %}
+<dialog id="preferences" aria-labelledby="reading-title">
+<div class="bar"><h2 id="reading-title">{% t 'Reading preferences' 'पढ्ने सुविधा' %}</h2><button data-close>{% t 'Close' 'बन्द गर्नुहोस्' %} ×</button></div>
+<div class="stack">
+<label>{% t 'Text size' 'अक्षरको आकार' %}<select id="scale"><option value="100">{% t 'Standard' 'सामान्य' %}</option><option value="125">{% t 'Larger' 'ठूलो' %}</option><option value="150">{% t 'Extra large' 'अझ ठूलो' %}</option></select></label>
+<label><input data-pref="contrast" type="checkbox"> {% t 'High contrast' 'अक्षर अझ प्रस्ट देखाउने' %}</label>
+<label><input data-pref="still" type="checkbox"> {% t 'Reduce motion' 'चलायमान दृश्य कम गर्ने' %}</label>
+<label><input data-pref="reader" type="checkbox"> {% t 'Simplify reading pages' 'पाठ सरल रूपमा देखाउने' %}</label>
+<label><input id="lite" type="checkbox" {% if lite %}checked{% endif %}> {% t 'Use less data from the next page' 'अर्को पृष्ठदेखि कम डाटा प्रयोग गर्ने' %}</label>
+<button class="secondary" id="defaults">{% t 'Reset display' 'पहिलेको स्वरूप' %}</button>
+<p>{% t 'Saved links and recent reading are visible to others using this browser. Clear them on a shared device. Worksheet answers are never saved here.' 'यही ब्राउजर चलाउने अरूले पनि सुरक्षित लिङ्क र पढाइको इतिहास देख्न सक्छन्। साझा उपकरणमा हटाउनुहोस्। फारामका उत्तर यहाँ राखिँदैनन्।' %}</p>
+<label><input id="remember" type="checkbox"> {% t 'Remember recent reading on this device' 'यस उपकरणमा पढाइको इतिहास राख्ने' %}</label>
+<div id="stored"><h3>{% t 'Saved links' 'सुरक्षित लिङ्क' %}</h3><div class="sheets" id="saved"></div><h3>{% t 'Continue reading' 'पढाइ जारी राख्नुहोस्' %}</h3><div class="sheets" id="recent"></div></div>
+<button class="secondary" id="forget">{% t 'Clear saved links and history' 'लिङ्क र इतिहास हटाउनुहोस्' %}</button>
+<span aria-live="polite" id="storage-note"></span>
+</div></dialog>
