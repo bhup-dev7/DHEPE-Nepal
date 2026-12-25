@@ -20,6 +20,15 @@ AUDIENCES = {
     "institutions": ("Healthcare institutions", "स्वास्थ्य संस्था"),
 }
 FORMATS = {
+    "illustrated": ("Illustrated health guide", "सचित्र स्वास्थ्य मार्गदर्शिका"),
+    "fiction": ("Fictional learning story", "काल्पनिक सिकाइ कथा"),
+    "outreach": ("Lung health collection", "फोक्सोको स्वास्थ्यसम्बन्धी सामग्री"),
+    "worksheet": ("Worksheet", "अभ्यास फाराम"),
+    "poster": ("Poster", "पोस्टर"),
+    "training": ("Training", "तालिम"),
+    "presentation": ("Presentation", "प्रस्तुति"),
+    "publication": ("Publication", "प्रकाशन"),
+    "leaflet": ("Leaflet", "पर्चा"),
     "article": ("Article", "लेख"),
     "video": ("Video", "भिडियो"),
     "audio": ("Audio", "अडियो"),
@@ -31,6 +40,17 @@ FORMATS = {
 }
 SECTIONS = {
     "overview": ("Understanding the condition", "रोगबारे बुझौँ"),
+    "causes": ("Causes", "कारण"),
+    "risks": ("Risk factors", "जोखिमका कारक"),
+    "prevention": ("Prevention", "रोकथाम"),
+    "diagnosis": ("Diagnosis", "रोगको पहिचान"),
+    "investigations": ("Tests", "जाँचहरू"),
+    "treatment": ("Treatment", "उपचार"),
+    "medicines": ("Medicines", "औषधि"),
+    "nutrition": ("Nutrition", "खानपान"),
+    "activity": ("Physical activity", "शारीरिक गतिविधि"),
+    "monitoring": ("Monitoring", "निगरानी"),
+    "complications": ("Complications", "जटिलता"),
     "symptoms": ("Symptoms", "लक्षण"),
     "daily": ("Daily care", "दैनिक हेरचाह"),
     "discharge": ("Hospital care and discharge", "अस्पताल र डिस्चार्ज"),
@@ -112,6 +132,10 @@ TOOLS = {
                 "Contact for questions and agreed urgent steps",
                 "सोध्ने व्यक्ति र तय गरिएका आकस्मिक कदम",
             ),
+            (
+                "Can we explain the plan to each other?",
+                "हामी एकअर्कालाई योजना बुझाउन सक्छौँ?",
+            ),
         ],
     ),
     "discharge": (
@@ -122,6 +146,10 @@ TOOLS = {
             ("Which instructions changed?", "कुन निर्देशन फेरिए?"),
             ("What should I ask about before going home?", "घर जानुअघि के सोध्ने?"),
             ("When and where is my next review?", "अर्को जाँच कहिले र कहाँ छ?"),
+            (
+                "Which medicines changed? Who should I call about warning signs?",
+                "कुन औषधि फेरिए? चेतावनीका लक्षण देखिए कसलाई सम्पर्क गर्ने?",
+            ),
         ],
     ),
     "care": (
@@ -157,6 +185,7 @@ TOOLS = {
                 "What needs another explanation or supervised practice?",
                 "कुन कुरामा थप व्याख्या वा अभ्यास चाहिन्छ?",
             ),
+            ("What next step did we agree on?", "अब के गर्ने सहमति भयो?"),
         ],
     ),
 }
@@ -220,3 +249,60 @@ DISCUSSION = {
         "म निको हुँदै गर्दा परिवारले के कुरामा ध्यान दिनुपर्छ?",
     ),
 }
+
+TASKS = [
+    ("BookOpen", "conditions/", "Understand a condition", "रोगबारे बुझ्ने"),
+    ("ClipboardList", "tools/visit/", "Prepare for a visit", "जाँचको तयारी गर्ने"),
+    ("HeartHandshake", "caregivers/", "Support a family member", "परिवारलाई सघाउने"),
+    ("FileText", "library/", "Find a resource", "सामग्री खोज्ने"),
+    ("Activity", "videos/", "Watch a video", "भिडियो हेर्ने"),
+    ("Printer", "library/#print", "Print a worksheet", "फाराम छाप्ने"),
+    ("MapPin", "facilities/", "Find a health facility", "स्वास्थ्य संस्था खोज्ने"),
+    ("CircleAlert", "urgent-help/", "Get urgent help", "तुरुन्त सहयोग लिने"),
+]
+
+ENQUIRIES = {
+    "enquiry": ("General information", "सामान्य जानकारी"),
+    "feedback": ("Patient education feedback", "बिरामी शिक्षाबारे सुझाव"),
+    "topic": ("Suggest a topic", "विषय सुझाव"),
+    "correction": ("Report incorrect information", "गलत जानकारी सच्याउने अनुरोध"),
+    "access": ("Accessibility support", "प्रयोग गर्न सहयोग"),
+    "professional": ("Professional education", "पेसागत शिक्षा"),
+    "collaboration": ("Institutional collaboration", "संस्थागत सहकार्य"),
+    "technical": ("Technical problem", "प्राविधिक समस्या"),
+}
+
+PAGES.update(
+    {
+        "mission": (
+            "Vision and mission",
+            "दृष्टि र उद्देश्य",
+            "Health Without Barriers. HCAN works with communities to make health information easier to understand and use. DHEPE aims to help patients and families take part in conversations about their care.",
+            "अवरोधरहित स्वास्थ्य। स्वास्थ्य जानकारी बुझ्न र व्यवहारमा उतार्न सजिलो होस् भनेर एचसीएएन समुदायसँग काम गर्छ। बिरामी र परिवारलाई आफ्नै हेरचाहबारे छलफलमा सहभागी गराउनु डीएचईपीईको उद्देश्य हो।",
+        ),
+        "approach": (
+            "Our approach",
+            "हाम्रो कार्यविधि",
+            "Questions often arise after a visit. A patient and a health worker can write down what they agreed, involve a caregiver with permission and decide what to discuss at follow-up. A printed copy can be useful where internet access is limited.",
+            "जाँचपछि पनि प्रश्न उठ्न सक्छन्। बिरामी र स्वास्थ्यकर्मीले सहमति भएका कुरा टिपेर बिरामीको अनुमतिमा हेरचाहकर्तालाई सहभागी गराउन सक्छन्। अर्को भेटमा के सोध्ने भनेर तय गर्नुहोस्। इन्टरनेट सीमित भएको ठाउँमा कागजी प्रति उपयोगी हुन सक्छ।",
+        ),
+        "methodology": (
+            "How to use teach-back",
+            "बुझेको कुरा दोहोर्‍याउने अभ्यास",
+            "Start with one question in the person’s preferred language. Explain one point and demonstrate a task if appropriate. Invite the person to describe or show it in their own way. If anything is unclear, try another explanation together. Agree on the next step.",
+            "व्यक्तिले रोजेको भाषामा एउटा प्रश्नबाट सुरु गर्नुहोस्। एउटा कुरा बुझाउनुहोस् र मिल्छ भने गरेर देखाउनुहोस्। आफूले बुझेको कुरा आफ्नै शब्दमा भन्न वा गरेर देखाउन आग्रह गर्नुहोस्। स्पष्ट नभए अर्को तरिकाले बुझाउनुहोस्। त्यसपछि के गर्ने भनेर सहमति गर्नुहोस्।",
+        ),
+        "clinical-review": (
+            "Clinical review",
+            "चिकित्सकीय समीक्षा",
+            "An editor submits a draft with sources and a review date. A different clinical reviewer assesses it and records a decision. An authorised programme administrator releases approved editions. English and Nepali editions are reviewed separately.",
+            "सम्पादकले स्रोत र समीक्षा मितिसहित मस्यौदा बुझाउँछन्। अर्का चिकित्सकीय समीक्षकले जाँचेर निर्णय लेख्छन्। अधिकारप्राप्त कार्यक्रम प्रशासकले स्वीकृत सामग्री प्रकाशित गर्छन्। नेपाली र अङ्ग्रेजी सामग्रीको छुट्टाछुट्टै समीक्षा हुन्छ।",
+        ),
+        "editorial-policy": (
+            "Editorial policy",
+            "सम्पादकीय नीति",
+            "Clinical material is versioned. A withdrawn edition or one that has reached its review date is unavailable online. Check the review date on printed copies. Report an error using the topic title, without including personal medical information.",
+            "स्वास्थ्य सामग्रीको संस्करण राखिन्छ। फिर्ता लिएको वा समीक्षा मिति पुगेको सामग्री अनलाइन देखिँदैन। छापिएको प्रतिमा समीक्षा मिति हेर्नुहोस्। गल्ती भेटिएमा व्यक्तिगत स्वास्थ्य विवरण नलेखी विषयको शीर्षकसहित जानकारी दिनुहोस्।",
+        ),
+    }
+)

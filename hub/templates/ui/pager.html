@@ -1,0 +1,4 @@
+{% load ui %}{% if results.paginator.num_pages > 1 %}<div class="bar" role="navigation" aria-label="{% t 'Page navigation' 'पृष्ठ छान्नुहोस्' %}">
+{% if results.has_previous %}<a href="{% querystring page=results.previous_page_number %}">← {% t 'Previous' 'अघिल्लो' %}</a>{% endif %}
+<span aria-current="page">{{ results.number }} / {{ results.paginator.num_pages }}</span>
+{% if results.has_next %}<a href="{% querystring page=results.next_page_number %}">{% t 'Next' 'अर्को' %} →</a>{% endif %}</div>{% endif %}

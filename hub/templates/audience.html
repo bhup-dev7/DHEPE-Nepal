@@ -1,0 +1,29 @@
+{% load ui %}
+<p class="lead">{% if lang == 'ne' %}{% if area == 'patients' %}भेटको तयारी गर्नुहोस् र घर फर्कंदा वा पुनः जाँचमा सोध्ने कुरा लेख्नुहोस्।{% elif area == 'caregivers' %}उहाँको सहमतिमा काम बाँड्नुहोस् र स्वास्थ्यकर्मीसँग सिक्नुपर्ने कुरा लेख्नुहोस्।{% elif area == 'institutions' %}स्थानीय सामग्री, सेवा विवरण र सुपरिवेक्षणमा सिकाइबारे छलफल गर्न सम्पर्क गर्नुहोस्।{% else %}परामर्श र अभ्यासका लागि शैक्षिक सामग्री। यी उपचार प्रोटोकल होइनन्।{% endif %}{% else %}{% if area == 'patients' %}Prepare questions for your visit, plan for leaving hospital or organise your next follow-up.{% elif area == 'caregivers' %}With the person’s permission, share tasks and record questions to practise with the care team.{% elif area == 'institutions' %}Contact HCAN to discuss local education materials, service verification and supervised practice sessions.{% else %}Use these teaching tools to practise counselling and discharge conversations. Follow your institution’s clinical protocols for care decisions.{% endif %}{% endif %}</p>
+{% if area == "patients" %}
+<div class="layout"><div><h2>{% t 'Before, during and after a visit' 'भेटअघि, भेटमा र भेटपछि' %}</h2>
+<div class="sheets"><a href="{{ base }}conditions/">{% t 'Understand a new diagnosis' 'भर्खरै पत्ता लागेको रोगबारे बुझ्नुहोस्' %} →</a>
+<a href="{{ base }}tools/visit/">{{ tools.visit }} →</a><a href="{{ base }}tools/discharge/">{{ tools.discharge }} →</a><a href="{{ base }}tools/care/">{{ tools.care }} →</a></div>
+<a class="urgent" href="{{ base }}urgent-help/">{% t 'When you need urgent help' 'तुरुन्त सहयोग चाहिएमा' %} →</a></div>
+{% include 'ui/audience_art.html' %}</div>
+{% elif area == "caregivers" %}
+<div class="layout">{% include 'ui/audience_art.html' %}<div class="band">
+<h2>{% t 'Make a plan together' 'सँगै योजना बनाउनुहोस्' %}</h2>
+<p>{% t 'Ask what help the person wants. Who could share everyday tasks? Who can go along to the next visit if you need rest?' 'उहाँलाई कस्तो सहयोग चाहिन्छ भनेर सोध्नुहोस्। दैनिक काम कसले बाँड्न सक्छ? तपाईंलाई आराम चाहिँदा अर्को भेटमा को साथ जान सक्छ?' %}</p>
+{% include 'worksheets.html' with sheets=worksheets %}<a class="urgent" href="{{ base }}urgent-help/">{% t 'Urgent help' 'तुरुन्त सहयोग' %} →</a></div></div>
+{% elif area == "health-workers" %}
+<div class="band"><h2>{% t 'Practise a counselling conversation' 'परामर्शको अभ्यास गर्नुहोस्' %}</h2>
+<div class="actions">{% for k,v in worksheets.items %}<a href="{{ base }}tools/{{ k }}/">{{ v }} →</a>{% endfor %}</div></div>
+<h2>{% t 'Teaching materials' 'सिकाउने सामग्री' %}</h2>
+<div class="actions">{% for k,v in formats.items %}{% if k == 'professional' or k == 'handout' or k == 'video' or k == 'graphic' %}<a class="btn secondary" href="{{ base }}library/?kind={{ k }}&amp;view=list">{{ v }}</a>{% endif %}{% endfor %}</div>
+{% if photo %}{% include "ui/picture.html" with pic=photo.0 %}{% endif %}
+{% else %}
+<div class="layout"><div><h2>{% t 'Work with DHEPE Nepal' 'डीएचईपीई नेपालसँग सहकार्य' %}</h2>
+<p>{% t 'Hospitals, municipalities, universities and health organisations can discuss local priorities, supervised teaching practice and ways to support patients after discharge.' 'अस्पताल, स्थानीय तह, विश्वविद्यालय र स्वास्थ्य संस्थाले स्थानीय आवश्यकता, सुपरिवेक्षणमा गरिने शिक्षण अभ्यास र घर फर्केपछि बिरामीलाई कसरी सघाउने भन्नेबारे छलफल गर्न सक्छन्।' %}</p>
+<a href="{{ base }}contact/?type=collaboration" class="btn">{% t 'Discuss collaboration' 'सहकार्यबारे कुरा गरौँ' %} →</a>
+{% include 'worksheets.html' with sheets=worksheets %}</div>{% include 'ui/audience_art.html' %}</div>
+{% endif %}
+{% include "ui/collection.html" %}{% include "ui/stories.html" %}
+<div class="bar"><h2>{% t 'Learning resources' 'सिकाइ सामग्री' %}</h2><a href="{{ base }}library/?audience={{ area }}">{% t 'Open library' 'पुस्तकालय खोल्नुहोस्' %} →</a></div>
+{% if results %}{% include 'cards.html' with items=results %}{% else %}<div class="actions"><a href="{{ base }}library/#print">{% t 'Printable worksheets' 'छाप्न मिल्ने फाराम' %} →</a><a href="{{ base }}facilities/">{% t 'Facility directory' 'स्वास्थ्य संस्था सूची' %} →</a></div>{% endif %}
+{% if area == 'institutions' %}{% include 'visit_prompts.html' %}{% endif %}

@@ -1,82 +1,38 @@
 {% load ui %}
-{% if copy %}
+{% if study %}{% include 'study.html' %}
+{% elif copy %}
+{% if area == "accessibility" %}<button data-open="preferences" class="requires-js">{% t "Reading preferences and saved links" "पढ्ने सुविधा र सुरक्षित लिङ्क" %}</button>{% endif %}
+{% if area == "privacy" %}<p class="band">{% t "If you choose to save links or enable reading history, page titles and links stay in this browser. Clear them on shared devices. Low-data mode uses a preference cookie. Worksheet answers are not stored." "लिङ्क वा पढाइको इतिहास राख्न रोज्नुभयो भने शीर्षक र लिङ्क यही ब्राउजरमा रहन्छन्। साझा उपकरणमा तिनलाई हटाउनुहोस्। कम डाटा विकल्पले कुकी प्रयोग गर्छ। अभ्यास फारामका उत्तर सुरक्षित गरिँदैनन्।" %}</p>{% endif %}
 {% if area == "about" or area == "about-hcan" %}<div class="split"><div>{% endif %}
-{% if area == 'about-hcan' %}<img width="130" alt="HCAN" src="/static/hcan.webp">{% endif %}
+{% if area == 'about-hcan' %}<img width="130" height="130" alt="HCAN" src="/static/hcan.webp">{% endif %}
 <p class="lead">{{ copy }}</p>
 {% if area == 'about' or area == 'about-hcan' %}<p>SWASTHYA SEWA SANG NEPAL<br>Sanobharyang, Kathmandu, Nepal<br>{% t 'Programme lead' 'कार्यक्रम प्रमुख' %} · Dr. Prajwal Bhandari, MBBS<br><a href="https://www.hcanepal.org.np">www.hcanepal.org.np</a></p>{% endif %}
 {% if area != 'urgent-help' %}<a href="{{ base }}contact/">{% t 'Contact HCAN' 'सम्पर्क गर्नुहोस्' %} →</a>{% endif %}
-{% if area == "about" or area == "about-hcan" %}</div>{% include 'family.html' %}</div>{% include 'visit_prompts.html' %}{% endif %}
-{% elif area == 'tools' %}
-<p>{% t 'Print this blank worksheet or save as PDF. Fill it in privately with your care team. It does not replace your care plan.' 'खाली फाराम छाप्नुहोस् वा पीडीएफमा राख्नुहोस्। उपचार टोलीसँग निजी रूपमा भर्नुहोस्। यसले उपचार योजनाको स्थान लिँदैन।' %}</p>
-<a href="?download=text{% if topic %}&amp;condition={{ topic }}{% endif %}" download>{% t 'Download blank worksheet' 'खाली फाराम डाउनलोड गर्नुहोस्' %}</a> <button data-print>{% t 'Print or save PDF' 'छाप्नुहोस् वा पीडीएफमा राख्नुहोस्' %}</button>
-<p class="private-note">{% t 'Your answers stay on this page. Print a copy before you leave.' 'तपाईंले लेखेको कुरा यही पृष्ठमा मात्र रहन्छ। पृष्ठ बन्द गर्नुअघि प्रति छाप्नुहोस्।' %}</p>
-{% for prompt in prompts %}<label class="write">{{ prompt }}<textarea autocomplete="off" rows="2"></textarea></label>{% endfor %}
+{% if area == "about" or area == "about-hcan" %}</div>{% if field_photo %}{% include 'ui/field.html' with pic=field_photo.0 %}{% else %}{% include 'family.html' %}{% endif %}</div>{% include 'visit_prompts.html' %}{% endif %}
+{% include "ui/organisation.html" %}
+{% elif area == 'tools' %}{% include "sheet.html" %}
 {% elif area == 'contact' %}
 <p>{% t 'Sanobharyang, Kathmandu, Nepal' 'सानोभर्‍याङ, काठमाडौं, नेपाल' %} · <a href="mailto:{{ setting.contact|default:'info@hcan.org.np' }}">{{ setting.contact|default:'info@hcan.org.np' }}</a></p>
 {% if request.GET.sent %}<p role="status">{% t 'Your message was received.' 'तपाईंको सन्देश प्राप्त भयो।' %}</p>{% else %}
-<p class="warning">{% t 'Do not include medical records or personal health details. For emergencies, seek local emergency care immediately.' 'व्यक्तिगत स्वास्थ्य विवरण नपठाउनुहोस्। आकस्मिक अवस्थामा तुरुन्त स्थानीय आकस्मिक सेवा लिनुहोस्।' %}</p>
-<form method="post" class="contact">{% csrf_token %}{{ form.non_field_errors }}
+<p class="warning">{% t "This inbox is not monitored for emergencies." "यो सन्देश सेवा आकस्मिक सहायताका लागि होइन।" %} {% t 'Do not include medical records or personal health details. For emergencies, seek local emergency care immediately.' 'व्यक्तिगत स्वास्थ्य विवरण नपठाउनुहोस्। आकस्मिक अवस्थामा तुरुन्त स्थानीय आकस्मिक सेवा लिनुहोस्।' %}</p>
+<form method="post" class="contact">{% csrf_token %}<input type="hidden" name="website" value="">{% if form.errors %}<div class="warning" role="alert" tabindex="-1">{% t "Check the highlighted fields." "चिन्ह लगाइएका विवरण जाँच्नुहोस्।" %}{{ form.non_field_errors }}{% for field in form %}{% if field.errors %}<a href="#{{ field.id_for_label }}">{{ field.errors.0 }}</a>{% endif %}{% endfor %}</div>{% endif %}
 {% for field in form %}
 <label for="{{ field.id_for_label }}">{% if lang == 'ne' %}{% cycle 'प्रकार' 'विषय (ऐच्छिक)' 'जवाफका लागि इमेल (ऐच्छिक)' 'सन्देश' 'यो सन्देश राख्न र हेर्न एचसीएएनलाई सहमति दिन्छु।' %}{% else %}{% cycle 'Type' 'Topic (optional)' 'Reply email (optional)' 'Message' 'I consent to HCAN storing and reviewing this message.' %}{% endif %}</label>{{ field }}{{ field.errors }}
 {% endfor %}<a href="{{ base }}privacy/">{{ pages.privacy }}</a><button>{% t 'Send message' 'सन्देश पठाउनुहोस्' %}</button></form>{% endif %}
 {% elif program %}
 <strong class="status">{% status_label program %}</strong><p class="lead">{{ program.objective }}</p><div class="programme-copy">
+{% if program.background %}<p>{{ program.background }}</p>{% endif %}<p>{{ program.location }} {{ program.timeline }}</p>{{ program.approach|linebreaks }}{% if program.achievements and program.evidence %}<p>{{ program.achievements }} <a href="{{ program.evidence }}">{% t "Source" "स्रोत" %}</a></p>{% endif %}
 <h2>{% t 'Who it is for' 'कसका लागि' %}</h2><p>{{ program.beneficiaries }}</p>
 <h2>{% t 'How it works' 'कार्यविधि' %}</h2><p>{{ program.activities }}</p>
 {% for event in events %}<p>{{ event.date|date:"Y-m-d" }} · {{ event.title }} · {{ event.place }}</p>{% endfor %}
 <h2>{% t 'Participation' 'सहभागिता' %}</h2><p>{{ program.participation }}</p></div>
 <div class="quick"><a href="{{ base }}contact/?topic={{ key }}{% if key == 'patient-experience' %}&type=feedback{% endif %}">{% t 'Contact us' 'सम्पर्क' %} →</a>
 {% if key == 'family-health-action-plan' %}<a href="{{ base }}tools/family/">{{ tools.family }} →</a>{% elif key == 'patient-navigation' %}<a href="{{ base }}facilities/">{% t 'Facility directory' 'संस्था सूची' %} →</a>{% elif key == 'after-discharge' %}<a href="{{ base }}tools/discharge/">{{ tools.discharge }} →</a>{% else %}<a href="{{ base }}library/">{% t 'Health library' 'पुस्तकालय' %} →</a>{% endif %}</div>
-{% elif area == 'programmes' %}{% include "programmes.html" %}
-{% elif area == 'facilities' %}
-<form class="filters"><label>{% t 'Name, province, type or service' 'नाम, प्रदेश, प्रकार वा सेवा' %}<input name="q" value="{{ q }}"></label>
-<label>{% t 'District' 'जिल्ला' %}<select name="district"><option value="">{% t 'All' 'सबै' %}</option>{% for d in districts %}<option {% if request.GET.district == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
-<button>{% t 'Search' 'खोज्नुहोस्' %}</button></form>
-{% for f in facilities %}<h2>{{ f.name }}</h2><b>{{ f.facility_type }} · {% t 'Verified' 'प्रमाणित' %} · {{ f.updated|date:"Y-m-d" }}</b><p>{{ f.address }}, {{ f.district }}, {{ f.province }}<br>{{ f.services }}<br>{{ f.hours }} {{ f.phone }} {% if f.website %}<a href="{{ f.website }}">{{ f.website }}</a>{% endif %}</p>
-{% empty %}<p class="notice">{% t 'No verified facilities found for this selection.' 'यस छनोटमा प्रमाणित संस्था भेटिएन।' %}</p>{% endfor %}
-{% elif area == 'conditions' and not key %}{% include 'conditions.html' %}
-{% elif key %}
-{% if item %}
-<p class="lead">{{ item.summary }}</p>
-{% if item.kind == 'video' %}<video controls preload="none" src="/files/{{ item.pk }}/?play"></video>{% elif item.kind == 'audio' %}<audio controls preload="none" src="/files/{{ item.pk }}/?play"></audio>{% elif item.kind == 'graphic' %}<img alt="{{ item.summary }}" src="/files/{{ item.pk }}/?play">{% endif %}
-<div class="quick">{% if item.file %}<a href="/files/{{ item.pk }}/" download>{% t 'Download' 'डाउनलोड' %} ({{ item.file.size|filesizeformat }})</a>{% endif %}<button data-print>{% t 'Print or save PDF' 'छाप्नुहोस् वा पीडीएफमा राख्नुहोस्' %}</button></div>
-<div class="quick">{% for k,label,body in sections %}<a href="#{{ k }}">{{ label }}</a>{% endfor %}</div>
-{% for k,label,body in sections %}<h2 id="{{ k }}">{{ label }}</h2>{{ body|linebreaks }}{% endfor %}
-<h2>{% t 'References and further reading' 'स्रोत र थप अध्ययन' %}</h2>{{ item.sources|linebreaks }}
-<p>{% t 'Clinical reviewer' 'चिकित्सकीय समीक्षक' %} · {{ item.reviewer_name }}<br>{% t 'Reviewed' 'समीक्षा' %} {{ item.reviewed|date:"Y-m-d" }} · {% t 'Published' 'प्रकाशित' %} {{ item.published|date:"Y-m-d" }} · {% t 'Next review' 'अर्को समीक्षा' %} {{ item.review_due|date:"Y-m-d" }} · v{{ item.version }}</p>
-{% else %}<p class="notice">{% t 'Clinically reviewed information is not yet available in this language.' 'यस भाषामा चिकित्सकीय समीक्षा भएको जानकारी अहिले उपलब्ध छैन।' %}</p>{% endif %}
-{% if subject %}
-<section class="consult split">
-<div><div class="kicker">{% t 'At your next visit' 'अर्को भेटमा' %}</div>
-<h2>{% t 'A question to ask your health worker' 'स्वास्थ्यकर्मीलाई सोध्न सकिने प्रश्न' %}</h2>
-<blockquote>“{{ subject.question }}”</blockquote>
-<a class="btn" href="{{ base }}tools/visit/?condition={{ key }}">{{ tools.visit }} →</a></div>
-<div><h2>{% t 'For you and your family' 'तपाईं र परिवारका लागि' %}</h2>
-<div class="sheets">
-<a href="{{ base }}tools/family/">{{ tools.family }} <i>→</i></a>
-<a href="{{ base }}tools/care/">{{ tools.care }} <i>→</i></a>
-<a href="{{ base }}library/?condition={{ key }}">{% t 'Browse related materials' 'सम्बन्धित सामग्री खोज्नुहोस्' %} <i>→</i></a>
-</div></div></section>
-{% include 'visit_prompts.html' %}
-{% endif %}
-{% if related %}<h2>{% t 'Related resources' 'सम्बन्धित सामग्री' %}</h2>{% include 'cards.html' with items=related %}{% endif %}
-<div class="quick"><a href="{{ base }}contact/?type=feedback&topic={{ key }}">{% t 'Give feedback' 'सुझाव दिनुहोस्' %} →</a>
-<a href="{{ base }}conditions/">{% t 'All health conditions' 'सबै स्वास्थ्य समस्या' %} →</a></div>
-{% elif worksheets %}<div class='split'><div>
-<p class="lead">{% if lang == 'ne' %}{% if area == 'patients' %}भेटको तयारी गर्नुहोस् र घर फर्कंदा वा पुनः जाँचमा सोध्ने कुरा लेख्नुहोस्।{% elif area == 'caregivers' %}उहाँको सहमतिमा काम बाँड्नुहोस् र स्वास्थ्यकर्मीसँग सिक्नुपर्ने कुरा लेख्नुहोस्।{% elif area == 'institutions' %}स्थानीय सामग्री, सेवा विवरण र सुपरिवेक्षणमा सिकाइबारे छलफल गर्न सम्पर्क गर्नुहोस्।{% else %}परामर्श र अभ्यासका लागि शैक्षिक सामग्री। यी उपचार प्रोटोकल होइनन्।{% endif %}{% else %}{% if area == 'patients' %}Prepare questions for your visit, plan for leaving hospital or organise your next follow-up.{% elif area == 'caregivers' %}With the person’s permission, share tasks and record questions to practise with the care team.{% elif area == 'institutions' %}Contact HCAN to discuss local education materials, service verification and supervised practice sessions.{% else %}Use these teaching tools to practise counselling and discharge conversations. Follow your institution’s clinical protocols for care decisions.{% endif %}{% endif %}</p>
-{% include 'worksheets.html' with sheets=worksheets %}
-<div class="quick"><a href="{{ base }}conditions/">{% t 'Health conditions' 'स्वास्थ्य समस्या' %} →</a><a href="{{ base }}facilities/">{% t 'Facilities' 'स्वास्थ्य संस्था' %} →</a><a href="{{ base }}library/?audience={{ area }}">{% t 'Library' 'पुस्तकालय' %} →</a></div>
-</div>{% include 'family.html' %}</div>{% include 'visit_prompts.html' %}{% if results %}{% include 'cards.html' with items=results %}{% endif %}
-{% else %}
-<form class="filters"><label>{% t 'Topic or keyword' 'विषय वा शब्द' %}<input name="q" value="{{ q }}"></label>
-{% if area == 'library' %}
-<label>{% t 'Condition' 'स्वास्थ्य समस्या' %}<select name="condition"><option value="">{% t 'All' 'सबै' %}</option>{% for k,v in conditions.items %}<option value="{{ k }}" {% if k == request.GET.condition %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
-<label>{% t 'Format' 'ढाँचा' %}<select name="kind"><option value="">{% t 'All' 'सबै' %}</option>{% for k,v in formats.items %}<option value="{{ k }}" {% if k == request.GET.kind %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
-<label>{% t 'Audience' 'लक्षित समूह' %}<select name="audience"><option value="">{% t 'All' 'सबै' %}</option>{% for k,v in audiences.items %}<option value="{{ k }}" {% if k == request.GET.audience %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
-<label>{% t 'Language' 'भाषा' %}<select name="language"><option value="en">English</option><option value="ne" {% if selected == 'ne' %}selected{% endif %}>नेपाली</option></select></label>
-<label>{% t 'Published since' 'प्रकाशन सुरु मिति' %}<input type="date" name="since" value="{{ request.GET.since }}"></label>
-{% endif %}<button>{% t 'Search' 'खोज्नुहोस्' %}</button><a href="{{ request.path }}">{% t 'Clear' 'हटाउनुहोस्' %}</a></form>
-<div class="rows">{% for k,v in matches %}<a href="{{ base }}{{ k }}/">{{ v }} →</a>{% endfor %}{% for p in found %}<a href="{{ base }}programmes/{{ p.slug }}/">{{ p.title }} →</a>{% endfor %}</div>
-{% include 'cards.html' with items=results %}
-{% if area == 'library' %}<h2>{% t 'Printable worksheets' 'छाप्न मिल्ने फाराम' %}</h2>{% include 'worksheets.html' with sheets=tools %}{% endif %}
-{% endif %}
+{% if photos %}{% include "gallery.html" %}{% endif %}{% include "community.html" %}
+{% elif area == "programmes" or area == "news" or area == "events" %}{% if field_photo %}<div class="field-feature">{% include 'ui/field.html' with pic=field_photo.0 %}</div>{% endif %}{% include "community.html" %}
+{% elif area == "facilities" %}{% include "facilities.html" %}
+{% elif area == 'conditions' and not key %}{% include 'directory.html' %}
+{% elif key %}{% include 'learning.html' %}
+{% elif worksheets %}{% include "audience.html" %}
+{% elif area == "gallery" %}{% include "gallery.html" %}{% elif area == "library" or area == "videos" %}{% include "library.html" %}
+{% elif area == 'search' %}{% include 'search.html' %}{% endif %}

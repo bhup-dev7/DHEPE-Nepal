@@ -1,0 +1,21 @@
+{% load ui %}
+<nav id="nav" aria-label="{% t 'Main' 'मुख्य' %}">
+<a class="home-link" href="{{ base }}">{% t 'Home' 'गृहपृष्ठ' %}</a>
+<details><summary>{% t 'Health conditions' 'स्वास्थ्य समस्या' %}</summary>
+<div class="mega">
+<div><a class="all" href="{{ base }}conditions/">{% t 'All health conditions' 'सबै स्वास्थ्य समस्या' %} →</a><p>{% t 'Choose a topic and prepare questions for a visit.' 'आफ्नो विषय छानी भेटमा सोध्ने प्रश्न तयार गर्नुहोस्।' %}</p></div>
+<div class="mega-grid">{% for k,v in subjects.items %}<a href="{{ base }}conditions/{{ k }}/"><svg class="organ" aria-hidden="true"><use href="/static/subjects.svg#{{ k }}"/></svg>{{ v.short }}</a>{% endfor %}</div>
+{% if menu_photo %}{% include 'ui/picture.html' with pic=menu_photo.0 %}{% else %}<a href="{{ base }}tools/visit/">{{ tools.visit }} →</a>{% endif %}</div></details>
+<details><summary>{% t 'Patients & families' 'बिरामी र परिवार' %}</summary>
+<div class="mega"><div><a href="{{ base }}patients/">{{ audiences.patients }} →</a><a href="{{ base }}caregivers/">{{ audiences.caregivers }} →</a></div>
+<div class="mega-grid">{% for k,v in tools.items %}<a href="{{ base }}tools/{{ k }}/">{{ v }}</a>{% endfor %}</div><a href="{{ base }}facilities/">{% t 'Find a facility' 'स्वास्थ्य संस्था खोज्नुहोस्' %} →</a></div></details>
+<a href="{{ base }}health-workers/">{% t 'Health workers' 'स्वास्थ्यकर्मी' %}</a>
+<details><summary>{% t 'Resources' 'सामग्री' %}</summary>
+<div class="mega"><a href="{{ base }}library/">{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %} →</a><div class="mega-grid">
+<a href="{{ base }}gallery/">{% t "Photo gallery" "तस्बिर" %}</a><a href="{{ base }}videos/">{{ formats.video }}</a><a href="{{ base }}library/?kind=graphic">{{ formats.graphic }}</a><a href="{{ base }}library/#print">{% t 'Worksheets' 'अभ्यास फाराम' %}</a><a href="{{ base }}library/?kind=professional">{{ formats.professional }}</a></div>
+{% if recommendation %}<a href="{{ base }}library/{{ recommendation.slug }}/">{{ recommendation.title }} →</a>{% else %}<a href="{{ base }}tools/teach/">{{ tools.teach }} →</a>{% endif %}</div></details>
+<details><summary>{% t 'Programmes' 'कार्यक्रम' %}</summary>
+<div class="mega"><a href="{{ base }}programmes/">{% t 'All programmes' 'सबै कार्यक्रम' %} →</a><div class="mega-grid"><a href="{{ base }}news/">{% t "News and stories" "समाचार र अनुभव" %}</a><a href="{{ base }}events/">{% t "Events" "कार्यक्रम तालिका" %}</a>{% for program in programs %}<a href="{{ base }}programmes/{{ program.slug }}/">{{ program.title }}</a>{% endfor %}</div><a href="{{ base }}institutions/">{{ audiences.institutions }} →</a></div></details>
+<details><summary>{% t 'About' 'परिचय' %}</summary>
+<div class="mega"><a href="{{ base }}about/">{{ pages.about }} →</a><div class="mega-grid"><a href="{{ base }}about-hcan/">{% t 'About HCAN' 'एचसीएएनबारे' %}</a><a href="{{ base }}institutions/">{{ audiences.institutions }}</a><a href="{{ base }}contact/">{% t 'Contact' 'सम्पर्क' %}</a></div></div></details>
+</nav>

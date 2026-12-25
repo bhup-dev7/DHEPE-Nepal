@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.models import LogEntry
 from django.core.exceptions import PermissionDenied
@@ -15,18 +16,21 @@ from .models import (
     Facility,
     LearningBlock,
     Message,
+    Photograph,
     Programme,
     Review,
     Setting,
+    Update,
 )
 
 admin.site.site_header = "DHEPE Nepal · Staff"
 admin.site.index_title = "Overview"
-admin.site.register([Event, Setting])
+admin.site.register(Setting)
 
 
 @admin.register(Programme)
 class ProgrammeAdmin(admin.ModelAdmin):
+    search_fields = ("title", "slug")
     list_display = ("title", "language", "status")
     list_filter = ("language", "status")
 
@@ -111,6 +115,17 @@ def transition(user, pk, action):
         or not user.groups.filter(name="Clinical Reviewer").exists()
     ):
         raise PermissionDenied
+    if action in ("approve", "publish") and obj.kind in (
+        "illustrated",
+        "outreach",
+        "fiction",
+    ):
+        from .book import release_ready
+
+        if not release_ready(obj):
+            raise PermissionDenied(
+                "Check public artwork, permissions, accessible text and reading test evidence before approval."
+            )
     if action in ("approve", "publish") and obj.condition == "copd":
         if obj.layout == "leaflet" and list(
             obj.blocks.filter(kind="panel").values_list("position", flat=True)
@@ -170,8 +185,24 @@ def action_for(key):
     return admin.action(description=description)(run)
 
 
+class EditionForm(forms.ModelForm):
+    class Meta:
+        model = Edition
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        from .reader_form import ReadingField
+
+        super().__init__(*args, **kwargs)
+        if "reading" in self.fields:
+            field = ReadingField()
+            field.initial_index = self.instance.reading or {}
+            self.fields["reading"] = field
+
+
 @admin.register(Edition)
 class Library(admin.ModelAdmin):
+    form = EditionForm
     list_display = (
         "title",
         "kind",
@@ -230,6 +261,8 @@ class Library(admin.ModelAdmin):
             blocks = list(prior.blocks.all())
             previous = prior.pk
             prior.pk = None
+            prior.reader_verified = False
+            prior.release_checks = ""
             prior.version = versions.aggregate(Max("version"))["version__max"] + 1
             prior.state = "draft"
             prior.review_due = timezone.localdate() + timedelta(days=180)
@@ -254,6 +287,13 @@ class Library(admin.ModelAdmin):
 
     @admin.display(description="Review preview")
     def preview_link(self, obj):
+        if obj.kind in ("illustrated", "outreach", "fiction"):
+            return format_html(
+                '<a href="/review/site/{}/library/{}/?revision={}">Preview</a>',
+                obj.language,
+                obj.slug,
+                obj.pk,
+            )
         if obj.condition == "copd":
             return format_html(
                 '<a href="{}">Preview</a>',
@@ -278,11 +318,34 @@ class Library(admin.ModelAdmin):
                 },
             ),
             (
+                "Illustrated guides and stories",
+                {
+                    "classes": ("collapse",),
+                    "fields": (
+                        "second_condition",
+                        "reading",
+                        "release_checks",
+                        "reader_verified",
+                    ),
+                },
+            ),
+            (
                 "Clinical sections",
                 {
                     "classes": ("collapse",),
                     "fields": (
                         "symptoms",
+                        "causes",
+                        "risks",
+                        "prevention",
+                        "diagnosis",
+                        "investigations",
+                        "treatment",
+                        "medicines",
+                        "nutrition",
+                        "activity",
+                        "monitoring",
+                        "complications",
                         "daily",
                         "discharge",
                         "followup",
@@ -399,6 +462,29 @@ class Library(admin.ModelAdmin):
                 )["version__max"]
                 or 0
             ) + 1
+        if change and any(
+            f in form.changed_data
+            for f in (
+                "reading",
+                "overview",
+                "second_condition",
+                "condition",
+                "kind",
+                "rights",
+            )
+        ):
+            obj.reader_verified = False
+            obj.release_checks = ""
+        if (
+            obj.kind in ("illustrated", "outreach")
+            and obj.file
+            and not obj.file._committed
+        ):
+            from .book import index_document
+
+            obj.reading = index_document(obj.file, obj.kind)
+            obj.reader_verified = False
+            obj.release_checks = ""
         obj.editor = request.user
         obj.save()
         Review.objects.create(edition=obj, actor=request.user, action="edited")
@@ -426,3 +512,77 @@ class Blocks(admin.StackedInline):
 
 
 Library.inlines = [Blocks]
+
+
+@admin.register(Photograph)
+class GalleryAdmin(admin.ModelAdmin):
+    list_display = (
+        "thumbnail",
+        "title",
+        "placement",
+        "position",
+        "consent",
+        "permission",
+        "approved",
+        "archived",
+        "starts",
+        "expires",
+    )
+    list_filter = (
+        "placement",
+        "topic",
+        "consent",
+        "approved",
+        "permission",
+        "archived",
+        "category",
+        "in_gallery",
+    )
+    search_fields = ("title", "title_ne", "credit", "location")
+    readonly_fields = ("thumbnail",)
+    actions = ("archive",)
+
+    @admin.action(
+        description="Archive and unpublish photographs", permissions=["change"]
+    )
+    def archive(self, request, queryset):
+        queryset.update(archived=True, approved=False)
+
+    def thumbnail(self, obj):
+        if obj and obj.pk:
+            return format_html(
+                '<img width="120" src="/photos/{}/200.webp?preview=1" alt="{}">',
+                obj.pk,
+                obj.alt,
+            )
+        return "Save the private draft to preview."
+
+
+@admin.register(Update)
+class NewsAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "category",
+        "language",
+        "status",
+        "starts",
+        "expires",
+        "featured",
+    )
+    search_fields = ("title", "slug", "summary")
+    list_filter = ("status", "language", "category", "featured")
+    autocomplete_fields = ("picture", "programme")
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "programme",
+        "date",
+        "place",
+        "confirmed",
+        "registration_verified",
+    )
+    list_filter = ("confirmed", "online", "date")
+    search_fields = ("title", "place")

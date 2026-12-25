@@ -1,0 +1,3 @@
+{% load ui %}<dialog id="viewer" aria-label="{% t 'Image viewer' 'तस्बिर हेर्नुहोस्' %}">
+<div class="bar"><button data-close>{% t 'Close' 'बन्द गर्नुहोस्' %} ×</button><div class="actions"><button data-full>{% t "Full screen" "पूरा स्क्रिन" %}</button><button data-delta="-1" aria-label="{% t 'Previous image' 'अघिल्लो तस्बिर' %}">←</button><button data-delta="1" aria-label="{% t 'Next image' 'अर्को तस्बिर' %}">→</button></div></div>
+<figure><span class="view-target"></span><figcaption aria-live="polite"></figcaption></figure></dialog>

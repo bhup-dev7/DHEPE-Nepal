@@ -1,0 +1,12 @@
+{% load ui %}
+<div class="screen read-actions" data-reading>
+<progress max="100" value="0" aria-label="{% t 'Reading progress' 'पढाइको प्रगति' %}"></progress>
+<div class="actions">
+<button class="secondary" data-print>{% t 'Print' 'छाप्नुहोस्' %}</button>
+{% if not review_mode %}
+<button data-save class="secondary" hidden>{% t "Save" "राख्नुहोस्" %}</button><button data-open="preferences" class="secondary requires-js">{% t "Reading options" "पढ्ने सुविधा" %}</button>
+<button data-copy class="secondary">{% t 'Copy link' 'लिङ्क कपी गर्नुहोस्' %}</button>
+<button data-share hidden class="secondary">{% t 'Share' 'बाँड्नुहोस्' %}</button>
+{% endif %}<span aria-live="polite"></span>
+{% if subject and not copd %}<a class="urgent" href="{{ base }}urgent-help/">{% t 'Urgent help' 'तुरुन्त सहयोग' %} →</a>{% endif %}
+</div></div>

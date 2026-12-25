@@ -1,0 +1,7 @@
+# DHEPE design system
+
+site.css supplies the original base, system.css defines reusable tokens and components and copd.css owns educational print layouts. Use the 12-track .layout inside a .wrap with responsive gutters. Limit articles to .prose. Use .bar for heading and controls, .actions for wrapping links, .btn and .secondary for the two emphasis levels. .tag shows a format and .status describes a record. Prefer standard details/summary, dialog and GET forms. Use ui/empty and ui/pager with server results. Pair graphics with an accessible label. Maintain 44px action heights. Avoid coupling size to English character counts.
+
+Use deep navy headings, teal links, green confirmed states and red safety notices. The fine weave uses the existing Dhaka motif. Inter, Anek Devanagari headings and Noto body files load locally. The Anek 700 Devanagari subset comes from Fontsource with the SIL OFL in Anek-LICENSE.txt. Do not substitute decorative Latin type for Devanagari or render text in images.
+
+The editorial.css layer handles the header, home composition, tasks, audience illustrations, menus, search, library, reading controls, media viewer, footer and responsive adaptations. staff.css contains the administration treatment. A second brand lockup is reserved for standalone COPD printouts. On phones the footer uses native disclosure groups. A closed drawer never hides the language switch. The server keeps task links, conditions and search available without JavaScript.

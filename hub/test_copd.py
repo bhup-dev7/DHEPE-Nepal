@@ -1,4 +1,5 @@
 import tempfile
+from contextlib import closing
 from datetime import timedelta
 from io import BytesIO, StringIO
 
@@ -172,9 +173,11 @@ class TeachingTests(TestCase):
         self.assertEqual(
             Client().get(f"/copd-media/{obj.pk}/picture/").status_code, 404
         )
-        self.assertEqual(
-            self.client.get(f"/copd-media/{obj.pk}/picture/?preview=1").status_code, 200
-        )
+        with closing(
+            self.client.get(f"/copd-media/{obj.pk}/picture/?preview=1")
+        ) as preview:
+            self.assertEqual(preview.status_code, 200)
+            self.assertTrue(b"".join(preview.streaming_content))
         self.assertNotContains(Client().get("/en/conditions/copd/"), "New title")
         for actor, action in [
             (self.author, "submit"),
@@ -246,9 +249,9 @@ class TeachingTests(TestCase):
         self.release(clip)
         self.assertContains(self.client.get("/ne/conditions/copd/"), clip.title)
         self.assertNotContains(self.client.get("/en/conditions/copd/"), clip.title)
-        self.assertEqual(
-            self.client.get(base + "subtitles/")["Content-Type"], "text/vtt"
-        )
+        with closing(self.client.get(base + "subtitles/")) as track:
+            self.assertEqual(track["Content-Type"], "text/vtt")
+            self.assertTrue(b"".join(track.streaming_content))
         part = self.client.get(base + "file/", HTTP_RANGE="bytes=4-7")
         self.assertEqual(part.status_code, 206)
         self.assertEqual(b"".join(part.streaming_content), b"ftyp")
@@ -370,7 +373,9 @@ class TeachingTests(TestCase):
             self.assertEqual(result.status_code, 302)
             saved = self.edition(data["slug"], "ne")
             self.release(saved)
-            self.assertEqual(Client().get(f"/files/{saved.pk}/").status_code, 200)
+            with closing(Client().get(f"/files/{saved.pk}/")) as download:
+                self.assertEqual(download.status_code, 200)
+                self.assertTrue(b"".join(download.streaming_content))
         page = Client().get("/ne/conditions/copd/")
         self.assertContains(page, "Teaching series")
         self.assertContains(page, "Test pdf")

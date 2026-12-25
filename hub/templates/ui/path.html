@@ -1,0 +1,6 @@
+{% load ui %}
+<section class="journey screen" id="journey">
+<h2>{% t 'Where would you like to start?' 'कहाँबाट सुरु गर्न चाहनुहुन्छ?' %}</h2>
+<div class="actions">{% for id,label in paths.items %}<a href="{% querystring journey=id %}#journey" {% if id == journey %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</div>
+<div class="actions next"><b>{% t 'Next step' 'अर्को कदम' %}</b><a href="{{ base }}tools/{{ activity }}/{% if activity == 'visit' %}?condition={{ key }}{% endif %}">{{ action_label }} →</a>{% if first_lesson %}<a href="{{ base }}library/{{ first_lesson.slug }}/">{{ first_lesson.title }} →</a>{% endif %}</div>
+</section>

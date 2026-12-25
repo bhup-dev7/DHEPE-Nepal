@@ -1,0 +1,30 @@
+{% load ui %}
+<div class="study-meta">
+<a href="{{ base }}library/?kind={{ study.kind }}&amp;language=all">← {% media_label study %}</a> ·
+{% if study.language == "ne" and lang == "en" %}Available in Nepali{% else %}{{ study.get_language_display }}{% endif %}
+{% if study.file|present %} · {{ study.file.size|filesizeformat }}{% endif %}
+{% if study.reviewed and study.state == "published" %} · {{ study.reviewer_name }} · {{ study.reviewed|date:"Y-m-d" }}{% endif %}
+{% if book_preview %}<a href="/admin/hub/edition/{{ study.pk }}/change/">{% t 'Review record' 'समीक्षा अभिलेख' %} →</a>{% endif %}
+</div>
+{% if study.kind == 'fiction' %}
+<article class="narrative">
+<div class="kicker">{% t 'Illustrative fictional story for health education.' 'स्वास्थ्य शिक्षाका लागि तयार गरिएको काल्पनिक कथा।' %}</div>
+<h2 lang="{{ study.language }}">{{ study.reading.character }}</h2>
+{% with s=study.reading %}
+<h3>{% t 'At first' 'सुरुमा' %}</h3><p lang="{{ study.language }}">{{ s.opening }}</p>
+<h3>{% t 'Care and treatment' 'उपचार र हेरचाह' %}</h3><p lang="{{ study.language }}">{{ s.visit }}</p>
+<h3>{% t 'What happened next' 'त्यसपछि के भयो?' %}</h3><p lang="{{ study.language }}">{{ s.learning }}</p>
+<p class="reminder" lang="{{ study.language }}">{{ s.reminder }}</p>
+<h3>{% t 'Questions to discuss' 'छलफलका लागि प्रश्नहरू' %}</h3>
+<p>{% t 'What stood out to you in this story? What would you like to ask a health worker?' 'यो कथामा तपाईंलाई कुन कुरा महत्त्वपूर्ण लाग्यो? यसबारे स्वास्थ्यकर्मीलाई के सोध्न चाहनुहुन्छ?' %}</p>
+{% endwith %}</article>
+{% else %}
+{% include 'ui/book.html' %}
+{% endif %}
+<div class="actions study-next">
+{% for k in related_keys %}<a href="{{ base }}conditions/{{ k }}/">{{ conditions|lookup:k }} →</a>{% endfor %}
+<a class="secondary" href="{{ base }}tools/visit/?condition={{ study.condition }}">{{ tools.visit }} →</a>
+<a href="{{ base }}tools/family/">{{ tools.family }} →</a>
+</div>
+{% include 'ui/collection.html' %}{% include 'ui/stories.html' %}
+{% if not guides and not stories %}<a class="trail" href="{{ base }}library/?language=all">{% t 'Related learning materials' 'सम्बन्धित सिकाइ सामग्री' %} →</a>{% endif %}

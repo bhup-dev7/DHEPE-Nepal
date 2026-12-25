@@ -1,12 +1,11 @@
 import hashlib
-from datetime import date
 
 from django import forms
 from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.cache import cache
 from django.db.models import Q
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_safe
@@ -15,15 +14,26 @@ from .catalog import (
     AUDIENCES,
     CONDITIONS,
     DISCUSSION,
+    ENQUIRIES,
     FORMATS,
     LANG,
     PAGES,
     SECTIONS,
+    TASKS,
     TOOLS,
 )
-from .models import Edition, Event, Facility, Message, Programme, Setting
+from .community import community, programme
+from .discovery import directory, facilities, norm, pathway, results
+from .library import options
+from .metadata import describe
+from .models import Edition, Event, Facility, Message, Programme, Setting, Update
+from .photography import pictures
 
 MAIN = {
+    "news": ("News and stories", "समाचार र अनुभव"),
+    "events": ("Events", "कार्यक्रम तालिका"),
+    "gallery": ("Photo gallery", "तस्बिर सङ्ग्रह"),
+    "videos": ("Educational videos", "शैक्षिक भिडियो"),
     "": ("DHEPE Nepal", "डीएचईपीई नेपाल"),
     "conditions": ("Health conditions", "स्वास्थ्य समस्या"),
     "library": ("Health library", "स्वास्थ्य पुस्तकालय"),
@@ -42,7 +52,7 @@ def home(request):
 
 def robots(request):
     return HttpResponse(
-        "User-agent: *\nDisallow: /admin/\nDisallow: /review-file/\nDisallow: /review/\nDisallow: /copd-media/\nSitemap: "
+        "User-agent: *\nDisallow: /admin/\nDisallow: /review-file/\nDisallow: /review/\nDisallow: /files/\nDisallow: /education/\nDisallow: /photos/\nDisallow: /copd-media/\nSitemap: "
         + settings.ORIGIN
         + "/sitemap.xml",
         content_type="text/plain",
@@ -56,6 +66,20 @@ def sitemap(request):
         for prefix, keys in [
             ("conditions", CONDITIONS),
             ("tools", TOOLS),
+            (
+                "facilities",
+                Facility.listed().filter(language=lang).values_list("pk", flat=True),
+            ),
+            (
+                "news",
+                Update.live().filter(language=lang).values_list("slug", flat=True),
+            ),
+            (
+                "events",
+                Event.objects.filter(
+                    confirmed=True, programme__language=lang
+                ).values_list("pk", flat=True),
+            ),
             (
                 "programmes",
                 Programme.objects.filter(language=lang).values_list("slug", flat=True),
@@ -93,6 +117,7 @@ def serve(item, attachment=True):
         raise Http404
     response["Cache-Control"] = "private, no-store"
     response["Content-Security-Policy"] = "sandbox"
+    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
     return response
 
 
@@ -121,17 +146,29 @@ class Contact(forms.ModelForm):
     def __init__(self, lang, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if lang == "ne":
-            self.fields["category"].choices = [
-                ("enquiry", "सोधपुछ"),
-                ("feedback", "सुझाव"),
-            ]
+            self.fields["category"].choices = [(k, v[1]) for k, v in ENQUIRIES.items()]
             for f in self.fields.values():
                 f.error_messages.update(
                     required="यो विवरण भर्नुहोस्।", invalid="सही विवरण राख्नुहोस्।"
                 )
 
 
-def page(request, lang, area="", key="", review_item=None):
+@require_safe
+def studio(request, lang, area="", key=""):
+    from .book import allowed
+
+    if not (allowed(request, "edition") or allowed(request, "photograph")):
+        raise Http404
+    return page(request, lang, area, key, studio_mode=True)
+
+
+def page(request, lang, area="", key="", review_item=None, studio_mode=False):
+    from .book import KINDS, allowed
+    from .exhibit import gallery, open_reader
+
+    books = (studio_mode or bool(review_item)) and allowed(request, "edition")
+    photographs = (studio_mode or bool(review_item)) and allowed(request, "photograph")
+    prefix = "/review/site" if studio_mode or review_item else ""
     if lang not in ("en", "ne") or (
         area not in MAIN and not (area == "tools" and key in TOOLS)
     ):
@@ -154,17 +191,31 @@ def page(request, lang, area="", key="", review_item=None):
     }
     other = "en" if i else "ne"
     query = request.GET.copy()
-    query.pop("language", None)
+    if query.get("language") == lang:
+        query.pop("language", None)
     suffix = ("?" + query.urlencode()) if query else ""
     ctx = dict(
+        studio=studio_mode,
+        book_preview=books,
+        photo_preview=photographs,
+        preview_prefix=prefix,
         subjects=subjects,
+        lite=request.COOKIES.get("dhepe_lite") == "1",
+        menu_photo=pictures("menu", lang),
+        recommendation=resources.filter(featured=True).first(),
+        photo=pictures(key or area, lang, preview=photographs),
+        slides=pictures("hero", lang, 6, photographs) if not area else [],
+        community=pictures("community", lang, preview=photographs) if not area else [],
         subject=subjects.get(key) if area == "conditions" else None,
         audience_page=area in AUDIENCES,
         parent=MAIN.get(area, ("", ""))[i],
         lang=lang,
-        base="/" + lang + "/",
-        opposite="/" + other + "/",
-        alt=("/en/" if i else "/ne/") + request.path[4:] + suffix,
+        base=prefix + "/" + lang + "/",
+        opposite=prefix + "/" + other + "/",
+        alt=prefix
+        + ("/en/" if i else "/ne/")
+        + request.path.removeprefix(prefix)[4:]
+        + suffix,
         area=area,
         key=key,
         title=MAIN.get(area, ("", ""))[i],
@@ -179,17 +230,30 @@ def page(request, lang, area="", key="", review_item=None):
         canonical=settings.ORIGIN + request.path,
         setting=Setting.objects.filter(language=lang).first(),
     )
+    if area == "library" and key and not review_item and open_reader(ctx, request):
+        return public_response(request, ctx)
+    if area == "conditions" and key in CONDITIONS:
+        pathway(ctx, request, resources, i)
     if (
         review_item
         or (area == "conditions" and key == "copd")
         or (
             area == "library"
             and key
-            and resources.filter(condition="copd", slug=key).exists()
+            and resources.exclude(kind__in=KINDS)
+            .filter(condition="copd", slug=key)
+            .exists()
         )
     ):
         from hub.copd.views import compose
 
+        if books and not review_item and area == "conditions":
+            review_item = (
+                Edition.objects.filter(slug="copd", language=lang, kind="condition")
+                .exclude(state__in=["rejected", "archived", "withdrawn"])
+                .order_by("-version")
+                .first()
+            )
         compose(ctx, request, review_item)
         response = public_response(request, ctx)
         response["Cache-Control"] = "private, no-store"
@@ -201,8 +265,13 @@ def page(request, lang, area="", key="", review_item=None):
             ctx.update(
                 title=CONDITIONS[key][i],
                 item=live.filter(kind="condition", condition=key).first(),
-                related=resources.filter(condition=key),
             )
+        elif area == "facilities":
+            facilities(ctx, request, i)
+        elif area in ("news", "events"):
+            community(ctx, request)
+            if ctx.get("story"):
+                ctx["resources"] = resources.filter(slug=ctx["story"].related)
         elif area == "library":
             item = resources.filter(slug=key).first()
             if (
@@ -241,6 +310,7 @@ def page(request, lang, area="", key="", review_item=None):
                     programme=p, confirmed=True, date__gte=timezone.localdate()
                 ),
             )
+            programme(ctx, p, resources)
         elif area == "tools":
             prompts = [x[i] for x in TOOLS[key][2]]
             topic = request.GET.get("condition", "")
@@ -275,17 +345,25 @@ def page(request, lang, area="", key="", review_item=None):
                 for k, v in SECTIONS.items()
                 if getattr(ctx["item"], k)
             ]
+    elif area == "conditions":
+        directory(ctx, request, resources, i)
     elif area in PAGES:
         ctx["copy"] = PAGES[area][i + 2]
     elif area == "contact":
+        payload = request.POST.copy() if request.method == "POST" else None
+        if payload is not None and payload.get("rating") in {"yes", "partly", "no"}:
+            payload["category"] = "feedback"
+            payload["message"] = payload["rating"] + " " + payload.get("message", "")
         form = Contact(
             lang,
-            request.POST if request.method == "POST" else None,
+            payload,
             initial={
                 "category": request.GET.get("type", "enquiry"),
                 "topic": request.GET.get("topic", "")[:150],
             },
         )
+        if request.method == "POST" and request.POST.get("website"):
+            form.add_error(None, tr("Please try again.", "फेरि प्रयास गर्नुहोस्।"))
         if form.is_valid():
             token = (
                 "contact:"
@@ -301,57 +379,28 @@ def page(request, lang, area="", key="", review_item=None):
                 return redirect(request.path + "?sent=1")
         ctx.update(form=form)
     elif area == "facilities":
-        facilities = Facility.objects.filter(verified=True, language=lang)
-        ctx["districts"] = (
-            facilities.order_by("district")
-            .values_list("district", flat=True)
-            .distinct()
-        )
-        if request.GET.get("district"):
-            facilities = facilities.filter(district=request.GET["district"])
-        ctx["facilities"] = facilities.filter(
-            Q(name__icontains=q)
-            | Q(services__icontains=q)
-            | Q(province__icontains=q)
-            | Q(facility_type__icontains=q)
-            | Q(district__icontains=q)
-        )
-    elif area in ("library", "search"):
-        if area == "search":
-            entries = (
-                [("conditions/" + k, v) for k, v in CONDITIONS.items()]
-                + [("tools/" + k, v) for k, v in TOOLS.items()]
-                + list(MAIN.items())[1:]
+        facilities(ctx, request, i)
+    elif area in ("news", "events", "programmes"):
+        community(ctx, request)
+    elif area == "gallery":
+        gallery(ctx, request)
+    elif area in ("library", "videos"):
+        options(ctx, request, i)
+    elif area == "search":
+        hits = results(lang, norm(q))
+        if request.GET.get("suggest"):
+            return JsonResponse(
+                {"hits": [[title, path, group] for _, group, title, path in hits[:8]]},
+                headers={"Cache-Control": "private, no-store"},
             )
-            ctx["matches"] = [
-                (k, v[i])
-                for k, v in entries
-                if q.casefold() in f"{v[0]} {v[1]}".casefold()
-            ]
-            ctx["found"] = programs.filter(
-                Q(title__icontains=q) | Q(objective__icontains=q)
-            )
-        selected = request.GET.get("language", lang)
-        if selected in ("en", "ne"):
-            resources = (
-                Edition.live().filter(language=selected).exclude(kind="condition")
-            )
-        for field in ("condition", "audience", "kind"):
-            if request.GET.get(field):
-                resources = resources.filter(**{field: request.GET[field]})
-        if request.GET.get("since"):
-            try:
-                resources = resources.filter(
-                    published__gte=date.fromisoformat(request.GET["since"])
-                )
-            except ValueError:
-                resources = resources.none()
-        ctx["results"] = resources.filter(
-            Q(title__icontains=q) | Q(summary__icontains=q) | Q(overview__icontains=q)
-        )
-        ctx["selected"] = selected
+        groups: dict[str, list[tuple[str, str]]] = {}
+        for _, group, title, path in hits:
+            groups.setdefault(group, []).append((title, path))
+        ctx.update(groups=groups, count=len(hits))
     elif area in AUDIENCES:
-        ctx["results"] = resources.filter(Q(audience=area) | Q(audience=""))
+        ctx["results"] = resources.filter(Q(audience=area) | Q(audience="")).order_by(
+            "-featured", "-published"
+        )[:6]
         ctx["worksheets"] = {
             k: v[i]
             for k, v in TOOLS.items()
@@ -365,14 +414,35 @@ def page(request, lang, area="", key="", review_item=None):
         }
     else:
         ctx.update(
+            tasks=[(icon, path, words[i]) for icon, path, *words in TASKS],
+            videos=resources.filter(kind="video")[:3],
             featured=resources.filter(featured=True)[:3],
             latest=resources.filter(featured=False)[:4],
         )
+        community(ctx, request)
+        setting = ctx["setting"]
+        if setting and setting.lead_condition in subjects:
+            ctx["subjects"] = {
+                setting.lead_condition: subjects[setting.lead_condition],
+                **subjects,
+            }
+        ctx["programs"] = programs.order_by("-featured", "pk")
     return public_response(request, ctx)
 
 
 def public_response(request, ctx):
+    from .exhibit import populate
+
+    if ctx.get("studio"):
+        ctx["review_mode"] = True
+    populate(ctx, request)
+    describe(ctx, request)
     response = render(request, "page.html", ctx)
+    response["Cache-Control"] = "private, no-store"
+    if ctx.get("review_mode"):
+        response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+        response["Referrer-Policy"] = "no-referrer"
+    response["Vary"] = "Cookie"
     if not ctx.get("review_mode") and request.COOKIES.get("dhepe_lang") != ctx["lang"]:
         response.set_cookie(
             "dhepe_lang",

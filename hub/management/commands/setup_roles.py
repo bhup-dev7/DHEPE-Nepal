@@ -18,7 +18,14 @@ class Command(BaseCommand):
             + [
                 f"{action}_{model}"
                 for action in ("view", "add", "change", "delete")
-                for model in ("programme", "facility", "event", "setting")
+                for model in (
+                    "programme",
+                    "facility",
+                    "event",
+                    "setting",
+                    "photograph",
+                    "update",
+                )
             ],
             "Clinical Reviewer": read + ["review_edition"],
             "Content Editor": edit,

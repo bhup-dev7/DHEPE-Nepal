@@ -1,5 +1,9 @@
 {% load ui %}
-<div class="rows">
-{% for r in items %}<a href="/{{ r.language }}/library/{{ r.slug }}/" lang="{{ r.language }}"><span><small>{% media_label r %} · {{ r.get_language_display }} · {{ r.published|date:"Y-m-d" }}</small><br>{{ r.title }}</span> →</a>
-{% empty %}{% if not silent %}<p>{% t "No reviewed resources match this selection yet." "यस छनोटका लागि समीक्षा भएका सामग्री अहिले उपलब्ध छैनन्।" %}</p>{% endif %}{% endfor %}
-</div>
+<div class="resources {% if request.GET.view == 'list' or area == 'health-workers' %}as-list{% endif %}">
+{% for r in items %}{% if r.kind == 'illustrated' or r.kind == 'outreach' or r.kind == 'fiction' %}{% include 'ui/guide.html' with g=r %}{% else %}<article lang="{{ r.language }}">
+{% if r.picture|present %}<img width="480" height="270" loading="lazy" src="/copd-media/{{ r.pk }}/picture/" alt="{{ r.alt_text }}">{% elif r.condition %}<svg class="organ" aria-hidden="true"><use href="/static/subjects.svg#{{ r.condition }}"/></svg>{% endif %}
+<div><small lang="{{ lang }}">{% media_label r %} · {{ r.get_language_display }}{% if r.duration %} · {{ r.duration }}{% endif %}{% if r.subtitles %} · {% t 'Captions' 'उपशीर्षक' %}{% endif %}</small>
+<h3><a href="/{{ r.language }}/library/{{ r.slug }}/">{{ r.title }} →</a></h3><p>{{ r.summary|truncatewords:32 }}</p>
+<small lang="{{ lang }}">{{ conditions|lookup:r.condition }} {% if r.audience %} · {{ audiences|lookup:r.audience }}{% endif %}</small>
+{% if r.reviewed %}<small lang="{{ lang }}">{% t 'Reviewed' 'समीक्षा' %} {{ r.reviewed|date:"Y-m-d" }}</small>{% endif %}
+{% if r.file|present %}<a lang="{{ lang }}" href="/files/{{ r.pk }}/" download>{% t 'Download' 'डाउनलोड' %} · {{ r.file.size|filesizeformat }}</a>{% endif %}</div></article>{% endif %}{% endfor %}</div>

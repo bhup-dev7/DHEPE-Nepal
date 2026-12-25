@@ -67,3 +67,66 @@
 | [hub/tests.py](../hub/tests.py) | Modified |
 | [hub/views.py](../hub/views.py) | Modified |
 | [portal/urls.py](../portal/urls.py) | Modified |
+
+## Private photography and education integration
+
+Compared with 58f74f5, this pass changes the following files. Original DHEPE and HCAN logo files, prior migrations and the clinical lesson sources are unchanged.
+
+- `.gitignore`
+- `README.md`
+- `docs/ADMIN_CONTENT_GUIDE.md`
+- `docs/CHANGED_FILES.md`
+- `docs/IEC_CONTENT_MAPPING.md`
+- `docs/IMAGE_INVENTORY.md`
+- `docs/INTERACTION_REFERENCES.md`
+- `docs/MEDIA_IMPORT_GUIDE.md`
+- `docs/PATIENT_STORY_MAPPING.md`
+- `docs/PERFORMANCE_REPORT.md`
+- `docs/REDESIGN_PROGRESS.md`
+- `docs/REMAINING_LIMITATIONS.md`
+- `docs/ROUTE_VERIFICATION.md`
+- `docs/TEST_RESULTS.md`
+- `hub/admin.py`
+- `hub/book.py`
+- `hub/catalog.py`
+- `hub/copd/views.py`
+- `hub/discovery.py`
+- `hub/education_sources.json`
+- `hub/exhibit.py`
+- `hub/library.py`
+- `hub/management/commands/import_dhepe_assets.py`
+- `hub/migrations/0013_illustrated_learning.py`
+- `hub/models.py`
+- `hub/photo_selection.json`
+- `hub/photography.py`
+- `hub/reader_form.py`
+- `hub/static/Poppins-LICENSE.txt`
+- `hub/static/field.css`
+- `hub/static/field.js`
+- `hub/static/poppins400.woff2`
+- `hub/static/poppins600.woff2`
+- `hub/static/poppins700.woff2`
+- `hub/static/site.js`
+- `hub/story_spacing.json`
+- `hub/templates/admin/index.html`
+- `hub/templates/audience.html`
+- `hub/templates/cards.html`
+- `hub/templates/copd/main.html`
+- `hub/templates/gallery.html`
+- `hub/templates/home.html`
+- `hub/templates/inside.html`
+- `hub/templates/learning.html`
+- `hub/templates/library.html`
+- `hub/templates/page.html`
+- `hub/templates/study.html`
+- `hub/templates/ui/book.html`
+- `hub/templates/ui/collection.html`
+- `hub/templates/ui/field.html`
+- `hub/templates/ui/guide.html`
+- `hub/templates/ui/picture.html`
+- `hub/templates/ui/stories.html`
+- `hub/templates/ui/zoom.html`
+- `hub/test_assets.py`
+- `hub/views.py`
+- `portal/urls.py`
+- `requirements.txt`

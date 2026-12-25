@@ -1,0 +1,10 @@
+{% load ui %}
+{% if number %}
+<div class="screen lesson-nav">
+<div class="bar"><b>{% t 'Lesson' 'पाठ' %} {{ number }} / {{ papers|length }}</b><span>{{ minutes }} {% t 'min read (approx.)' 'मिनेट जति लाग्छ' %}</span></div>
+<progress value="{{ number }}" max="{{ papers|length }}" aria-label="{% t 'Lesson position' 'पाठको क्रम' %}"></progress>
+<details><summary>{% t 'Choose another lesson' 'अर्को पाठ छान्नुहोस्' %}</summary>
+<ol>{% for lesson in papers %}<li><a href="{{ lesson.address }}" {% if lesson.pk == item.pk %}aria-current="page"{% endif %}>{{ lesson.title }}</a></li>{% endfor %}</ol></details>
+<div class="bar">{% if previous %}<a href="{{ previous.address }}">← {% t 'Previous lesson' 'अघिल्लो पाठ' %}</a>{% endif %}<a href="{{ origin }}#learn">{% t 'All lessons' 'सबै पाठ' %}</a>{% if following %}<a href="{{ following.address }}">{% t 'Next lesson' 'अर्को पाठ' %} →</a>{% endif %}</div></div>
+{% elif item.layout == 'leaflet' %}<div class="screen actions"><b>{% t 'Six panels · A4 landscape · print both sides' '६ भाग · तेर्सो ए४ कागज · दुवैतिर छाप्नुहोस्' %}</b>{% if alt %}<a href="{{ alt }}">{% t 'नेपाली' 'English' %}</a>{% endif %}<button data-print>{% t 'Save as PDF' 'पीडीएफमा राख्नुहोस्' %}</button></div>{% endif %}
+{% if item.file and not review_mode %}<a class="screen" href="/files/{{ item.pk }}/" download>{% t 'Download' 'डाउनलोड' %} · {{ item.file.size|filesizeformat }}</a>{% endif %}
