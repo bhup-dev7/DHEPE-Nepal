@@ -50,7 +50,10 @@ def overview(context):
                 archived=False, permission=False
             ).count(),
             future=Photograph.objects.filter(
-                archived=False, approved=True, starts__gt=timezone.now()
+                archived=False,
+                approved=True,
+                publication_hold=False,
+                starts__gt=timezone.now(),
             ).count(),
         )
     if user.has_perm("hub.view_update"):
@@ -93,6 +96,28 @@ def media_label(context, item):
     from hub.catalog import FORMATS
 
     return FORMATS[item.kind][int(context["lang"] == "ne")]
+
+
+@register.simple_tag(takes_context=True)
+def publication_url(context, item, mode=""):
+    """Keep a collection card's language and staff revision when opening it."""
+    from urllib.parse import urlencode
+
+    url = f"{context['base']}library/{item.slug}/"
+    params = {}
+    if context.get("book_preview"):
+        params["revision"] = item.pk
+    if item.language != context["lang"]:
+        params["edition_language"] = item.language
+    if mode == "easy" and item.reading.get("panels"):
+        params["mode"] = "easy"
+    if mode == "print":
+        params["print"] = 1
+    if params:
+        url += "?" + urlencode(params)
+    if "mode" in params or "print" in params:
+        url += "#book"
+    return url
 
 
 @register.filter

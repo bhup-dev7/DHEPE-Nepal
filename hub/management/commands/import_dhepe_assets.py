@@ -5,25 +5,24 @@ import json
 import stat
 from collections import Counter
 from datetime import timedelta
-from io import BytesIO
 from pathlib import Path, PureWindowsPath
 from zipfile import BadZipFile, ZipFile
 
-import pillow_heif
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
-from PIL import Image, ImageOps
+from PIL import Image
 
 from hub.book import fiction, index_document, warm
 from hub.catalog import CONDITIONS
 from hub.models import Edition, Photograph, Review
+from hub.photography import IMAGES, decode
 
 ROOT = Path(__file__).resolve().parents[2]
-IMAGES = {".heic", ".heif", ".jpg", ".jpeg", ".webp", ".png"}
 GUIDES = {
     "COPD": ("copd", "सीओपीडी र श्वासप्रश्वास", "लक्षण, जाँच, इन्हेलरको प्रयोग र दैनिक हेरचाह।"),
     "Hypertension": (
@@ -50,12 +49,12 @@ GUIDES = {
 POSTERS = (
     "फोक्सोको स्वास्थ्य जनचेतना अभियान",
     "भान्साको धुवाँ",
-    "सुर्तीजन्य पदार्थ र स्वास्थ्य",
-    "धूमपान रोकथाम",
-    "श्वासप्रश्वासको जाँच",
+    "विश्वमा फोक्सोका रोगको असर",
+    "फोक्सोका रोगका जोखिम कारक",
+    "कर्णालीमा श्वासप्रश्वाससम्बन्धी अध्ययन",
     "शारीरिक सक्रियता",
-    "चुलोको धुवाँ र फोक्सो",
-    "वायु प्रदूषण",
+    "नेपालमा सीओपीडीको अवस्था",
+    "विश्वमा सीओपीडीको असर",
 )
 MAX = 450 * 1024 * 1024
 
@@ -95,23 +94,6 @@ def members(root):
                 yield p.name, file
 
 
-def decode(data, ext):
-    if ext in (".heic", ".heif"):
-        pillow_heif.register_heif_opener()
-    with Image.open(BytesIO(data)) as source_image:
-        if (
-            source_image.format not in ("JPEG", "PNG", "HEIF", "WEBP")
-            or source_image.width * source_image.height > 50000000
-        ):
-            raise ValueError("Unsupported image.")
-        im = ImageOps.exif_transpose(source_image).convert("RGB")
-        im.thumbnail((1920, 1920), Image.Resampling.LANCZOS)
-        im.info.clear()
-        buf = BytesIO()
-        im.save(buf, "JPEG", quality=94)
-        return buf.getvalue()
-
-
 class Command(BaseCommand):
     help = "Inspect the supplied collection or import identified private drafts without changing existing work."
 
@@ -120,7 +102,17 @@ class Command(BaseCommand):
         mode = p.add_mutually_exclusive_group(required=True)
         mode.add_argument("--draft", action="store_true")
         mode.add_argument("--dry-run", action="store_true")
+        mode.add_argument(
+            "--stage-guides",
+            action="store_true",
+            help="Prepare private guide originals and reader cache without creating editions.",
+        )
         p.add_argument("--editor")
+        p.add_argument(
+            "--photos-only",
+            action="store_true",
+            help="Import private photographic drafts only; never create editions or reviews.",
+        )
         p.add_argument(
             "--warm-images",
             action="store_true",
@@ -134,8 +126,11 @@ class Command(BaseCommand):
                 "Choose the directory containing original archives and PDFs."
             )
         self.write = opts["draft"]
+        self.stage = opts["stage_guides"]
+        if self.stage and opts["photos_only"]:
+            raise CommandError("Choose either guide staging or photo import.")
         self.stats: Counter[str] = Counter()
-        if self.write:
+        if self.write and not opts["photos_only"]:
             editors = User.objects.filter(
                 is_active=True, is_staff=True, groups__name="Content Editor"
             )
@@ -186,10 +181,14 @@ class Command(BaseCommand):
                     self.stats["duplicate"] += 1
                     continue
                 seen.add(digest)
-                if digest in photos:
+                if self.stage:
+                    if docs.get(digest) in GUIDES:
+                        self.education(digest, name, data, docs[digest])
+                elif digest in photos:
                     self.photo(digest, name, data, photos[digest])
                 elif digest in docs:
-                    self.education(digest, name, data, docs[digest])
+                    if not opts["photos_only"]:
+                        self.education(digest, name, data, docs[digest])
                 else:
                     self.stats["unselected"] += 1
         except (
@@ -202,7 +201,10 @@ class Command(BaseCommand):
             raise CommandError(
                 f"Stopped near {name if 'name' in locals() else 'source'}: {exc}"
             ) from exc
-        missing = (set(photos) | set(docs)) - seen
+        expected = set(photos) if opts["photos_only"] else set(photos) | set(docs)
+        if self.stage:
+            expected = {key for key, code in docs.items() if code in GUIDES}
+        missing = expected - seen
         if missing:
             self.stderr.write(
                 f"{len(missing)} expected source files not found. Only matching files can be imported."
@@ -218,6 +220,11 @@ class Command(BaseCommand):
                         rendition(asset, width, fmt)
                 self.stdout.write(f"Responsive sizes ready for photo {asset.pk}")
         self.stdout.write(json.dumps(dict(self.stats), sort_keys=True))
+        if self.stage:
+            self.stdout.write(
+                "Private guides staged. No editions or approvals created."
+            )
+            return
         self.stdout.write(
             "Draft import finished." if self.write else "Dry run only. No writes."
         )
@@ -328,6 +335,23 @@ class Command(BaseCommand):
                 raise CommandError("Unexpected panel structure.")
         obj.review_note = ""
         obj.full_clean(exclude=["editor"])
+        if kind == "illustrated" and (self.stage or self.write):
+            # Reuse a verified private proof when an editor later imports the draft.
+            path = f"education/{digest}/proof.pdf"
+            if self.stage and not default_storage.exists(path):
+                actual = default_storage.save(path, ContentFile(data))
+                if actual != path:
+                    default_storage.delete(actual)
+            if default_storage.exists(path):
+                with default_storage.open(path, "rb") as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                        raise CommandError(f"Private proof differs for {slug}.")
+                obj.file = path
+            if self.stage:
+                warm(obj)
+                self.stats["staged_guides"] += 1
+                self.stdout.write(f"{slug}: {len(obj.reading['panels'])} sections")
+                return
         if self.write:
             obj.editor = self.editor
             with transaction.atomic():

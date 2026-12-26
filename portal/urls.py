@@ -4,9 +4,11 @@ from django.urls import path
 from hub import book, views
 from hub.community import calendar
 from hub.copd import views as copd
+from hub.local_preview import enter
 from hub.photography import photo
 
 urlpatterns = [
+    path("local-preview/", enter),
     path("education/<int:pk>/<str:part>/<int:number>/", book.image),
     path("review/site/<str:lang>/", views.studio),
     path("review/site/<str:lang>/<slug:area>/", views.studio),

@@ -89,14 +89,31 @@ def directory(ctx, request, resources, i):
         keys = [k for k in keys if k in CATEGORIES.get(group, (None, None, []))[2]]
     if request.GET.get("order") == "az":
         keys.sort(key=lambda k: ctx["subjects"][k]["short"])
-    kinds = resources.order_by().values_list("condition", "kind").distinct()
-    for k, v in kinds:
-        if k in keys:
-            ctx["subjects"][k].setdefault("media", []).append(ctx["formats"][v])
+    from django.db.models import Q
+
+    from .book import KINDS, educational
+
+    books = educational(ctx["book_preview"])
+    if ctx["lang"] == "ne":
+        books = books.filter(language="ne")
+    relevant = (resources.exclude(kind__in=KINDS) | books).filter(
+        Q(condition__in=keys) | Q(second_condition__in=keys)
+    )
+    kinds = (
+        relevant.order_by()
+        .values_list("condition", "second_condition", "kind")
+        .distinct()
+    )
+    for primary, secondary, kind in kinds:
+        for k in (primary, secondary):
+            if k in keys:
+                media = ctx["subjects"][k].setdefault("media", [])
+                if ctx["formats"][kind] not in media:
+                    media.append(ctx["formats"][kind])
     ctx.update(
         directory={k: ctx["subjects"][k] for k in keys},
         categories={k: v[i] for k, v in CATEGORIES.items()},
-        related=resources.filter(condition__in=keys)[:4],
+        related=relevant.order_by("-featured", "-published", "pk")[:4],
     )
 
 
@@ -110,14 +127,14 @@ JOURNEYS = {
 
 
 def pathway(ctx, request, resources, i):
-    from django.db.models import Case, Value, When
+    from django.db.models import Case, Q, Value, When
 
     key = ctx["key"]
     choice = request.GET.get("journey", "new")
     if choice not in JOURNEYS:
         choice = "new"
     _, _, tool, audience = JOURNEYS[choice]
-    related = resources.filter(condition=key)
+    related = resources.filter(Q(condition=key) | Q(second_condition=key))
     ordered = related.order_by(
         Case(
             When(audience=audience, then=Value(0)),

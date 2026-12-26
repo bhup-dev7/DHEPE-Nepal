@@ -3,6 +3,27 @@
   src: url(inter.woff2);
   font-display: swap;
 }
+
+.staff-uploads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 16px;
+  margin: 0 0 20px;
+}
+.staff-uploads > div {
+  border: 1px solid var(--hairline-color);
+  border-top: 4px solid #08777a;
+  padding: 16px 20px;
+}
+.staff-uploads h2 { margin-top: 0; }
+.staff-uploads p { line-height: 1.6; }
+.model-photograph #content select,
+.model-photograph #content input[type="file"] {
+  max-width: min(100%, 32rem);
+}
+.model-photograph #changelist .actions select {
+  max-width: min(100%, 16rem);
+}
 html:root {
   --font-family-primary: Inter, sans-serif;
   --primary: #08777a;
@@ -33,9 +54,6 @@ html:root {
   background: white;
   border-radius: 4px;
 }
-body.login {
-  background: #edf5f3 url(courtyard-1280.webp) center/cover fixed;
-}
 body.login #container {
   box-shadow: 0 16px 56px #123b4044;
   border: 0;
@@ -65,19 +83,6 @@ body.login #container {
   box-shadow: 0 8px 42px #123b401a;
 }
 @media (min-width: 901px) {
-  body.login {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-left: 50%;
-    box-sizing: border-box;
-  }
-  body.login:before {
-    content: "";
-    position: fixed;
-    inset: 0 50% 0 0;
-    background: url(courtyard-1280.webp) 55% center/cover;
-  }
   body.login #container {
     width: 380px;
   }

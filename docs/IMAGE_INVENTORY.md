@@ -58,3 +58,39 @@ Every row requires documented publication rights, consent or a justified exempti
 ### Video assessment
 
 IMG_5622.MOV is a landscape 1920 × 1080 HEVC clip of roughly half a second with a fragment of AAC audio. Two people are visible. It provides no complete lesson or usable narration. No release evidence was supplied. It was excluded without creating a public derivative. The additional 15 Rasuwa MP4 files were inventoried only for import purposes. None was attached, released or treated as a validated clinical demonstration. Existing captioned COPD teaching media retain their review workflow.
+
+## Phase 02 selected source review, 26 December 2026
+
+The current source is the extracted Downloads folder `Photos & Video with Each Condition Document`. Each of its 41 files matched the existing manifests. The folder contains 27 photographs, seven campaign JPEGs and seven PDFs. There are no video files in this set. The larger archive inventory above records earlier work.
+
+The photo selection stands after visual review. Keep the discussion, breathing test, blood pressure check, clinic conversation and leaflet group in that order for the five homepage slides. Keep the landscape at the community section. Keep teaching, institutional, patient, caregiver, programme and library photos in the matching audience and topic sections. The supplementary camp banner, screening desk, equipment and outdoor facility scenes stay in the gallery and corresponding secondary placements. Do not infer a diagnosis from a photograph or pair a subject with a fictional case.
+
+Private review evidence is in `private/phase02/` including the three contact sheets, poster sheet, seven PDF sheets and bilingual slide comparisons. All 27 records are pending. Gallery membership, a matching file hash and a successful preview provide no publication permission.
+
+### Public release update · 26 December 2026
+
+The owner's subsequent confirmation supersedes the historical pending status in the table. All 26 present originals matched the stored digests and were released for public display through Django. The missing facility entrance file IMG_0761.HEIC remains unreleased. Check the current Photographs administration list for individual status, expiry and page placement.
+
+### Three further releases · 26 December 2026
+
+These three photographs were supplied separately from the earlier set. The owner requested publication and confirmed consent for all three. These database identifiers refer to the existing local database only. For the current release state, use Photographs in Django admin.
+
+| Record | Scene | Public placements in both languages | Gallery category |
+| --- | --- | --- | --- |
+| 28 | Medicine desk | Patients and gallery | Counselling |
+| 29 | Guided breathing test | COPD and gallery | Respiratory health |
+| 30 | Outdoor blood sugar check | Homepage slide 6, type 2 diabetes and gallery | Community screening |
+
+The gallery URLs at release are `/en/gallery/#photo-28` and `/ne/gallery/#photo-28` for the start of this group. Pagination may change with future edits. Select a thumbnail to see the complete image. No diagnosis is attributed to anyone pictured.
+
+### Phase 02 follow-up · Animated header logo · 26 December 2026
+
+The owner supplied `vid.mp4` specifically for the public header. The 848 × 478 source contains a DHEPE Nepal logo animation. `hub/static/dhepe-header.mp4` is its four-second 480 × 198 web copy with excess vertical padding and audio removed. `hub/static/dhepe-header.webp` is the matching still. The original source, `identity.webp` and `hcan.webp` are retained.
+
+### Phase 02 follow-up · Continuous header logo · 26 December 2026
+
+The four-second `dhepe-header.mp4` now returns to its first frame over the final third of a second. The matching poster is unchanged. Only the public upper-left header uses this silent loop.
+
+### Phase 02 follow-up · Footer logo · 26 December 2026
+
+The owner supplied `logo .jpeg` for the public footer. `hub/static/dhepe-footer.jpeg` is a byte-for-byte copy at 1448 × 1086. CSS hides the unused white top and bottom bands. The original assets remain available for other placements.

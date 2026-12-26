@@ -81,7 +81,33 @@ h4,
 .proof b {
   margin-right: 16px;
 }
-.opening:has(.scene-list figure) {
+.proof .wrap:has(form) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.proof form {
+  margin: 0 0 0 auto;
+}
+.proof form button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  padding: 4px 12px;
+  min-height: 36px;
+}
+.header-brand {
+  position: relative;
+}
+.header-brand video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.opening {
   background: var(--mist);
 }
 .scene-list:has(figure) {
@@ -102,14 +128,194 @@ h4,
   line-height: 1.6;
   margin: 9px 0;
 }
-.scene-list .controls {
+.story-copy {
+  display: grid;
+}
+.story-copy > span {
+  grid-area: 1 / 1;
+}
+.story-copy [aria-hidden] {
+  visibility: hidden;
+  user-select: none;
+}
+.scene-list.rotating {
+  display: grid;
+  grid-template-rows: auto;
+  overflow: clip;
+}
+.scene-list.rotating figure {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.scene-list.rotating figure[inert] {
+  visibility: hidden;
+  opacity: 0;
+}
+.scene-list.rotating figure .photo img {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-list.rotating figure {
+    transition: opacity 480ms ease, transform 540ms ease-out, visibility 540ms;
+  }
+  .scene-list.rotating figure[inert] {
+    transform: translateX(12px);
+  }
+}
+.scene-list.rotating,
+.visit-questions {
+  touch-action: pan-y pinch-zoom;
+}
+.step-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 6px 0 0;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  color: var(--ink);
+  background: white;
+  border-radius: 24px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+  padding: 3px;
+  gap: 3px;
 }
-.scene-list .controls button {
+.step-controls button {
+  display: grid;
+  place-items: center;
   min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--sea);
+  background: white;
+  border-radius: 24px;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.step-controls .story-toggle {
+  font-size: 0.9rem;
+  padding-inline: 12px;
+  background: var(--mist);
+}
+.step-controls button:is(:hover,:focus-visible) {
+  background: var(--sea);
+  color: white;
+}
+.scene-list .step-controls {
+  grid-area: 2 / 1;
+  justify-self: center;
+  align-self: center;
+  border: 1px solid #bad9d5;
+  margin: 4px 0;
+}
+/* Keep the buttons off the photograph, including at large text sizes. */
+.scene-list[data-controls] {
+  container-type: inline-size;
+}
+@supports (grid-template-rows: subgrid) {
+  .scene-list[data-controls].rotating {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+  }
+  .scene-list[data-controls].rotating figure {
+    grid-area: 1 / 1 / 3 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+  .scene-list[data-controls] :is(picture, figcaption) {
+    grid-column: 1 / -1;
+  }
+  .scene-list[data-controls] .step-controls {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+  @container (min-width: 36rem) {
+    .scene-list[data-controls] figcaption {
+      grid-column: 1;
+      align-self: center;
+      margin-right: 14px;
+    }
+    .scene-list[data-controls] .step-controls {
+      grid-area: 2 / 2;
+      margin-top: 8px;
+    }
+  }
+}
+.visit-questions {
+  align-self: center;
+  display: grid;
+  align-content: center;
+  background: white;
+  border: 1px solid #bad9d5;
+  border-top: 6px solid var(--sea);
+  border-radius: 12px 12px 42px 12px;
+  padding: clamp(20px, 3vw, 42px);
+  gap: 16px;
+}
+.visit-questions h2 {
+  margin: 0;
+  color: var(--sea);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.worksheet-prompt {
+  margin-block: 1rem;
+  border-left: 4px solid var(--sea);
+  padding: 16px 20px;
+  background: var(--mist);
+}
+.worksheet-prompt p { margin-block: 6px; }
+.question-stack {
+  display: grid;
+}
+.question {
+  grid-area: 1 / 1;
+}
+.question[inert] {
+  visibility: hidden;
+}
+.question-topic {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.question-topic svg {
+  width: 4rem;
+  height: 4rem;
+  flex-shrink: 0;
+}
+.question p {
+  margin-block: 14px 22px;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.question p:lang(ne) {
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+.visit-questions .step-controls {
+  border: 1px solid #bad9d5;
+}
+.community figure {
+  margin-block: 1rem 2rem;
+}
+.community figure img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+.community + .initiatives {
+  padding-top: var(--space);
+}
+@media print {
+  .step-controls, .question[inert] { display: none; }
 }
 .mission-line {
   text-align: center;
@@ -159,6 +365,26 @@ h4,
 .illustrated-mast .photo img {
   max-height: 330px;
   object-fit: contain;
+}
+.field-stories {
+  padding-block: 0 var(--space);
+}
+.field-stories > div:last-child {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.field-stories .field-view:only-child {
+  max-width: 740px;
+  margin-inline: auto;
+}
+.field-stories .photo img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+@media print {
+  .field-stories { display: none; }
 }
 .field-gallery {
   align-items: start;
@@ -662,6 +888,16 @@ h4,
 .field-gallery .zoom {
   display: block;
 }
+/* Limit tall thumbnails in multi-column rows. Keep wide scenes and the viewer intact. */
+@media (min-width: 700px) {
+  .field-gallery .zoom {
+    container-type: inline-size;
+  }
+  .field-gallery .photo img {
+    max-height: 75cqw;
+    object-fit: cover;
+  }
+}
 .gallery-tabs,
 .shelf,
 .book-modes {
@@ -685,4 +921,116 @@ h4,
   .bookstage nav a {
     font-size: 0.8rem;
   }
+}
+.foot-news,
+.foot-news a,
+.highlight-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer .foot-news {
+  gap: 12px 36px;
+  border-bottom: 1px solid #ffffff45;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+footer .foot-news a {
+  display: inline-flex;
+  color: white;
+  min-height: 42px;
+  font-weight: 600;
+}
+.foot-news svg {
+  width: 22px;
+  height: 22px;
+}
+.highlights {
+  padding-block: clamp(30px, 5vw, 64px);
+}
+.highlights h2 {
+  margin: 0 0 14px;
+}
+.highlight-links {
+  margin-bottom: 18px;
+  gap: 4px clamp(10px, 2vw, 28px);
+}
+.highlight-links button {
+  background: none;
+  color: #15515a;
+  padding: 6px 0;
+  font-size: .95rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  min-height: 44px;
+}
+.highlight-links button:is(:hover,[aria-pressed="true"]) {
+  color: #006e70;
+  border-color: currentColor;
+}
+.highlight-links button:last-child {
+  margin-inline-start: auto;
+}
+.highlight-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 14px 14px 42px 14px;
+  background: #eaf6f4;
+}
+.highlight-strip article {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-width: 0;
+  min-height: 260px;
+  background: #eaf6f4;
+}
+.highlight-strip article > div {
+  padding: clamp(22px,4vw,52px);
+  background: #eaf6f4;
+  overflow-wrap: anywhere;
+}
+.highlight-strip h3 {
+  font-size: clamp(1.45rem,2.6vw,2.2rem);
+  margin: 0 0 16px;
+}
+.highlight-strip .highlight-art,
+.highlight-strip .photo {
+  position: relative;
+  align-self: stretch;
+  grid-area: 1 / 2;
+}
+.highlight-art > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.highlight-strip .photo {
+  background: #eaf6f4;
+}
+.highlight-strip .photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media(max-width: 680px) {
+  .highlight-strip article {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 175px;
+  }
+  .highlight-strip article > div {
+    align-self: stretch;
+    box-shadow: none;
+  }
+  .highlight-strip :is(.photo, .highlight-art) {grid-area: 2 / 1}
+  .highlight-links button {font-size: .85rem}
 }

@@ -1,6 +1,22 @@
 {% extends "admin/index.html" %}
 {% load ui %}
 {% block content %}
+{% if perms.hub.add_photograph or perms.hub.add_edition %}
+<section class="staff-uploads" aria-label="Upload website materials">
+{% if perms.hub.add_photograph %}
+<div><h2>Website photographs</h2>
+<p>Choose the page, add English and Nepali descriptions, then review publication permissions.</p>
+<a class="staff-link" href="{% url 'admin:hub_photograph_add' %}">Upload photograph</a>
+<p><a href="{% url 'admin:hub_photograph_add' %}?placement=hero">Homepage slideshow</a> · <a href="{% url 'admin:hub_photograph_add' %}?placement=gallery&amp;in_gallery=1">Photo gallery</a> · <a href="{% url 'admin:hub_photograph_changelist' %}">Manage photos</a></p></div>
+{% endif %}
+{% if perms.hub.add_edition %}
+<div><h2>Education materials</h2>
+<p>Choose the language, condition and audience. Submit the draft for clinical review before release.</p>
+<a class="staff-link" href="{% url 'admin:hub_edition_add' %}">Upload resource</a>
+<p><a href="{% url 'admin:hub_edition_add' %}?kind=illustrated">Illustrated guide</a> · <a href="{% url 'admin:hub_edition_add' %}?kind=outreach">Awareness material</a> · <a href="{% url 'admin:hub_edition_add' %}?kind=video">Video</a></p></div>
+{% endif %}
+</section>
+{% endif %}
 {% if perms.hub.view_edition %}<p><a class="staff-link" href="/admin/hub/edition/?condition=copd">COPD teaching materials and previews</a></p>{% endif %}
 {% if perms.hub.view_edition or perms.hub.view_photograph %}
 <p><a class="staff-link" href="/review/site/en/">Private website preview</a> · <a href="/review/site/ne/">नेपाली पूर्वावलोकन</a> · <a href="/review/site/en/library/?kind=illustrated">Illustrated guides</a> · <a href="/review/site/ne/library/?kind=fiction">Stories</a> · <a href="/review/site/en/gallery/">Photographs</a></p>

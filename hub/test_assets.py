@@ -57,7 +57,7 @@ class Assets(TestCase):
         )
         return out.getvalue()
 
-    def guide(self):
+    def guide(self, language="ne"):
         f = BytesIO()
         pages = [
             Image.new("RGB", (842, 595), c) for c in ("red", "blue", "green", "white")
@@ -67,8 +67,8 @@ class Assets(TestCase):
         )
         obj = Edition(
             slug="demo-guide",
-            language="ne",
-            title="परीक्षण",
+            language=language,
+            title="परीक्षण" if language == "ne" else "Test guide in English",
             kind="illustrated",
             summary="Summary",
             overview="Description",
@@ -85,6 +85,401 @@ class Assets(TestCase):
         ]
         obj.save()
         return obj
+
+    def test_photo_only_import_without_editor_skips_documents_and_missing_files(self):
+        from .photography import pictures
+
+        self.editor.groups.clear()
+        photos = {}
+        for color in ("blue", "green"):
+            path = self.source / (color + ".jpg")
+            Image.new("RGB", (200, 120), color).save(path)
+            photos[hashlib.sha256(path.read_bytes()).hexdigest()] = dict(
+                placement="hero", title=color, title_ne=color, alt=color, alt_ne=color
+            )
+        proof = b"not for photographic processing"
+        (self.source / "proof.pdf").write_bytes(proof)
+        self.manifests(photos, {hashlib.sha256(proof).hexdigest(): "COPD"})
+        for _ in range(2):
+            call_command(
+                "import_dhepe_assets",
+                "--source",
+                str(self.source),
+                "--draft",
+                "--photos-only",
+                stdout=StringIO(),
+            )
+        self.assertFalse(Edition.objects.exists())
+        self.assertFalse(Photograph.available().exists())
+        first, second = Photograph.objects.all()
+        first.source_file.storage.delete(first.source_file.name)
+        self.assertEqual(pictures("hero", "ne", preview=True), [second])
+        with self.assertRaises(CommandError):
+            self.ingest()
+
+    def test_stage_verified_proof_then_reuse_for_editor_draft(self):
+        sample = self.guide()
+        with sample.file.open("rb") as stream:
+            data = stream.read()
+        sample.delete()
+        digest = hashlib.sha256(data).hexdigest()
+        self.manifests({}, {digest: "Alcohol"})
+        (self.source / "proof.pdf").write_bytes(data)
+        panels = [{"title": "Test", "text": "Test", "page": 1}] * 11
+        index = dict(hash=digest, format="pdf", pages=[[842, 595]] * 4, panels=panels)
+        with (
+            patch.object(importer, "index_document", return_value=index),
+            patch.object(importer, "warm"),
+        ):
+            self.ingest("--stage-guides")
+            self.assertFalse(Edition.objects.exists())
+            self.ingest()
+            guide = Edition.objects.get()
+            self.assertEqual(guide.file.name, f"education/{digest}/proof.pdf")
+            self.assertEqual(guide.file.read(), data)
+            guide.file.close()
+            self.assertEqual(guide.state, "draft")
+            self.assertEqual(guide.second_condition, "alcohol-related-liver-disease")
+            self.assertFalse(release_ready(guide))
+
+    def test_home_fallback_and_worksheet_follow_topic(self):
+        from .catalog import DISCUSSION
+
+        for i, lang in enumerate(("en", "ne")):
+            home = self.client.get(f"/{lang}/")
+            self.assertContains(home, 'class="mission-line"')
+            self.assertNotContains(home, 'class="scene-list"')
+            self.assertContains(home, 'class="question"', count=len(DISCUSSION))
+            self.assertNotContains(home, "/photos/")
+            for key, labels in DISCUSSION.items():
+                url = f"/{lang}/tools/visit/?condition={key}"
+                self.assertContains(home, url)
+                self.assertContains(home, labels[i + 4])
+                self.assertContains(
+                    self.client.get(url + "&download=text"), labels[i + 4]
+                )
+            library = self.client.get(f"/{lang}/library/?condition=copd")
+            self.assertContains(library, DISCUSSION["copd"][i + 4])
+            self.assertContains(
+                library, f"/{lang}/tools/visit/?condition=copd&amp;download=text"
+            )
+            self.assertNotContains(
+                self.client.get(f"/{lang}/library/?condition=invalid"),
+                'class="worksheet-prompt"',
+            )
+
+    def test_collection_links_keep_the_selected_language_and_revision(self):
+        ne = self.guide()
+        en = self.guide("en")
+        self.client.force_login(self.editor)
+        listing = self.client.get("/review/site/ne/library/?language=en")
+        url = (
+            f"/review/site/ne/library/demo-guide/?revision={en.pk}&edition_language=en"
+        )
+        self.assertContains(listing, url.replace("&", "&amp;"))
+        self.assertEqual(self.client.get(url).context["study"], en)
+        self.assertEqual(
+            self.client.get("/review/site/ne/library/demo-guide/").context["study"], ne
+        )
+        self.client.logout()
+        self.assertEqual(
+            self.client.get(url.replace("/review/site", "")).status_code, 404
+        )
+
+    def test_gallery_paginates_available_files_and_respects_data_saver(self):
+        data = BytesIO()
+        Image.new("RGB", (320, 240), "green").save(data, "JPEG")
+        photo = Photograph.objects.create(
+            source_file=ContentFile(data.getvalue(), name="demo.jpg"),
+            placement="hero",
+            in_gallery=True,
+            category="training",
+            permission=True,
+            approved=True,
+            consent="exempt",
+            evidence="Synthetic test",
+        )
+        other = BytesIO()
+        Image.new("RGB", (320, 240), "red").save(other, "JPEG")
+        missing = Photograph.objects.create(
+            source_file=ContentFile(other.getvalue(), name="missing.jpg"),
+            placement="gallery",
+            category="rural",
+            permission=True,
+            approved=True,
+            consent="exempt",
+            evidence="Synthetic test",
+        )
+        missing.source_file.storage.delete(missing.source_file.name)
+        page = self.client.get("/en/gallery/?category=invalid")
+        self.assertEqual(page.context["category"], "")
+        self.assertEqual(page.context["album"].paginator.count, 1)
+        self.assertEqual(list(page.context["categories"]), ["training"])
+        self.assertContains(page, f"/photos/{photo.pk}/")
+        self.assertContains(page, f'id="photo-{photo.pk}"', count=1)
+        self.assertNotContains(page, f'id="photo-{missing.pk}"')
+        self.assertNotContains(self.client.get("/ne/"), 'class="visit-questions"')
+        self.client.cookies["dhepe_lite"] = "1"
+        self.assertNotContains(self.client.get("/en/gallery/"), "/photos/")
+        self.assertContains(self.client.get("/ne/"), 'class="visit-questions"')
+
+    def test_collection_language_filter_and_secondary_topic(self):
+        guide = self.guide()
+        self.assertNotContains(self.client.get("/en/conditions/"), "demo-guide")
+        self.assertNotContains(self.client.get("/en/"), "?kind=illustrated")
+        guide.reader_verified = True
+        guide.release_checks = "Test fixture"
+        guide.state = "published"
+        guide.save()
+        url = f"/en/library/?condition={guide.second_condition}"
+        self.assertContains(self.client.get(url), "demo-guide")
+        self.assertContains(self.client.get(url + "&language=auto"), "demo-guide")
+        self.assertNotContains(self.client.get(url + "&language=en"), "demo-guide")
+        page = self.client.get("/en/conditions/?group=liver")
+        self.assertContains(page, "demo-guide")
+        self.assertIn(
+            page.context["formats"]["illustrated"],
+            page.context["directory"][guide.second_condition]["media"],
+        )
+        self.assertContains(self.client.get("/en/"), "?kind=illustrated")
+        self.assertContains(self.client.get("/ne/"), 'class="publication "', count=1)
+
+    def test_section_photo_respects_release_and_gallery_removal(self):
+        from .exhibit import FIELD_SELECTIONS
+
+        data = BytesIO()
+        Image.new("RGB", (240, 180), "blue").save(data, "JPEG")
+        photo = Photograph.objects.create(
+            original_hash=FIELD_SELECTIONS["conditions"][0],
+            source_file=ContentFile(data.getvalue(), name="scene.jpg"),
+            placement="gallery",
+            in_gallery=True,
+            alt="Screening fixture",
+            alt_ne="जाँचको परीक्षण चित्र",
+        )
+        url = f"/photos/{photo.pk}/960.jpeg"
+        self.assertNotContains(self.client.get("/en/conditions/"), url)
+        self.client.force_login(self.manager)
+        self.assertContains(self.client.get("/review/site/ne/conditions/"), url)
+        self.assertNotContains(self.client.get("/ne/conditions/"), url)
+        self.client.logout()
+        photo.permission = photo.approved = True
+        photo.consent = "exempt"
+        photo.evidence = "Synthetic test fixture"
+        photo.save()
+        self.assertContains(self.client.get("/ne/conditions/"), photo.alt_ne)
+        self.assertNotContains(self.client.get("/en/conditions/copd/"), url)
+        photo.in_gallery = False
+        photo.save()
+        self.assertNotContains(self.client.get("/ne/conditions/"), url)
+
+    def test_condition_photo_and_note_follow_topic_and_release(self):
+        data = BytesIO()
+        Image.new("RGB", (240, 180), "green").save(data, "JPEG")
+        photo = Photograph.objects.create(
+            source_file=ContentFile(data.getvalue(), name="topic.jpg"),
+            placement="hero",
+            destination="hypertension",
+            in_gallery=True,
+            note="Test slide note",
+            note_ne="परीक्षण टिप्पणी",
+        )
+        url = "/en/conditions/hypertension/"
+        self.assertNotContains(self.client.get(url), photo.note)
+        photo.permission = photo.approved = True
+        photo.consent = "exempt"
+        photo.evidence = "Synthetic test fixture"
+        photo.save()
+        self.assertContains(self.client.get(url), photo.note)
+        photo.topic = "type-2-diabetes"
+        photo.save()
+        self.assertNotContains(self.client.get(url), photo.note)
+        target = "/ne/conditions/type-2-diabetes/"
+        self.assertContains(self.client.get(target), photo.note_ne)
+        photo.destination = photo.topic
+        photo.save()
+        for lang, action in (
+            ("en", "Explore type 2 diabetes"),
+            ("ne", "टाइप २ मधुमेहबारे पढ्नुहोस्"),
+        ):
+            home = self.client.get(f"/{lang}/")
+            self.assertContains(home, f'data-action="{action}"')
+            self.assertContains(
+                home, f'data-href="/{lang}/conditions/type-2-diabetes/"'
+            )
+        photo.consent = "withdrawn"
+        photo.approved = False
+        photo.save()
+        self.assertNotContains(self.client.get(target), photo.note_ne)
+
+    def test_local_gallery_ticket_is_scoped_and_single_use(self):
+        vault = self.root / "vault"
+        gallery = vault / "web-review"
+        gallery.mkdir(parents=True)
+        data = BytesIO()
+        Image.new("RGB", (240, 180), "orange").save(data, "JPEG")
+        photo = Photograph.objects.create(
+            source_file=ContentFile(data.getvalue(), name="local.jpg"),
+            placement="hero",
+            alt="Local photo fixture",
+        )
+        page = gallery / "en-gallery.html"
+        ticket = vault / ".local-gallery-ticket"
+        token = "a" * 64
+        ticket.write_bytes(hashlib.sha256(token.encode()).digest())
+        host = {"HTTP_HOST": "127.0.0.1:8000"}
+        url = "/local-preview/"
+        media = f"/photos/{photo.pk}/480.jpeg?preview=1"
+        with self.settings(DEBUG=True, ALLOWED_HOSTS=["127.0.0.1"]):
+            self.assertEqual(self.client.get(media, **host).status_code, 404)
+            self.assertEqual(
+                self.client.post(url, {"ticket": token}, **host).status_code, 302
+            )
+            self.assertEqual(
+                self.client.post(url, {"ticket": token}, **host).status_code, 404
+            )
+            self.assertEqual(self.client.get(media, **host).status_code, 404)
+            page.write_text(f'<a href="../{photo.source_file.name}">Photo</a>')
+            self.assertContains(self.client.get("/en/", **host), photo.alt)
+            self.assertEqual(self.client.get(media, **host).status_code, 200)
+            self.assertEqual(
+                self.client.get("/review/site/en/", **host).status_code, 404
+            )
+            with self.settings(DEBUG=False):
+                self.assertEqual(self.client.get(media, **host).status_code, 404)
+            photo.consent = "withdrawn"
+            photo.save()
+            self.assertEqual(self.client.get(media, **host).status_code, 404)
+            self.client.post(url, {"exit": "1"}, **host)
+            self.assertNotIn(
+                "dhepe_local_gallery", self.client.get("/en/", **host).cookies
+            )
+
+    def test_section_upload_release_and_withdrawal(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        self.client.force_login(self.manager)
+        add = "/admin/hub/photograph/add/"
+        self.assertContains(self.client.get("/admin/"), add)
+        self.assertContains(self.client.get(add), "Website section")
+        listing = "/admin/hub/photograph/"
+        payload = {
+            "title": "Teaching session",
+            "title_ne": "सिकाइ",
+            "alt": "Materials at a teaching session",
+            "alt_ne": "शैक्षिक सामग्री",
+            "placement": "patients",
+            "position": 1,
+            "category": "education",
+            "source": "Test-only source",
+            "credit": "Test",
+            "permission": "on",
+            "consent": "exempt",
+            "evidence": "Test-only evidence",
+            "starts_0": "2025-01-01",
+            "starts_1": "00:00:00",
+            "desktop_x": 50,
+            "desktop_y": 50,
+            "mobile_x": 50,
+            "mobile_y": 50,
+            "_save": "Save",
+        }
+        for position, colour in enumerate(("red", "blue"), 1):
+            data = BytesIO()
+            Image.new("RGB", (350, 270), colour).save(data, "WEBP")
+            payload["position"] = position
+            payload["source_file"] = SimpleUploadedFile(
+                "fixture.webp", data.getvalue(), content_type="image/webp"
+            )
+            response = self.client.post(add, payload)
+            if response.status_code == 200:
+                self.fail(response.context["adminform"].form.errors.as_text())
+            self.assertRedirects(response, listing)
+        photos = list(Photograph.objects.all())
+        self.assertEqual(len(photos), 2)
+        self.assertTrue(all(p.source_file.name.endswith(".jpg") for p in photos))
+        self.assertNotContains(self.client.get("/en/patients/"), "/photos/")
+        for action in ("approve", "publish"):
+            self.client.post(
+                listing, {"action": action, "_selected_action": [p.pk for p in photos]}
+            )
+        self.client.logout()
+        for lang in ("en", "ne"):
+            page = self.client.get(f"/{lang}/patients/")
+            for photo in photos:
+                self.assertContains(page, f"/photos/{photo.pk}/")
+                self.assertNotContains(
+                    self.client.get(f"/{lang}/gallery/"), f"/photos/{photo.pk}/"
+                )
+        path = f"/photos/{photos[1].pk}/480.webp?natural=1"
+        self.assertEqual(self.client.get(path).status_code, 200)
+        self.client.force_login(self.manager)
+        self.client.post(
+            listing, {"action": "unpublish", "_selected_action": photos[1].pk}
+        )
+        self.client.logout()
+        self.assertEqual(self.client.get(path).status_code, 404)
+        self.assertNotContains(
+            self.client.get("/ne/patients/"), f"/photos/{photos[1].pk}/"
+        )
+
+    def test_gallery_bulk_release_and_restore(self):
+        from django.urls import reverse
+
+        def create(colour, **kwargs):
+            data = BytesIO()
+            Image.new("RGB", (240, 180), colour).save(data, "JPEG")
+            return Photograph.objects.create(
+                source_file=ContentFile(data.getvalue(), name="sample.jpg"),
+                title=colour,
+                **kwargs,
+            )
+
+        eligible = create("blue", permission=True, consent="exempt", evidence="Fixture")
+        pending = create("green")
+        withdrawn = create("red", consent="withdrawn")
+        url = reverse("admin:hub_photograph_changelist")
+
+        def apply(action, **fields):
+            response = self.client.post(
+                url,
+                {
+                    "action": action,
+                    "_selected_action": [eligible.pk, pending.pk, withdrawn.pk],
+                    **fields,
+                },
+                follow=True,
+            )
+            self.assertEqual(response.status_code, 200)
+            eligible.refresh_from_db()
+            return response
+
+        self.client.force_login(self.editor)
+        self.client.post(url, {"action": "approve", "_selected_action": eligible.pk})
+        eligible.refresh_from_db()
+        self.assertFalse(eligible.approved)
+        self.client.force_login(self.manager)
+        apply("publish")
+        self.assertFalse(Photograph.available().exists())
+        self.assertContains(apply("approve"), "Evidence reference missing")
+        self.assertTrue(eligible.approved)
+        self.assertFalse(Photograph.available().exists())
+        apply("place", slot="hypertension")
+        apply("include_gallery")
+        apply("reorder", first_position="22")
+        self.assertEqual(eligible.position, 22)
+        self.assertTrue(eligible.in_gallery)
+        self.assertEqual(eligible.placement, "hypertension")
+        apply("publish")
+        self.assertEqual(list(Photograph.available()), [eligible])
+        apply("unpublish")
+        self.assertTrue(eligible.approved)
+        self.assertFalse(Photograph.available().exists())
+        apply("archive")
+        apply("restore")
+        self.assertFalse(eligible.approved or eligible.archived)
+        withdrawn.refresh_from_db()
+        self.assertTrue(withdrawn.archived)
 
     def test_archive_boundaries(self):
         with ZipFile(self.source / "archive.zip", "w") as archive:
@@ -153,7 +548,9 @@ class Assets(TestCase):
         asset.source_file.storage.delete(asset.source_file.name)
         self.client.force_login(self.manager)
         self.assertEqual(self.client.get(url + "&preview=1").status_code, 404)
-        self.assertContains(self.client.get("/review/site/en/"), "courtyard")
+        home = self.client.get("/review/site/en/")
+        self.assertNotContains(home, 'class="scene-list"')
+        self.assertNotContains(home, "courtyard-")
 
     def test_preview_reading_print_and_withdrawal(self):
         obj = self.guide()

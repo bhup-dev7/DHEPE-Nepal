@@ -40,12 +40,12 @@ The 12 existing COPD papers and the shared warning sheet link to sections by top
 | --- | --- | --- |
 | LungHealthAwareenss_Leaflet.pdf | lung-health-0 | Historical campaign leaflet |
 | viber_image_2026-01-19_18-07-54-913.jpg | lung-health-1 | Cooking smoke |
-| viber_image_2026-01-19_18-07-54-966.jpg | lung-health-2 | Tobacco |
-| viber_image_2026-01-19_18-07-55-014.jpg | lung-health-3 | Smoking prevention |
-| viber_image_2026-01-19_18-07-55-095.jpg | lung-health-4 | Breathing assessments |
+| viber_image_2026-01-19_18-07-54-966.jpg | lung-health-2 | Global burden of lung disease |
+| viber_image_2026-01-19_18-07-55-014.jpg | lung-health-3 | Lung disease risk factors |
+| viber_image_2026-01-19_18-07-55-095.jpg | lung-health-4 | Respiratory health study in Karnali |
 | viber_image_2026-01-19_18-07-55-134.jpg | lung-health-5 | Physical activity |
-| viber_image_2026-01-19_18-07-55-172.jpg | lung-health-6 | Stove smoke |
-| viber_image_2026-01-19_18-07-55-210.jpg | lung-health-7 | Air pollution |
+| viber_image_2026-01-19_18-07-55-172.jpg | lung-health-6 | COPD in Nepal |
+| viber_image_2026-01-19_18-07-55-210.jpg | lung-health-7 | Global burden of COPD |
 
 The seven illustrations and historical leaflet are pending separate rights, accessibility and clinical review. The source leaflet has a blank third page, retained intact for review. Keep institutional branding. Check continuing relevance, contact details and permissions before replacing the proof with a release copy.
 

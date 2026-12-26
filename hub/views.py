@@ -163,11 +163,16 @@ def studio(request, lang, area="", key=""):
 
 
 def page(request, lang, area="", key="", review_item=None, studio_mode=False):
-    from .book import KINDS, allowed
+    from .book import KINDS, allowed, educational
     from .exhibit import gallery, open_reader
 
     books = (studio_mode or bool(review_item)) and allowed(request, "edition")
-    photographs = (studio_mode or bool(review_item)) and allowed(request, "photograph")
+    from .local_preview import gallery_files
+
+    local_files = gallery_files(request) if not (studio_mode or review_item) else ()
+    photographs = local_files or (
+        (studio_mode or bool(review_item)) and allowed(request, "photograph")
+    )
     prefix = "/review/site" if studio_mode or review_item else ""
     if lang not in ("en", "ne") or (
         area not in MAIN and not (area == "tools" and key in TOOLS)
@@ -185,6 +190,7 @@ def page(request, lang, area="", key="", review_item=None, studio_mode=False):
     live = Edition.live().filter(language=lang)
     resources = live.exclude(kind="condition")
     q = request.GET.get("q", "").strip()[:100]
+    kinds = set(educational(books).order_by().values_list("kind", flat=True).distinct())
     subjects = {
         slug: dict(short=words[i], focus=words[i + 2], question=words[i + 4])
         for slug, words in DISCUSSION.items()
@@ -196,15 +202,16 @@ def page(request, lang, area="", key="", review_item=None, studio_mode=False):
     suffix = ("?" + query.urlencode()) if query else ""
     ctx = dict(
         studio=studio_mode,
+        local_gallery=bool(local_files),
         book_preview=books,
         photo_preview=photographs,
         preview_prefix=prefix,
         subjects=subjects,
         lite=request.COOKIES.get("dhepe_lite") == "1",
-        menu_photo=pictures("menu", lang),
+        menu_photo=pictures("menu", lang, preview=photographs),
         recommendation=resources.filter(featured=True).first(),
         photo=pictures(key or area, lang, preview=photographs),
-        slides=pictures("hero", lang, 6, photographs) if not area else [],
+        slides=pictures("hero", lang, None, photographs) if not area else [],
         community=pictures("community", lang, preview=photographs) if not area else [],
         subject=subjects.get(key) if area == "conditions" else None,
         audience_page=area in AUDIENCES,
@@ -222,6 +229,7 @@ def page(request, lang, area="", key="", review_item=None, studio_mode=False):
         conditions=labels(CONDITIONS),
         audiences=labels(AUDIENCES),
         formats=labels(FORMATS),
+        collections={k: FORMATS[k][i] for k in KINDS if k in kinds},
         programs=programs,
         tools=labels(TOOLS),
         pages=labels(PAGES),
@@ -413,11 +421,13 @@ def page(request, lang, area="", key="", review_item=None, studio_mode=False):
             }[area]
         }
     else:
+        # Illustrated guides and stories already have dedicated homepage sections.
+        other_resources = resources.exclude(kind__in=["illustrated", "fiction"])
         ctx.update(
             tasks=[(icon, path, words[i]) for icon, path, *words in TASKS],
             videos=resources.filter(kind="video")[:3],
-            featured=resources.filter(featured=True)[:3],
-            latest=resources.filter(featured=False)[:4],
+            featured=other_resources.filter(featured=True)[:3],
+            latest=other_resources.filter(featured=False)[:4],
         )
         community(ctx, request)
         setting = ctx["setting"]
@@ -433,7 +443,7 @@ def page(request, lang, area="", key="", review_item=None, studio_mode=False):
 def public_response(request, ctx):
     from .exhibit import populate
 
-    if ctx.get("studio"):
+    if ctx.get("studio") or ctx.get("local_gallery"):
         ctx["review_mode"] = True
     populate(ctx, request)
     describe(ctx, request)
@@ -441,7 +451,9 @@ def public_response(request, ctx):
     response["Cache-Control"] = "private, no-store"
     if ctx.get("review_mode"):
         response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
-        response["Referrer-Policy"] = "no-referrer"
+        response["Referrer-Policy"] = (
+            "same-origin" if ctx.get("local_gallery") else "no-referrer"
+        )
     response["Vary"] = "Cookie"
     if not ctx.get("review_mode") and request.COOKIES.get("dhepe_lang") != ctx["lang"]:
         response.set_cookie(

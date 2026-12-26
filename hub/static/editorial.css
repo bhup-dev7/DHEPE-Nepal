@@ -49,8 +49,7 @@
 figure {
   margin: 0;
 }
-.scene-list .photo img,
-.scene-list .art {
+.scene-list .photo img {
   object-fit: cover;
   object-position: 60% center;
   height: 100%;
@@ -59,8 +58,23 @@ figure {
   display: block;
   border-radius: 16px 16px 72px 16px;
 }
-.scene-list .art {
-  contain: size;
+.intro:only-child,
+.inner .layout > :only-child,
+.split > :only-child,
+.cp-title > :only-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 801px) {
+  .intro:only-child {
+    text-align: center;
+  }
+  .intro:only-child :is(.kicker, .actions) {
+    justify-content: center;
+  }
+  .intro:only-child :is(p, .search) {
+    margin-inline: auto;
+    max-width: 64ch;
+  }
 }
 .scene-list figcaption {
   margin-top: 12px;
@@ -127,16 +141,10 @@ figure {
   padding-left: 0;
 }
 .partnership {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5%;
-  align-items: center;
   padding-bottom: var(--space);
 }
-.partnership img {
-  max-height: 310px;
-  object-fit: cover;
-  width: 100%;
+.partnership p {
+  max-width: 70ch;
 }
 @media (max-width: 1099px) {
   .tasks {
@@ -144,9 +152,6 @@ figure {
   }
   .opening .wrap {
     grid-template-columns: 1fr 1fr;
-  }
-  .opening .art {
-    object-position: 65% center;
   }
   .paths .audience {
     grid-template-columns: 1fr 1fr;
@@ -157,8 +162,7 @@ figure {
   }
 }
 @media (max-width: 800px) {
-  .opening .wrap,
-  .partnership {
+  .opening .wrap {
     grid-template-columns: 1fr;
     gap: 18px;
   }
@@ -178,15 +182,6 @@ figure {
     gap: 0 16px;
     font-size: 0.94rem;
     justify-content: space-between;
-  }
-  .scene-list .art {
-    contain: none;
-    aspect-ratio: 1.85;
-    height: auto;
-    min-height: 0;
-    max-height: 370px;
-    object-position: 50% 53%;
-    border-radius: 12px 12px 44px 12px;
   }
   .tasks {
     gap: 0 20px;
@@ -1153,6 +1148,4 @@ html:not([data-scale="100"])[data-scale] :is(p, label, button, small, main a) {
     text-wrap: balance;
   }
 }
-.painting { display: block; min-height:0 }
-@media(min-width:801px){.scene-list .painting{position:relative}.scene-list .painting img{position:absolute;inset:0}}
 @media(max-width:760px){.js #refine + #library-filters{display:none}}

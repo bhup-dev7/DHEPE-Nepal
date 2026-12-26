@@ -1,0 +1,37 @@
+{% load ui %}
+<section class="wrap highlights" aria-labelledby="highlights-title">
+  <h2 id="highlights-title">{% t 'News & gallery' 'समाचार र तस्बिर सङ्ग्रह' %}</h2>
+  <div class="highlight-links">
+    <a href="{{ base }}news/">{% t 'News' 'समाचार' %}</a>
+    <a href="{{ base }}gallery/">{% t 'Gallery' 'तस्बिर' %}</a>
+    {% if not setting.hide_programmes %}<a href="{{ base }}programmes/">{% t 'Programmes' 'कार्यक्रम' %}</a>{% endif %}
+    <a href="{{ base }}conditions/">{% t 'Conditions' 'स्वास्थ्य समस्या' %}</a>
+  </div>
+  <div class="highlight-window">
+    <div class="highlight-strip">
+      <article>
+        <div><h3>{% if updates %}{{ updates.0.title }}{% else %}{% t 'News and stories' 'समाचार र अनुभव' %}{% endif %}</h3>
+        {% if updates %}<p>{{ updates.0.summary|truncatewords:24 }}</p>{% endif %}
+        <a href="{{ base }}news/{% if updates %}{{ updates.0.slug }}/{% endif %}">{% t 'Visit the newsroom' 'समाचार हेर्नुहोस्' %} →</a></div>
+        {% if community %}{% include 'ui/picture.html' with pic=community.0 %}{% else %}{% include 'ui/highlight_art.html' with icon="FileText" %}{% endif %}
+      </article>
+      <article>
+        <div><h3>{% t 'Health education in action' 'स्वास्थ्य शिक्षाका झलकहरू' %}</h3>
+        <a href="{{ base }}gallery/">{% t 'Open photo gallery' 'तस्बिर सङ्ग्रह हेर्नुहोस्' %} →</a></div>
+        {% if slides %}{% include 'ui/picture.html' with pic=slides.0 %}{% else %}{% include 'ui/highlight_art.html' with icon="Users" %}{% endif %}
+      </article>
+      {% if not setting.hide_programmes %}<article>
+        <div><h3>{% t 'Programmes and initiatives' 'कार्यक्रम र पहलहरू' %}</h3>
+        <a href="{{ base }}programmes/">{% t 'Explore programmes' 'कार्यक्रम हेर्नुहोस्' %} →</a></div>
+        {% include 'ui/highlight_art.html' with icon="HeartHandshake" %}
+        {% for pic in slides %}{% if pic.destination == 'programmes' %}{% include 'ui/picture.html' %}{% endif %}{% endfor %}
+      </article>{% endif %}
+      <article>
+        <div><h3>{% t 'Explore health conditions' 'स्वास्थ्य समस्याबारे बुझ्नुहोस्' %}</h3>
+        <a href="{{ base }}conditions/">{% t 'Choose a topic' 'विषय छान्नुहोस्' %} →</a></div>
+        {% include 'ui/highlight_art.html' with icon="HeartPulse" %}
+        {% for pic in slides %}{% if pic.destination == 'hypertension' %}{% include 'ui/picture.html' %}{% endif %}{% endfor %}
+      </article>
+    </div>
+  </div>
+</section>

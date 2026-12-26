@@ -18,21 +18,22 @@ On a fresh local installation, run `python manage.py setup_roles` and `python ma
 
 Sign in to /admin/ and create a separate named user with Active, Staff status and Content Editor. Use an authorised programme administrator for the combined site preview. No default logins or public registration are installed. The existing staff and clinical procedures still apply.
 
-## Import from the original collection
+## Import from the selected HCAN collection
 
-Create the Git-ignored `source_materials` folder beside manage.py, or specify an absolute, private path outside the repository. Keep all source files outside static and the web root. Leave ZIPs intact. Use the four ward ZIPs, COPD project ZIP, 2026 ELF Rasuwa ZIP, IMG_5778.webp, IEC MATERIALS ZIP, five illustrated IEC PDFs and the separate Patient Stories PDF. The older import_photos command is still available for other editorial sets.
+`Start DHEPE Nepal.cmd` uses the selected folder below by default. Set `DHEPE_SOURCE` explicitly to override that path. Keep all originals outside the web root. The selected folder has 27 photographs, five illustrated guide PDFs, one story PDF, one campaign leaflet PDF and seven campaign JPEGs. The larger archive set described in the historical inventory is unnecessary for this import.
 
-~~~text
-python manage.py import_dhepe_assets --source source_materials --dry-run
-python manage.py import_dhepe_assets --source source_materials --draft --warm-images
+~~~bat
+set "DHEPE_SOURCE=%USERPROFILE%\Downloads\Photos & Video with Each Condition Document"
+python manage.py import_dhepe_assets --source "%DHEPE_SOURCE%" --dry-run
+python manage.py import_dhepe_assets --source "%DHEPE_SOURCE%" --draft --warm-images
 ~~~
 
-The second command uses the sole active staff Content Editor if there is exactly one. With multiple editors append `--editor` followed by the exact authorised username. In Windows Command Prompt, you can enter the real username once for both imports.
+Run the dry run first. Confirm the intended source and take a backup before a draft import. The second Python command uses the sole active staff Content Editor if there is exactly one. With multiple editors append `--editor` followed by the exact authorised username. In Windows Command Prompt, you can enter the real username once for both imports.
 
 ~~~bat
 set /p DHEPE_EDITOR=Content Editor username:
 python manage.py import_copd --editor "%DHEPE_EDITOR%"
-python manage.py import_dhepe_assets --source source_materials --draft --warm-images --editor "%DHEPE_EDITOR%"
+python manage.py import_dhepe_assets --source "%DHEPE_SOURCE%" --draft --warm-images --editor "%DHEPE_EDITOR%"
 python manage.py runserver
 ~~~
 

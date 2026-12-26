@@ -58,6 +58,27 @@ class PortalTests(TestCase):
         self.assertContains(self.client.get("/en/search/?q=copd"), "COPD")
         self.assertEqual(self.client.get("/ne/conditions/nonsense/").status_code, 404)
 
+    def test_header_logo_and_data_saver(self):
+        for lang in ("en", "ne"):
+            url = f"/{lang}/"
+            page = self.client.get(url).content.decode()
+            header = page.split("<header>", 1)[1].split("</header>", 1)[0]
+            self.assertIn(f'class="header-brand" href="{url}"', header)
+            self.assertNotIn("identity.webp", header)
+            self.assertIn('src="/static/dhepe-header.webp"', header)
+            self.assertIn('data-animation="/static/dhepe-header.mp4', header)
+            footer = page.split("<footer", 1)[1]
+            self.assertIn('src="/static/dhepe-footer.jpeg"', footer)
+            self.assertIn('src="/static/hcan.webp"', footer)
+            self.assertNotIn("identity.webp", footer)
+            self.assertNotIn("dhepe-header.mp4", footer)
+
+            lite = Client()
+            lite.cookies["dhepe_lite"] = "1"
+            response = lite.get(url)
+            self.assertContains(response, "/static/dhepe-header.webp")
+            self.assertNotContains(response, "/static/dhepe-header.mp4")
+
     def test_contact(self):
         data = {"category": "feedback", "message": "hello"}
         self.client.post("/en/contact/", data)
@@ -207,13 +228,16 @@ class PortalTests(TestCase):
         self.assertEqual(set(CONDITIONS), set(DISCUSSION))
         for index, lang in enumerate(("en", "ne")):
             home = self.client.get(f"/{lang}/")
-            self.assertContains(home, "courtyard-640.webp")
-            self.assertContains(home, "communities-720.webp")
+            self.assertNotContains(home, "courtyard-")
+            self.assertNotContains(home, "communities-")
+            self.assertNotContains(home, "family-640.webp")
+            self.assertNotContains(home, 'class="scene-list"')
             self.assertContains(home, ("Proposed", "प्रस्तावित")[index], count=5)
             self.assertNotContains(home, ("Latest resources", "नयाँ सामग्री")[index])
             for key, words in DISCUSSION.items():
                 self.assertContains(home, f"/static/subjects.svg#{key}")
                 detail = self.client.get(f"/{lang}/conditions/{key}/")
+                self.assertNotContains(detail, "copd-walk")
                 self.assertContains(detail, words[4 + index])
                 self.assertContains(detail, f"/{lang}/tools/visit/")
                 self.assertNotContains(detail, "Test edition")

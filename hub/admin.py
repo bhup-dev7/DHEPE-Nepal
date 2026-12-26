@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django import forms
 from django.contrib import admin, messages
+from django.contrib.admin.helpers import ActionForm
 from django.contrib.admin.models import LogEntry
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -22,6 +23,7 @@ from .models import (
     Setting,
     Update,
 )
+from .photo_form import PhotoForm, placements, section_path
 
 admin.site.site_header = "DHEPE Nepal · Staff"
 admin.site.index_title = "Overview"
@@ -514,11 +516,79 @@ class Blocks(admin.StackedInline):
 Library.inlines = [Blocks]
 
 
+class PhotoActions(ActionForm):
+    slot = forms.ChoiceField(label="Placement", required=False, choices=placements)
+    first_position = forms.IntegerField(
+        label="Start order at", required=False, min_value=0, max_value=32767
+    )
+
+
 @admin.register(Photograph)
 class GalleryAdmin(admin.ModelAdmin):
+    form = PhotoForm
+    fieldsets = (
+        (
+            "Upload and placement",
+            {
+                "fields": (
+                    "source_file",
+                    "thumbnail",
+                    "placement",
+                    "position",
+                    "in_gallery",
+                    "category",
+                    "topic",
+                    "programme",
+                    "destination",
+                    "page_links",
+                )
+            },
+        ),
+        ("English", {"fields": ("title", "alt", "caption", "note")}),
+        ("नेपाली", {"fields": ("title_ne", "alt_ne", "caption_ne", "note_ne")}),
+        (
+            "Source and permission",
+            {
+                "fields": (
+                    "source",
+                    "credit",
+                    "location",
+                    "taken",
+                    "permission",
+                    "consent",
+                    "evidence",
+                )
+            },
+        ),
+        (
+            "Publication",
+            {
+                "description": "Save the record, then select it in Photographs to approve and publish. Check the linked pages after release.",
+                "fields": (
+                    "starts",
+                    "expires",
+                    "approved",
+                    "archived",
+                    "release_status",
+                ),
+            },
+        ),
+        (
+            "Crop focus (%)",
+            {
+                "classes": ("collapse",),
+                "fields": (
+                    ("desktop_x", "desktop_y"),
+                    ("mobile_x", "mobile_y"),
+                ),
+            },
+        ),
+    )
     list_display = (
         "thumbnail",
         "title",
+        "release_status",
+        "page_links",
         "placement",
         "position",
         "consent",
@@ -533,20 +603,170 @@ class GalleryAdmin(admin.ModelAdmin):
         "topic",
         "consent",
         "approved",
+        "publication_hold",
         "permission",
         "archived",
         "category",
         "in_gallery",
     )
     search_fields = ("title", "title_ne", "credit", "location")
-    readonly_fields = ("thumbnail",)
-    actions = ("archive",)
+    readonly_fields = (
+        "thumbnail",
+        "approved",
+        "archived",
+        "release_status",
+        "page_links",
+    )
+    action_form = PhotoActions
+    actions = (
+        "approve",
+        "publish",
+        "unpublish",
+        "archive",
+        "restore",
+        "include_gallery",
+        "place",
+        "reorder",
+    )
+
+    @admin.display(description="Website pages")
+    def page_links(self, obj):
+        if not obj or not obj.pk:
+            return "Links appear after saving."
+        if not obj.placement and not obj.in_gallery:
+            return "Attachment only"
+        path = section_path(obj.placement)
+        return format_html(
+            '<a href="/en/{}" target="_blank" rel="noopener">English</a> · '
+            '<a href="/ne/{}" lang="ne" target="_blank" rel="noopener">नेपाली</a>',
+            path,
+            path,
+        )
+
+    @admin.display(description="Publication status")
+    def release_status(self, obj):
+        if not obj or not obj.pk:
+            return "Save a private draft first."
+        reasons = obj.release_blockers()
+        if reasons:
+            return "; ".join(reasons)
+        if not obj.approved:
+            return "Ready for approval"
+        return "Approved, not published" if obj.publication_hold else "Released"
+
+    @transaction.atomic
+    def _apply(self, request, queryset, operation, **changes):
+        if not self.has_change_permission(request):
+            raise PermissionDenied
+        changed = 0
+        for photo in queryset.select_for_update().order_by("position", "pk"):
+            if not self.has_change_permission(request, photo):
+                raise PermissionDenied
+            reasons = []
+            if operation in ("approve", "publish"):
+                reasons = photo.release_blockers()
+                if operation == "publish" and not photo.approved:
+                    reasons.append("Approval required")
+                if operation == "approve" and photo.approved:
+                    continue
+            elif operation == "restore":
+                if not photo.archived:
+                    continue
+                if photo.consent == "withdrawn":
+                    reasons.append("Consent withdrawn")
+            if reasons:
+                self.message_user(
+                    request, f"#{photo.pk}: {'; '.join(reasons)}", messages.WARNING
+                )
+                continue
+            updates = changes.copy()
+            if operation == "reorder":
+                updates["position"] += changed
+            if operation != "reorder" and all(
+                getattr(photo, key) == value for key, value in updates.items()
+            ):
+                continue
+            Photograph.objects.filter(pk=photo.pk).update(**updates)
+            self.log_change(request, photo, f"{operation}: {updates}")
+            changed += 1
+        self.message_user(request, f"Photographs updated: {changed}")
+
+    @admin.action(
+        description="Approve eligible photos without publishing", permissions=["change"]
+    )
+    def approve(self, request, queryset):
+        self._apply(request, queryset, "approve", approved=True, publication_hold=True)
+
+    @admin.action(
+        description="Publish eligible approved photos", permissions=["change"]
+    )
+    def publish(self, request, queryset):
+        self._apply(request, queryset, "publish", publication_hold=False)
+
+    @admin.action(description="Unpublish and retain approval", permissions=["change"])
+    def unpublish(self, request, queryset):
+        self._apply(request, queryset, "unpublish", publication_hold=True)
 
     @admin.action(
         description="Archive and unpublish photographs", permissions=["change"]
     )
     def archive(self, request, queryset):
-        queryset.update(archived=True, approved=False)
+        self._apply(
+            request,
+            queryset,
+            "archive",
+            archived=True,
+            approved=False,
+            publication_hold=True,
+        )
+
+    @admin.action(
+        description="Restore archived photos as private drafts", permissions=["change"]
+    )
+    def restore(self, request, queryset):
+        self._apply(
+            request,
+            queryset,
+            "restore",
+            archived=False,
+            approved=False,
+            publication_hold=True,
+        )
+
+    @admin.action(description="Include in gallery", permissions=["change"])
+    def include_gallery(self, request, queryset):
+        self._apply(request, queryset, "include gallery", in_gallery=True)
+
+    @admin.action(
+        description="Assign placement using Placement field", permissions=["change"]
+    )
+    def place(self, request, queryset):
+        slot = request.POST.get("slot", "").strip()
+        choices = {value for value, _ in placements() if value}
+        if slot not in choices:
+            self.message_user(
+                request,
+                "Choose a placement: " + ", ".join(sorted(choices)),
+                messages.ERROR,
+            )
+            return
+        self._apply(request, queryset, "place", placement=slot)
+
+    @admin.action(
+        description="Renumber in current display order", permissions=["change"]
+    )
+    def reorder(self, request, queryset):
+        start = request.POST.get("first_position", "")
+        if (
+            not start.isdecimal()
+            or len(start) > 5
+            or int(start) + queryset.count() > 32768
+        ):
+            self.message_user(
+                request, "Enter a starting order that fits 0–32767.", messages.ERROR
+            )
+            return
+        self._apply(request, queryset, "reorder", position=int(start))
 
     def thumbnail(self, obj):
         if obj and obj.pk:

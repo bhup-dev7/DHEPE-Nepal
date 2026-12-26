@@ -12,8 +12,7 @@
 <a class="redlink" href="{% if alerts and is_index or item.layout == 'urgent' or item.layout == 'leaflet' %}#warning{% elif alerts %}{{ alerts.address }}#warning{% else %}{{ base }}urgent-help/{% endif %}"><svg aria-hidden="true"><use href="/static/icons.svg#CircleAlert"/></svg> {% t 'Urgent help' 'तत्काल सहयोग' %}</a>
 </div></div>
 {% if is_index and photo %}{% include "ui/picture.html" with pic=photo.0 priority=True %}{% elif item.picture %}<figure><img class="cover" src="/copd-media/{{ item.pk }}/picture/{% if review_mode %}?preview=1{% endif %}" alt="{{ item.alt_text }}"><figcaption>{{ item.caption }}</figcaption></figure>
-{% elif is_index and not lite %}<picture><source media="(max-width:550px)" srcset="/static/copd-walk-640.webp"><img class="cover" fetchpriority="high" width="990" height="660" src="/static/copd-walk.webp" alt="{% t 'A man pauses for breath on an uphill path with his daughter nearby. Illustration.' 'उकालोमा सास फेर्न रोकिएका व्यक्ति र नजिकै उनकी छोरीको चित्र।' %}"></picture>
-{% else %}<svg class="paper-icon" aria-hidden="true"><use href="/static/copd-icons.svg#{{ item.badge }}"/></svg>{% endif %}
+{% elif item.badge %}<svg class="paper-icon" aria-hidden="true"><use href="/static/copd-icons.svg#{{ item.badge }}"/></svg>{% endif %}
 </div></div></div>
 <div class="wrap cp-body">
 {% include "ui/reading.html" %}

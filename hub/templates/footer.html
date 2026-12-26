@@ -1,8 +1,11 @@
 {% load ui %}
-<footer itemscope itemtype="https://schema.org/Organization">
+<footer id="footer" itemscope itemtype="https://schema.org/Organization">
 <div class="wrap">
 <div class="foot-grid">
-<div><div class="signatures"><a href="{{ base }}"><img class="logo" width="500" height="197" loading="lazy" alt="DHEPE Nepal" src="/static/identity.webp"></a><a href="{{ base }}about-hcan/"><img src="/static/hcan.webp" loading="lazy" width="62" height="62" alt="HCAN"></a></div>
+<div><div class="signatures">
+<a href="{{ base }}" aria-label="{% t 'DHEPE Nepal home' 'DHEPE Nepal गृहपृष्ठ' %}"><img class="logo" width="1448" height="1086" loading="lazy" alt="DHEPE Nepal" src="/static/dhepe-footer.jpeg"></a>
+<a href="{{ base }}about-hcan/"><img src="/static/hcan.webp" loading="lazy" width="62" height="62" alt="HCAN"></a>
+</div>
 <p><b>{% t 'One Nepal. One Health Education Platform.' 'एक नेपाल। एक स्वास्थ्य शिक्षा मञ्च।' %}</b></p>
 <p>{% t 'Health education for patients, caregivers and health workers in Nepal.' 'नेपालका बिरामी, हेरचाहकर्ता र स्वास्थ्यकर्मीका लागि स्वास्थ्य शिक्षा।' %}</p>
 <a href="{{ alt|default:opposite }}" lang="{% t 'ne' 'en' %}"><svg aria-hidden="true"><use href="/static/icons.svg#Languages"/></svg> {% t 'नेपालीमा हेर्नुहोस्' 'View in English' %}</a></div>
@@ -21,7 +24,12 @@
 <a href="mailto:{{ setting.contact|default:'info@hcan.org.np' }}">{{ setting.contact|default:'info@hcan.org.np' }}</a>
 <p>{% t 'Sanobharyang, Kathmandu, Nepal' 'सानोभर्‍याङ, काठमाडौं, नेपाल' %}</p>
 <a href="{% t '/admin/' '/admin/login/?language=ne' %}">{% t 'Staff sign in' 'कर्मचारी प्रवेश' %}</a></details></div>
-<div class="legal"><p>{{ disclaimer }}</p><div>
+</div>
+<div class="legal" id="footer-legal">
+<p>{{ disclaimer }}</p>
+<div>
 {% for k,v in pages.items %}{% if k == 'privacy' or k == 'terms' or k == 'accessibility' or k == 'disclaimer' or k == 'editorial-policy' %}<a href="{{ base }}{{ k }}/">{{ v }}</a>{% endif %}{% endfor %}
-</div><small>© {% now "Y" %} <span itemprop="name">Health Care Association of Nepal (HCAN)</span> · SWASTHYA SEWA SANG NEPAL</small></div>
-</div></footer>
+</div>
+<small>© {% now "Y" %} <span itemprop="name">Health Care Association of Nepal (HCAN)</span> · SWASTHYA SEWA SANG NEPAL</small>
+</div>
+</footer>

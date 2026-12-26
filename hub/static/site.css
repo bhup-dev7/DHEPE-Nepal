@@ -684,18 +684,24 @@ footer p {
 }
 .legal {
   border-top: 1px solid #496768;
-  padding: 20px 0 34px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 28px var(--gutter, 5%);
   font-size: 13px;
+  text-align: center;
+  text-wrap: balance;
 }
 .legal p {
   max-width: 95ch;
+  margin: 0;
 }
 .legal div {
   flex-wrap: wrap;
+  justify-content: center;
   gap: 4px 24px;
 }
 .legal small {
-  margin-top: 16px;
   font-size: 12px;
   color: #c5dcd8;
 }
@@ -1215,10 +1221,15 @@ form.contact label[for="id_consent"] {
 .signatures a:focus-visible {
   outline-color: var(--red);
 }
+/* Center the full JPEG and hide only the white space above and below the mark. */
+.signatures a:first-child {
+  width: 216px;
+  aspect-ratio: 2.45;
+  overflow: hidden;
+}
 .signatures .logo {
   padding: 0;
-  max-width: 100%;
-  width: 166px;
+  width: 100%;
 }
 .signatures img {
   flex-shrink: 1;

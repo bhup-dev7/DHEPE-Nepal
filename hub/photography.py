@@ -1,5 +1,6 @@
 from io import BytesIO
 
+import pillow_heif
 from django.core.cache import cache
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
@@ -10,6 +11,25 @@ from PIL import Image, ImageOps
 
 from .catalog import CONDITIONS
 from .models import Photograph
+
+IMAGES = {".heic", ".heif", ".jpg", ".jpeg", ".webp", ".png"}
+
+
+def decode(data, ext):
+    if ext in (".heic", ".heif"):
+        pillow_heif.register_heif_opener()
+    with Image.open(BytesIO(data)) as source_image:
+        if (
+            source_image.format not in ("JPEG", "PNG", "HEIF", "WEBP")
+            or source_image.width * source_image.height > 50000000
+        ):
+            raise ValueError("Unsupported image.")
+        im = ImageOps.exif_transpose(source_image).convert("RGB")
+        im.thumbnail((1920, 1920), Image.Resampling.LANCZOS)
+        im.info.clear()
+        buf = BytesIO()
+        im.save(buf, "JPEG", quality=94)
+        return buf.getvalue()
 
 
 def localise(photo, lang):
@@ -28,17 +48,32 @@ def localise(photo, lang):
 def inventory(preview):
     if not preview:
         return Photograph.available()
+    if isinstance(preview, tuple):
+        from django.db.models import Q
+        from django.utils import timezone
+
+        now = timezone.now()
+        pending = Photograph.objects.filter(
+            source_file__in=preview,
+            archived=False,
+            publication_hold=False,
+            consent="pending",
+            starts__lte=now,
+        ).filter(Q(expires__isnull=True) | Q(expires__gt=now))
+        return Photograph.available() | pending
     return Photograph.objects.filter(archived=False).exclude(consent="withdrawn")
 
 
 def pictures(slot, lang, count=1, preview=False):
-    if not slot:
+    if not slot or (count is not None and count <= 0):
         return []
-    return [
-        localise(p, lang)
-        for p in inventory(preview).filter(placement=slot)[:count]
-        if p.source_file and p.source_file.storage.exists(p.source_file.name)
-    ]
+    selected = []
+    for p in inventory(preview).filter(placement=slot).iterator(chunk_size=12):
+        if p.source_file and p.source_file.storage.exists(p.source_file.name):
+            selected.append(localise(p, lang))
+            if len(selected) == count:
+                break
+    return selected
 
 
 def rendition(asset, size, fmt):
@@ -72,9 +107,16 @@ def photo(request, pk, size, fmt):
         and request.user.is_staff
         and request.user.has_perm("hub.view_photograph")
     ):
-        raise Http404
+        from .local_preview import gallery_files
+
+        scope = gallery_files(request)
+        if not scope:
+            raise Http404
+        staff = False
+    else:
+        scope = False
     asset = get_object_or_404(
-        Photograph.objects.all() if staff else Photograph.available(), pk=pk
+        Photograph.objects.all() if staff else inventory(scope), pk=pk
     )
     if not asset.source_file or not asset.source_file.storage.exists(
         asset.source_file.name

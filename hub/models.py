@@ -594,6 +594,7 @@ class Photograph(m.Model):
         help_text="Private reference to permission and consent records. No patient information.",
     )
     approved = m.BooleanField(default=False)
+    publication_hold = m.BooleanField(default=False, editable=False)
     archived = m.BooleanField(default=False)
     starts = m.DateTimeField(default=timezone.now)
     expires = m.DateTimeField(null=True, blank=True)
@@ -611,18 +612,45 @@ class Photograph(m.Model):
 
     @classmethod
     def available(cls):
+        from django.db.models.functions import Trim
+
         now = timezone.now()
         return (
             cls.objects.filter(
                 approved=True,
+                publication_hold=False,
                 permission=True,
                 archived=False,
                 consent__in=["verified", "exempt"],
                 starts__lte=now,
             )
-            .exclude(evidence="")
+            .alias(release_reference=Trim("evidence"))
+            .exclude(release_reference="")
             .filter(m.Q(expires__gt=now) | m.Q(expires__isnull=True))
         )
+
+    def release_blockers(self):
+        now = timezone.now()
+        reasons = []
+        if self.archived:
+            reasons.append("Archived")
+        if not self.permission:
+            reasons.append("Publication permission missing")
+        if self.consent == "withdrawn":
+            reasons.append("Consent withdrawn")
+        elif self.consent not in ("verified", "exempt"):
+            reasons.append("Consent or documented exemption missing")
+        if not self.evidence.strip():
+            reasons.append("Evidence reference missing")
+        if self.starts > now:
+            reasons.append("Publication not started")
+        if self.expires and self.expires <= now:
+            reasons.append("Publication expired")
+        if not self.source_file or not self.source_file.storage.exists(
+            self.source_file.name
+        ):
+            reasons.append("Original file missing")
+        return reasons
 
     def clean(self):
         import hashlib

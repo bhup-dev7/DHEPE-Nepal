@@ -16,6 +16,25 @@ with sync_playwright() as pw:
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto(root)
+        logo_clip = pg.locator("header .header-brand video")
+        assert not logo_clip.count()
+        pg.emulate_media(reduced_motion="no-preference")
+        pg.wait_for_function(
+            """() => {
+                const v = document.querySelector('header .header-brand video');
+                return v?.loop && v.muted && v.playsInline && v.currentTime > 0;
+            }"""
+        )
+        assert logo_clip.count() == 1
+        pg.emulate_media(reduced_motion="reduce")
+        logo_clip.wait_for(state="detached")
+        assert pg.locator("header .header-brand img").is_visible()
+        for _ in range(2):
+            pg.locator("#menu").press("Enter")
+            pg.locator("#nav summary").first.press("ArrowDown")
+            pg.keyboard.press("Escape")
+            assert pg.locator("#menu").get_attribute("aria-expanded") == "false"
+            assert pg.locator("#menu:focus").count()
         pg.locator("#menu").tap()
         pg.locator("#nav summary").first.press("ArrowDown")
         pg.keyboard.press("Enter")
@@ -39,6 +58,11 @@ with sync_playwright() as pw:
         pg.locator("#library-filters select[name=condition]").select_option("copd")
         pg.locator("#library-filters button").click()
         pg.wait_for_url("**/library/?**condition=copd**")
+        assert (
+            pg.locator(".worksheet-prompt a")
+            .get_attribute("href")
+            .endswith("?condition=copd&download=text")
+        )
         pg.go_back()
         assert "kind=handout" in pg.url
         pg.goto(root + "institutions/")
@@ -54,6 +78,14 @@ with sync_playwright() as pw:
         requests.clear()
         pg.goto(root)
         assert not any("courtyard" in r or "communities" in r for r in requests)
+        assert not pg.locator("picture.photo").count()
+        active = pg.locator(".question:not([inert])")
+        first_question = active.inner_text()
+        pg.locator(".step-controls button").last.press("ArrowRight")
+        assert active.inner_text() != first_question
+        question = active.locator("p").inner_text()
+        active.locator("a").click()
+        assert question in pg.locator("main").inner_text()
         assert not errors, errors
         pg.close()
         page = browser.new_page(

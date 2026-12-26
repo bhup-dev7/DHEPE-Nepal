@@ -4,7 +4,7 @@
 <section class="fold f{{ n }}"><div class="num">{{ n }}</div>
 {% if n == 1 %}{% include "copd/brand.html" %}{% endif %}
 <h2>{{ b.heading }}</h2>
-{% if n == 1 %}<img src="/static/copd-walk.webp" width="990" height="660" alt="{% t 'A man stops for breath uphill beside his daughter.' 'छोरीसँग उकालो हिँड्दा सास फेर्न रोकिएका व्यक्ति।' %}">
+{% if n == 1 %}
 <p>{{ b.body }}</p><a href="#warning">{% t 'Emergency signs' 'आकस्मिक लक्षण' %} →</a>
 {% elif n == 2 %}{% include 'copd/air.html' %}<p>{{ b.body }}</p>{% include 'copd/tiles.html' with blocks=risk.parts.risk %}
 {% elif n == 3 %}{% include 'copd/tiles.html' with blocks=daily.parts.action %}<label>{{ b.body }}<textarea rows="1" autocomplete="off"></textarea></label>

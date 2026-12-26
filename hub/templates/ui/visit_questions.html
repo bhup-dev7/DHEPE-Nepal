@@ -1,0 +1,13 @@
+{% load ui %}
+<aside class="visit-questions" aria-labelledby="question-heading">
+<h2 id="question-heading">{% t 'Ask your health worker' 'स्वास्थ्यकर्मीलाई सोध्नुहोस्' %}</h2>
+<div class="question-stack" aria-live="polite" aria-atomic="true">
+{% for slug,topic in subjects.items %}
+<div class="question" {% if not forloop.first %}hidden{% endif %}>
+<div class="question-topic"><svg aria-hidden="true"><use href="/static/subjects.svg#{{ slug }}"/></svg>{{ topic.short }}</div>
+<p>{{ topic.question }}</p>
+<a href="{{ base }}tools/visit/?condition={{ slug }}">{% t 'Use this question in my visit worksheet' 'यो प्रश्न भेटघाट फाराममा राख्नुहोस्' %} →</a>
+</div>
+{% endfor %}
+</div>
+</aside>

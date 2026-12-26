@@ -8,7 +8,7 @@
 <p class="lead">{{ copy }}</p>
 {% if area == 'about' or area == 'about-hcan' %}<p>SWASTHYA SEWA SANG NEPAL<br>Sanobharyang, Kathmandu, Nepal<br>{% t 'Programme lead' 'कार्यक्रम प्रमुख' %} · Dr. Prajwal Bhandari, MBBS<br><a href="https://www.hcanepal.org.np">www.hcanepal.org.np</a></p>{% endif %}
 {% if area != 'urgent-help' %}<a href="{{ base }}contact/">{% t 'Contact HCAN' 'सम्पर्क गर्नुहोस्' %} →</a>{% endif %}
-{% if area == "about" or area == "about-hcan" %}</div>{% if field_photo %}{% include 'ui/field.html' with pic=field_photo.0 %}{% else %}{% include 'family.html' %}{% endif %}</div>{% include 'visit_prompts.html' %}{% endif %}
+{% if area == "about" or area == "about-hcan" %}</div>{% if field_photo %}{% include 'ui/field.html' with pic=field_photo.0 %}{% endif %}</div>{% include 'visit_prompts.html' %}{% endif %}
 {% include "ui/organisation.html" %}
 {% elif area == 'tools' %}{% include "sheet.html" %}
 {% elif area == 'contact' %}

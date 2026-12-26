@@ -58,6 +58,11 @@ nav.querySelectorAll("a").forEach((a) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if (drawer?.open) {
+      e.preventDefault();
+      closeDrawer();
+      return;
+    }
     const d = groups.find((o) => o.open);
     if (d) {
       e.preventDefault();
@@ -76,25 +81,41 @@ menu.onclick = () => {
   drawer.showModal();
   drawer.querySelector("button").focus();
 };
-drawer.addEventListener("close", () => {
+function restoreNavigation() {
+  // The close event is queued and can arrive after a rapid reopen.
+  if (drawer.open || !drawer.contains(nav)) return;
   closeMenus();
   marker.after(nav);
   menu.setAttribute("aria-expanded", "false");
-  menu.focus();
+}
+function closeDrawer() {
+  drawer.close();
+  restoreNavigation();
+}
+drawer.addEventListener("close", restoreNavigation);
+matchMedia("(max-width: 1220px)").addEventListener("change", (event) => {
+  if (!event.matches && drawer.open) {
+    closeDrawer();
+    nav.querySelector("a")?.focus();
+  }
 });
 document.querySelectorAll("[data-open]").forEach(
   (t) =>
     (t.onclick = (e) => {
       e.preventDefault();
       const d = document.getElementById(t.dataset.open);
-      if (drawer.open) drawer.close();
+      if (drawer.open) closeDrawer();
       d.showModal();
       if (d.id === "site-search") d.querySelector("input")?.focus();
     }),
 );
 document
   .querySelectorAll("[data-close]")
-  .forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+  .forEach((b) => (b.onclick = () => {
+    const dialog = b.closest("dialog");
+    if (dialog === drawer) closeDrawer();
+    else dialog.close();
+  }));
 document.querySelectorAll("dialog").forEach((d) =>
   d.addEventListener("click", (e) => {
     if (e.target === d) {
@@ -558,7 +579,7 @@ document.querySelectorAll("a.lang,.foot-grid a[lang]").forEach((a) =>
 );
 document.querySelector(".contact [role=alert]")?.focus();
 document
-  .querySelectorAll(".resources img,.opening .art,.family,.panorama")
+  .querySelectorAll(".resources img")
   .forEach((img) => {
     function fallback() {
       const note = document.createElement("p");

@@ -16,7 +16,7 @@
 <div class="actions">{% for k,v in worksheets.items %}<a href="{{ base }}tools/{{ k }}/">{{ v }} →</a>{% endfor %}</div></div>
 <h2>{% t 'Teaching materials' 'सिकाउने सामग्री' %}</h2>
 <div class="actions">{% for k,v in formats.items %}{% if k == 'professional' or k == 'handout' or k == 'video' or k == 'graphic' %}<a class="btn secondary" href="{{ base }}library/?kind={{ k }}&amp;view=list">{{ v }}</a>{% endif %}{% endfor %}</div>
-{% if photo %}{% include "ui/picture.html" with pic=photo.0 %}{% endif %}
+{% if photo %}{% include "ui/field.html" with pic=photo.0 %}{% endif %}
 {% else %}
 <div class="layout"><div><h2>{% t 'Work with DHEPE Nepal' 'डीएचईपीई नेपालसँग सहकार्य' %}</h2>
 <p>{% t 'Hospitals, municipalities, universities and health organisations can discuss local priorities, supervised teaching practice and ways to support patients after discharge.' 'अस्पताल, स्थानीय तह, विश्वविद्यालय र स्वास्थ्य संस्थाले स्थानीय आवश्यकता, सुपरिवेक्षणमा गरिने शिक्षण अभ्यास र घर फर्केपछि बिरामीलाई कसरी सघाउने भन्नेबारे छलफल गर्न सक्छन्।' %}</p>

@@ -1,1 +1,3 @@
-<figure class="field-view">{% include 'ui/picture.html' %}<figcaption>{{ pic.display_caption }} <small>· {{ pic.credit }}</small></figcaption></figure>
+<figure class="field-view">{% include 'ui/picture.html' %}<figcaption>{{ pic.display_caption }} <small>· {{ pic.credit }}</small>
+{% if area == "conditions" and key and pic.display_note and pic.display_note != pic.display_caption %}<p>{{ pic.display_note }}</p>{% endif %}
+</figcaption></figure>

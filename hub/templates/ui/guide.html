@@ -1,13 +1,15 @@
 {% load ui %}
+{% publication_url g request.GET.mode as read_url %}
 <article class="publication {% if g.kind == 'fiction' %}fiction{% endif %}">
-{% if g.file|present and not lite %}<a class="guide-cover" href="{{ base }}library/{{ g.slug }}/{% if request.GET.mode == "easy" and g.reading.panels %}?mode=easy#book{% endif %}" tabindex="-1" aria-hidden="true"><img width="280" height="595" loading="lazy" src="/education/{{ g.pk }}/cover/1/{% if book_preview %}?preview=1{% endif %}" alt=""></a>{% endif %}
+{% if g.file|present and not lite %}<a class="guide-cover" href="{{ read_url }}" tabindex="-1" aria-hidden="true"><img width="280" height="595" loading="lazy" src="/education/{{ g.pk }}/cover/1/{% if book_preview %}?preview=1{% endif %}" alt=""></a>{% endif %}
 <div>
 <small>{% if g.kind == "fiction" %}{% t 'Fictional story' 'काल्पनिक कथा' %} · {% endif %}{% if lang == "en" and g.language == "ne" %}Available in Nepali{% else %}{{ g.get_language_display }}{% endif %}</small>
-<h3><a href="{{ base }}library/{{ g.slug }}/{% if request.GET.mode == "easy" and g.reading.panels %}?mode=easy#book{% endif %}">{% if lang == "en" and g.kind != "outreach" %}{{ conditions|lookup:g.condition }}{% if g.second_condition %} + {{ conditions|lookup:g.second_condition }}{% endif %}{% else %}<span lang="{{ g.language }}">{{ g.title }}</span>{% endif %}</a></h3>
-<p lang="{{ g.language }}">{{ g.summary }}</p>
+<h3><a href="{{ read_url }}">{% if lang == "en" and g.language == "ne" and g.kind != "outreach" %}{{ conditions|lookup:g.condition }}{% if g.second_condition %} + {{ conditions|lookup:g.second_condition }}{% endif %}{% else %}<span lang="{{ g.language }}">{{ g.title }}</span>{% endif %}</a></h3>
+{% if g.summary != g.title %}<p lang="{{ g.language }}">{{ g.summary }}</p>{% endif %}
 {% if g.file|present %}<small>{% if g.reading.format == "pdf" %}PDF · {{ g.reading.pages|length }} {% t 'pages' 'पृष्ठ' %}{% else %}JPG{% endif %} · {{ g.file.size|filesizeformat }}</small>{% endif %}
 {% if g.state == "published" and g.reviewed %}<small>{% t 'Reviewed' 'समीक्षा' %} {{ g.reviewed|date:"Y-m-d" }}</small>{% elif book_preview %}<small>{% t 'Awaiting release' 'प्रकाशन बाँकी' %}</small>{% endif %}
-<div class="actions"><a href="{{ base }}library/{{ g.slug }}/{% if request.GET.mode == "easy" and g.reading.panels %}?mode=easy#book{% endif %}">{% t 'Read online' 'पढ्नुहोस्' %} →</a>
-{% if g.file|present %}<a href="{% if book_preview %}/review-file/{% else %}/files/{% endif %}{{ g.pk }}/" download>{% t 'Download' 'डाउनलोड' %} {% if g.reading.format == 'pdf' %}PDF{% endif %}</a><a href="{{ base }}library/{{ g.slug }}/?print=1#book">{% t 'Print' 'छाप्नुहोस्' %}</a>{% endif %}</div>
+<div class="actions"><a href="{{ read_url }}">{% t 'Read online' 'पढ्नुहोस्' %}<span class="visually-hidden" lang="{{ g.language }}"> {{ g.title }}</span> →</a>
+{% if g.reading.panels and not subject and request.GET.mode != 'easy' %}<a href="{% publication_url g 'easy' %}">{% t 'Read by section' 'खण्डअनुसार पढ्नुहोस्' %}<span class="visually-hidden" lang="{{ g.language }}"> {{ g.title }}</span></a>{% endif %}
+{% if g.file|present %}<a href="{% if book_preview %}/review-file/{% else %}/files/{% endif %}{{ g.pk }}/" download>{% t 'Download' 'डाउनलोड' %}<span class="visually-hidden" lang="{{ g.language }}"> {{ g.title }}</span> {% if g.reading.format == 'pdf' %}PDF{% endif %}</a><a href="{% publication_url g 'print' %}">{% t 'Print' 'छाप्नुहोस्' %}<span class="visually-hidden" lang="{{ g.language }}"> {{ g.title }}</span></a>{% endif %}</div>
 {% if g.condition and area and not subject and g.kind != 'fiction' %}<a class="topic-ref" href="{{ base }}conditions/{{ g.condition }}/">{{ conditions|lookup:g.condition }}</a>{% if g.second_condition %}<a class="topic-ref" href="{{ base }}conditions/{{ g.second_condition }}/">{{ conditions|lookup:g.second_condition }}</a>{% endif %}{% endif %}
 </div></article>

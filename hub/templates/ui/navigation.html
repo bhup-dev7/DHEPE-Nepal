@@ -12,6 +12,7 @@
 <a href="{{ base }}health-workers/">{% t 'Health workers' 'स्वास्थ्यकर्मी' %}</a>
 <details><summary>{% t 'Resources' 'सामग्री' %}</summary>
 <div class="mega"><a href="{{ base }}library/">{% t 'Health library' 'स्वास्थ्य पुस्तकालय' %} →</a><div class="mega-grid">
+{% for kind,name in collections.items %}<a href="{{ base }}library/?kind={{ kind }}&amp;language=all">{{ name }}</a>{% endfor %}
 <a href="{{ base }}gallery/">{% t "Photo gallery" "तस्बिर" %}</a><a href="{{ base }}videos/">{{ formats.video }}</a><a href="{{ base }}library/?kind=graphic">{{ formats.graphic }}</a><a href="{{ base }}library/#print">{% t 'Worksheets' 'अभ्यास फाराम' %}</a><a href="{{ base }}library/?kind=professional">{{ formats.professional }}</a></div>
 {% if recommendation %}<a href="{{ base }}library/{{ recommendation.slug }}/">{{ recommendation.title }} →</a>{% else %}<a href="{{ base }}tools/teach/">{{ tools.teach }} →</a>{% endif %}</div></details>
 <details><summary>{% t 'Programmes' 'कार्यक्रम' %}</summary>

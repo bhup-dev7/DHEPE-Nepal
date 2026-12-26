@@ -73,7 +73,7 @@ Edit teaching materials, translated editions, programme statuses, verified listi
 ### Visual sources
 
 - The supplied DHEPE Nepal and HCAN identity artwork remains the source for the proportionally scaled WebP versions. Confirm HCAN authorisation for any use beyond this project.
-- The courtyard and family scenes are original AI-generated editorial illustrations for this project. They represent imagined settings in Nepal and do not document real patients, staff or programme activity. No third-party stock photographs or social profiles were added.
+- The generated courtyard, community, family and COPD walking scenes have been removed. Public photography remains subject to consent and publication checks.
 - The weave ornament is an original geometric interpretation inspired by Dhaka textiles. The seven SVG topic symbols are navigation aids and are not diagnostic illustrations. They accompany text labels. The existing Lucide and font license files remain alongside the corresponding assets.
 - Set intrinsic dimensions and translated alternatives on new images. Avoid loading the large source artwork for small placements. Check both languages and preserve the review controls before adding any material.
 

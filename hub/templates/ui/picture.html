@@ -1,5 +1,5 @@
 {% if pic %}<picture class="photo">
-{% with sizes="(max-width:760px) 96vw, (max-width:1100px) 50vw, 680px" %}
+{% with sizes=photo_sizes|default:"(max-width:800px) 96vw, (max-width:1320px) 50vw, 680px" %}
 {% for type in "aw" %}<source type="image/{% if type == 'a' %}avif{% else %}webp{% endif %}" sizes="{{ sizes }}" srcset="{% for w in '123456' %}/photos/{{ pic.pk }}/{% cycle '320' '480' '640' '960' '1280' '1600' as scale %}.{% if type == 'a' %}avif{% else %}webp{% endif %}?natural=1{% if photo_preview %}&amp;preview=1{% endif %} {{ scale }}w{% if not forloop.last %}, {% endif %}{% endfor %}">{% endfor %}
 <img src="/photos/{{ pic.pk }}/960.jpeg?natural=1{% if photo_preview %}&amp;preview=1{% endif %}" alt="{{ pic.display_alt }}" width="{{ pic.pixel_width|default:800 }}" height="{{ pic.pixel_height|default:560 }}" data-desktop="{{ pic.desktop_x }}% {{ pic.desktop_y }}%" data-mobile="{{ pic.mobile_x }}% {{ pic.mobile_y }}%" {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
 {% endwith %}</picture>{% endif %}

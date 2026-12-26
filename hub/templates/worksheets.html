@@ -1,1 +1,1 @@
-<div class="sheets">{% for k,v in sheets.items %}<a href="{{ base }}tools/{{ k }}/"><svg aria-hidden="true"><use href="/static/icons.svg#ClipboardList"/></svg>{{ v }}<i aria-hidden="true">→</i></a>{% endfor %}</div>
+<div class="sheets">{% for k,v in sheets.items %}<a href="{{ base }}tools/{{ k }}/{% if k == 'visit' and worksheet_topic %}?condition={{ worksheet_topic }}{% endif %}"><svg aria-hidden="true"><use href="/static/icons.svg#ClipboardList"/></svg>{{ v }}<i aria-hidden="true">→</i></a>{% endfor %}</div>

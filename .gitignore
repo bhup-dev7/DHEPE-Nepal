@@ -6,6 +6,7 @@ __pycache__/
 .*_cache/
 .venv/
 private/
+backups/
 build/
 *.log
 *.key

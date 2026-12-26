@@ -19,6 +19,11 @@
 <div class="bar"><h2>{% if area == 'videos' %}{{ formats.video }}{% else %}{% t 'Resources' 'सामग्री' %}{% endif %} ({{ results.paginator.count }})</h2>{% include 'ui/switch.html' %}</div>
 {% if chips %}<div class="actions">{% for label,params in chips %}<a class="tag" aria-label="{% t 'Remove' 'हटाउनुहोस्' %} {{ label }}" href="?{{ params }}">{{ label }} ×</a>{% endfor %}<a href="{{ request.path }}">{% t 'Clear all' 'सबै हटाउनुहोस्' %}</a></div>{% endif %}
 {% if results %}{% include 'cards.html' with items=results %}{% include 'ui/pager.html' %}
-{% else %}{% t 'No reviewed resources match this selection yet. Try another format or choose a worksheet below.' 'यो छनोटमा समीक्षा भएको सामग्री भेटिएन। अर्को ढाँचा वा तलको अभ्यास फाराम छान्नुहोस्।' as msg %}{% include 'ui/empty.html' with message=msg %}{% endif %}
-<h2 id="print">{% t 'Printable worksheets' 'छाप्न मिल्ने फाराम' %}</h2>{% include 'worksheets.html' with sheets=tools %}
+{% elif chips or area == 'videos' %}{% t 'No reviewed resources match this selection yet. Try another format or choose a worksheet below.' 'यो छनोटमा समीक्षा भएको सामग्री भेटिएन। अर्को ढाँचा वा तलको अभ्यास फाराम छान्नुहोस्।' as msg %}{% include 'ui/empty.html' with message=msg %}
+{% else %}<p>{% t 'No reviewed publications are available yet. You can use the worksheets below in English or Nepali.' 'हाल समीक्षा भएका प्रकाशन उपलब्ध छैनन्। तलका फाराम नेपाली वा अङ्ग्रेजीमा प्रयोग गर्न सक्नुहुन्छ।' %}</p>{% endif %}
+<h2 id="print">{% t 'Printable worksheets' 'छाप्न मिल्ने फाराम' %}</h2>
+{% if worksheet_topic %}<div class="worksheet-prompt">
+{% with topic=subjects|lookup:worksheet_topic %}<strong>{{ topic.short }}</strong><p>{{ topic.question }}</p>{% endwith %}
+<a href="{{ base }}tools/visit/?condition={{ worksheet_topic }}&amp;download=text" download>{% t 'Download visit worksheet' 'भेटघाट फाराम डाउनलोड गर्नुहोस्' %} (TXT)</a>
+</div>{% endif %}{% include 'worksheets.html' with sheets=tools %}
 </section></div>

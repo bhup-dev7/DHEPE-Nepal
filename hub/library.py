@@ -21,28 +21,31 @@ def keywords(q):
 
 def options(ctx, request, i):
     params = request.GET
-    lang = params.get("language") or (
-        "all" if params.get("kind") in KINDS else ctx["lang"]
-    )
-    if lang not in ("ne", "en", "all"):
-        lang = ctx["lang"]
+    languages = dict(LANG)
+    default = ctx["lang"]
+    if ctx["area"] == "library" and default == "en" and ctx["collections"]:
+        languages["auto"] = "English + Nepali collections"
+        default = "auto"
+    if params.get("kind") in KINDS:
+        default = "all"
+    lang = params.get("language", default)
+    if lang not in languages and lang != "all":
+        lang = default
     data = Edition.live().exclude(kind="condition")
     if ctx.get("book_preview"):
         data = data.exclude(kind__in=KINDS) | educational(True)
     if ctx["area"] == "videos":
         data = data.filter(kind="video")
-    if lang != "all":
-        data = (
-            data.filter(Q(language=lang) | Q(kind__in=KINDS, language="ne"))
-            if "language" not in params and lang == "en"
-            else data.filter(language=lang)
-        )
+    if lang == "auto":
+        data = data.filter(Q(language="en") | Q(kind__in=KINDS, language="ne"))
+    elif lang != "all":
+        data = data.filter(language=lang)
     fields = [
         ("condition", ("Condition", "स्वास्थ्य समस्या"), ctx["conditions"]),
         ("audience", ("Audience", "कसका लागि"), ctx["audiences"]),
         ("kind", ("Format", "ढाँचा"), ctx["formats"]),
         ("topic", ("Topic", "विषय"), {k: v[i] for k, v in SECTIONS.items()}),
-        ("language", ("Language", "भाषा"), dict(LANG)),
+        ("language", ("Language", "भाषा"), languages),
         (
             "length",
             ("Duration", "अवधि"),
@@ -90,12 +93,13 @@ def options(ctx, request, i):
         filters.append((key, labels[i], values, value))
         if value not in values:
             continue
-        if key in params:
+        if key in params and not (key == "language" and value == default):
             chip(key, values[value])
         if key in ("condition", "kind", "audience"):
             if key == "kind" and value == "leaflet":
                 data = data.filter(Q(layout="leaflet") | Q(kind="leaflet"))
             elif key == "condition":
+                ctx["worksheet_topic"] = value
                 data = data.filter(Q(condition=value) | Q(second_condition=value))
             elif key == "audience":
                 data = data.filter(Q(audience=value) | Q(audience=""))
